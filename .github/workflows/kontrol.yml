@@ -1,0 +1,40 @@
+name: 0 TL Saatlik Kaynak Gözcüsü
+
+on:
+  schedule:
+    # Her saat, saat başından 17 dakika sonra (UTC). Bilgisayar kapalıyken de çalışır.
+    # Saat başı seçilmedi: GitHub'ın belgesine göre saat başları yoğun, zamanlanmış işler gecikebilir ya da düşebilir.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+
+      - name: Python hazırla
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kaynakları tara ve yeni duyuruyu Telegram'a gönder
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python takip.py
+
+      - name: Görülenler listesini kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet gorulenler.json; then
+            git add gorulenler.json
+            git commit -m "chore: yeni duyuru kaydedildi"
+            git push
+          fi
