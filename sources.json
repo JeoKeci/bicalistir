@@ -1,0 +1,16 @@
+{
+  "kaynaklar": [
+    {
+      "ad": "Anthropic Duyuruları",
+      "tur": "anthropic_news",
+      "url": "https://www.anthropic.com/news",
+      "maks": 10
+    },
+    {
+      "ad": "Claude Code Sürümleri",
+      "tur": "rss",
+      "url": "https://github.com/anthropics/claude-code/releases.atom",
+      "maks": 5
+    }
+  ]
+}
