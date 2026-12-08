@@ -1,0 +1,18 @@
+{
+  "kaynak": "Resmi Duyuru",
+  "baslik": "Claude Code v2.1.339 Yayınlandı!",
+  "tarih": "8 Aralık 2026",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+  "maddeler": [
+    "Haiku 5.5 modeli Bedrock, Vertex ve Foundry menüsüne eklendi.",
+    "Hesap veya organizasyon değişiminde terminal güvenlik onayı geldi.",
+    "Bu örnek video 0 TL sunucu ve yerel üretimle oluşturuldu."
+  ],
+  "cumleler": [
+    "Claude Code yeni sürümü yayınlandı.",
+    "Haiku 5.5 modeli Bedrock, Vertex ve Foundry menüsüne eklendi.",
+    "Hesap değişiminde terminal güvenlik onayı geldi.",
+    "Bu video kiralık sunucu olmadan kendi bilgisayarımızda üretildi."
+  ],
+  "metin": "Claude Code yeni sürümü yayınlandı. Haiku beş buçuk modeli Bedrock, Vertex ve Foundry menüsüne eklendi. Hesap değişiminde terminal güvenlik onayı geldi. Bu video kiralık sunucu olmadan kendi bilgisayarımızda üretildi."
+}
