@@ -1,1 +1,21 @@
-{}
+{
+  "Anthropic Duyuruları": [
+    "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
+    "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
+    "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
+    "https://www.anthropic.com/news/expanding-partnership-gsa",
+    "https://www.anthropic.com/news/ipo-close",
+    "https://www.anthropic.com/news/joint-statement-cryptography",
+    "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+    "https://www.anthropic.com/news/partnerships",
+    "https://www.anthropic.com/news/roadshow-launch",
+    "https://www.anthropic.com/news/s1-sec"
+  ],
+  "Claude Code Sürümleri": [
+    "tag:github.com,2008:Repository/937253475/v2.1.335",
+    "tag:github.com,2008:Repository/937253475/v2.1.336",
+    "tag:github.com,2008:Repository/937253475/v2.1.337",
+    "tag:github.com,2008:Repository/937253475/v2.1.339",
+    "tag:github.com,2008:Repository/937253475/v2.1.340"
+  ]
+}
