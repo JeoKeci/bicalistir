@@ -1,0 +1,776 @@
+{
+ "aciklama": "Çipte ölçüm (ESP32-S3, internet yok, Wi-Fi/Bluetooth başlatılmadı). Açgözlü çözme (sıcaklık 0), en çok 48 token.",
+ "model": "evkomut",
+ "tarih": "2026-12-08T23:34:15",
+ "ozet": {
+  "n": 49,
+  "gecerli_json_yuzde": 100.0,
+  "tam_dogru_yuzde": 71.4,
+  "alan_dogruluk_yuzde": {
+   "oda": 87.8,
+   "cihaz": 85.7,
+   "islem": 79.6,
+   "deger": 93.9
+  },
+  "ortalama_ms": 559,
+  "pc_ile_ayni_cikti": "49/49",
+  "tur_basina_tam_dogru": {
+   "dogrudan": "10/10",
+   "kibar": "10/10",
+   "gunluk": "10/10",
+   "dolayli": "3/9",
+   "yazim": "2/10"
+  },
+  "egitimde_olmayan_tam_dogru": "24/37",
+  "egitimde_olan_ya_da_cok_yakin_tam_dogru": "11/12"
+ },
+ "ciktilar": [
+  {
+   "no": 1,
+   "tur": "dogrudan",
+   "komut": "Salonun ışığını aç.",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"salon\",\"cihaz\":\"isik\",\"islem\":\"ac\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 319,
+   "led": "acik, beyaz"
+  },
+  {
+   "no": 2,
+   "tur": "kibar",
+   "komut": "Yatak odasının perdesini örter misin lütfen?",
+   "beklenen": {
+    "oda": "yatak_odasi",
+    "cihaz": "perde",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"yatak_odasi\",\"cihaz\":\"perde\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 474,
+   "led": "degismedi (perde bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 3,
+   "tur": "gunluk",
+   "komut": "Ya şu salonun ışığını bi' yakıver be.",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"salon\",\"cihaz\":\"isik\",\"islem\":\"ac\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 507,
+   "led": "acik, beyaz"
+  },
+  {
+   "no": 4,
+   "tur": "dolayli",
+   "komut": "Salonun perdesi hâlâ kapalı kalmış, dışarıyı hiç göremiyoruz.",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"cocuk_odasi\",\"cihaz\":\"perde\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": false,
+   "ms": 903,
+   "led": "degismedi (perde bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 5,
+   "tur": "yazim",
+   "komut": "salnun isigini krmizi yap",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "kirmizi"
+   },
+   "cikti": "{\"oda\":\"banyo\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": false,
+   "ms": 435,
+   "led": "kapali"
+  },
+  {
+   "no": 6,
+   "tur": "dogrudan",
+   "komut": "Mutfak perdesini kapat.",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "perde",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"mutfak\",\"cihaz\":\"perde\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 351,
+   "led": "degismedi (perde bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 7,
+   "tur": "kibar",
+   "komut": "Rica etsem çocuk odasının klimasını açabilir misin?",
+   "beklenen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "klima",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"cocuk_odasi\",\"cihaz\":\"klima\",\"islem\":\"ac\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 582,
+   "led": "degismedi (klima bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 8,
+   "tur": "gunluk",
+   "komut": "Hadi bi' zahmet tüm evin ışıklarını mavi yapalım.",
+   "beklenen": {
+    "oda": "tum_ev",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "mavi"
+   },
+   "cikti": "{\"oda\":\"tum_ev\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"mavi\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 784,
+   "led": "acik, mavi"
+  },
+  {
+   "no": 9,
+   "tur": "dolayli",
+   "komut": "Mutfakta sıcaktan piştik, klima da duruyor hâlâ.",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "klima",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"mutfak\",\"cihaz\":\"klima\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": false,
+   "ms": 763,
+   "led": "degismedi (klima bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 10,
+   "tur": "yazim",
+   "komut": "mutfkta klimyi ac",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "klima",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"mutfak\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": false,
+   "ms": 400,
+   "led": "kapali"
+  },
+  {
+   "no": 11,
+   "tur": "dogrudan",
+   "komut": "Yatak odasındaki klimayı çalıştır.",
+   "beklenen": {
+    "oda": "yatak_odasi",
+    "cihaz": "klima",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"yatak_odasi\",\"cihaz\":\"klima\",\"islem\":\"ac\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 404,
+   "led": "degismedi (klima bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 12,
+   "tur": "kibar",
+   "komut": "Salondaki ışığı mor yapabilir misin acaba?",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "mor"
+   },
+   "cikti": "{\"oda\":\"salon\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"mor\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 457,
+   "led": "acik, mor"
+  },
+  {
+   "no": 13,
+   "tur": "gunluk",
+   "komut": "Abi mutfaktaki perdeyi bi' açıver de hava alsın.",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"mutfak\",\"cihaz\":\"perde\",\"islem\":\"ac\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 708,
+   "led": "degismedi (perde bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 15,
+   "tur": "yazim",
+   "komut": "yatk odasi prdeyi ac",
+   "beklenen": {
+    "oda": "yatak_odasi",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"mutfak\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": false,
+   "ms": 417,
+   "led": "kapali"
+  },
+  {
+   "no": 16,
+   "tur": "dogrudan",
+   "komut": "Çocuk odasının lambasını söndür.",
+   "beklenen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"cocuk_odasi\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 337,
+   "led": "kapali"
+  },
+  {
+   "no": 17,
+   "tur": "kibar",
+   "komut": "Mutfak lambasını yakar mısın, zahmet olmazsa?",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"mutfak\",\"cihaz\":\"isik\",\"islem\":\"ac\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 562,
+   "led": "acik, mor"
+  },
+  {
+   "no": 18,
+   "tur": "gunluk",
+   "komut": "Şey, yatak odasındaki klimayı kapatıversene sana zahmet.",
+   "beklenen": {
+    "oda": "yatak_odasi",
+    "cihaz": "klima",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"yatak_odasi\",\"cihaz\":\"klima\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 693,
+   "led": "degismedi (klima bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 19,
+   "tur": "dolayli",
+   "komut": "Çocuk odasında güneş içeri çok vuruyor, perde hâlâ açık kalmış.",
+   "beklenen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "perde",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"cocuk_odasi\",\"cihaz\":\"perde\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 827,
+   "led": "degismedi (perde bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 20,
+   "tur": "yazim",
+   "komut": "cocuk odasnin isigni yesl yap",
+   "beklenen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "yesil"
+   },
+   "cikti": "{\"oda\":\"tum_ev\",\"cihaz\":\"perde\",\"islem\":\"ac\"}",
+   "gecerli_json": true,
+   "tam_dogru": false,
+   "ms": 488,
+   "led": "degismedi (perde bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 21,
+   "tur": "dogrudan",
+   "komut": "Banyodaki ışığı beyaz yap.",
+   "beklenen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "beyaz"
+   },
+   "cikti": "{\"oda\":\"banyo\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"beyaz\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 419,
+   "led": "acik, beyaz"
+  },
+  {
+   "no": 22,
+   "tur": "kibar",
+   "komut": "Banyodaki ışığı açabilir misin lütfen?",
+   "beklenen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"banyo\",\"cihaz\":\"isik\",\"islem\":\"ac\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 388,
+   "led": "acik, beyaz"
+  },
+  {
+   "no": 23,
+   "tur": "gunluk",
+   "komut": "Çocuk odasının perdesini bi' kapatıver de rahat uyusunlar.",
+   "beklenen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "perde",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"cocuk_odasi\",\"cihaz\":\"perde\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 712,
+   "led": "degismedi (perde bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 24,
+   "tur": "dolayli",
+   "komut": "Banyoda zifiri karanlıkta kaldım, lamba yanmıyor.",
+   "beklenen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"banyo\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": false,
+   "ms": 708,
+   "led": "kapali"
+  },
+  {
+   "no": 25,
+   "tur": "yazim",
+   "komut": "bnyonun isigini kpat",
+   "beklenen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"banyo\",\"cihaz\":\"perde\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": false,
+   "ms": 401,
+   "led": "degismedi (perde bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 26,
+   "tur": "dogrudan",
+   "komut": "Tüm evin perdelerini aç.",
+   "beklenen": {
+    "oda": "tum_ev",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"tum_ev\",\"cihaz\":\"perde\",\"islem\":\"ac\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 469,
+   "led": "degismedi (perde bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 27,
+   "tur": "kibar",
+   "komut": "Evin tamamındaki klimaları kapatabilir misin?",
+   "beklenen": {
+    "oda": "tum_ev",
+    "cihaz": "klima",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"tum_ev\",\"cihaz\":\"klima\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 527,
+   "led": "degismedi (klima bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 28,
+   "tur": "gunluk",
+   "komut": "Valla şu banyonun ışığını bi' kırmızı yap bakalım nasıl duracak.",
+   "beklenen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "kirmizi"
+   },
+   "cikti": "{\"oda\":\"banyo\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"kirmizi\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 847,
+   "led": "acik, kirmizi"
+  },
+  {
+   "no": 29,
+   "tur": "dolayli",
+   "komut": "Salonda klima gereksiz yere çalışıyor, içerisi buz gibi oldu.",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "klima",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"salon\",\"cihaz\":\"klima\",\"islem\":\"ac\"}",
+   "gecerli_json": true,
+   "tam_dogru": false,
+   "ms": 806,
+   "led": "degismedi (klima bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 30,
+   "tur": "yazim",
+   "komut": "tum evin isklarni ac",
+   "beklenen": {
+    "oda": "tum_ev",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"tum_ev\",\"cihaz\":\"isik\",\"islem\":\"ac\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 451,
+   "led": "acik, kirmizi"
+  },
+  {
+   "no": 31,
+   "tur": "dogrudan",
+   "komut": "Salondaki klimayı durdur.",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "klima",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"salon\",\"cihaz\":\"klima\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 401,
+   "led": "degismedi (klima bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 32,
+   "tur": "kibar",
+   "komut": "Çocuk odasının ışığını maviye çevirebilir misin?",
+   "beklenen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "mavi"
+   },
+   "cikti": "{\"oda\":\"cocuk_odasi\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"mavi\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 476,
+   "led": "acik, mavi"
+  },
+  {
+   "no": 33,
+   "tur": "gunluk",
+   "komut": "Evin her yerindeki klimaları bi' açalım artık ya.",
+   "beklenen": {
+    "oda": "tum_ev",
+    "cihaz": "klima",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"tum_ev\",\"cihaz\":\"klima\",\"islem\":\"ac\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 690,
+   "led": "degismedi (klima bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 34,
+   "tur": "dolayli",
+   "komut": "Tüm evden çıkıyoruz artık, perdeler açık kalmasın.",
+   "beklenen": {
+    "oda": "tum_ev",
+    "cihaz": "perde",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"tum_ev\",\"cihaz\":\"perde\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 746,
+   "led": "degismedi (perde bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 35,
+   "tur": "yazim",
+   "komut": "salndaki prdeyi kpat",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "perde",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"tum_ev\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": false,
+   "ms": 451,
+   "led": "kapali"
+  },
+  {
+   "no": 36,
+   "tur": "dogrudan",
+   "komut": "Mutfak aydınlatmasını yeşil renge çevir.",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "yesil"
+   },
+   "cikti": "{\"oda\":\"mutfak\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"yesil\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 614,
+   "led": "acik, yesil"
+  },
+  {
+   "no": 37,
+   "tur": "kibar",
+   "komut": "Salondaki perdeleri açar mısın lütfen?",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"salon\",\"cihaz\":\"perde\",\"islem\":\"ac\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 421,
+   "led": "degismedi (perde bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 38,
+   "tur": "gunluk",
+   "komut": "Kanka salonun ışığını söndürsene, gerek kalmadı.",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"salon\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 634,
+   "led": "kapali"
+  },
+  {
+   "no": 39,
+   "tur": "dolayli",
+   "komut": "Yatak odasındaki ışığın rengi çok sıktı, biraz mor ortam iyi giderdi.",
+   "beklenen": {
+    "oda": "yatak_odasi",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "mor"
+   },
+   "cikti": "{\"oda\":\"yatak_odasi\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"mor\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 947,
+   "led": "acik, mor"
+  },
+  {
+   "no": 40,
+   "tur": "yazim",
+   "komut": "yatak odasnin isigni mvi yap",
+   "beklenen": {
+    "oda": "yatak_odasi",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "mavi"
+   },
+   "cikti": "{\"oda\":\"yatak_odasi\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"mavi\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 505,
+   "led": "acik, mavi"
+  },
+  {
+   "no": 41,
+   "tur": "dogrudan",
+   "komut": "Banyonun ışığını kapat.",
+   "beklenen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"banyo\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 335,
+   "led": "kapali"
+  },
+  {
+   "no": 42,
+   "tur": "kibar",
+   "komut": "Yatak odasının lambasını kırmızı yapabilir misin?",
+   "beklenen": {
+    "oda": "yatak_odasi",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "kirmizi"
+   },
+   "cikti": "{\"oda\":\"yatak_odasi\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"kirmizi\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 442,
+   "led": "acik, kirmizi"
+  },
+  {
+   "no": 43,
+   "tur": "gunluk",
+   "komut": "Heh, çocuk odasındaki lambayı bi' beyaza çekiver.",
+   "beklenen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "beyaz"
+   },
+   "cikti": "{\"oda\":\"cocuk_odasi\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"beyaz\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 636,
+   "led": "acik, beyaz"
+  },
+  {
+   "no": 44,
+   "tur": "dolayli",
+   "komut": "Banyodaki lamba boşa yanıyor, kimse yok orada.",
+   "beklenen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"banyo\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"mor\"}",
+   "gecerli_json": true,
+   "tam_dogru": false,
+   "ms": 745,
+   "led": "acik, mor"
+  },
+  {
+   "no": 45,
+   "tur": "yazim",
+   "komut": "cocuk odsi klmayi kpat",
+   "beklenen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "klima",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"mutfak\",\"cihaz\":\"perde\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": false,
+   "ms": 435,
+   "led": "degismedi (perde bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 46,
+   "tur": "dogrudan",
+   "komut": "Evdeki bütün ışıkları söndür.",
+   "beklenen": {
+    "oda": "tum_ev",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"tum_ev\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 470,
+   "led": "kapali"
+  },
+  {
+   "no": 47,
+   "tur": "kibar",
+   "komut": "Mutfaktaki klimayı kapatır mısın rica etsem?",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "klima",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"mutfak\",\"cihaz\":\"klima\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 597,
+   "led": "degismedi (klima bu kartta yok, yalniz JSON)"
+  },
+  {
+   "no": 48,
+   "tur": "gunluk",
+   "komut": "Mutfaktaki ışığı da kapatıver de çıkalım.",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "cikti": "{\"oda\":\"mutfak\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": true,
+   "ms": 543,
+   "led": "kapali"
+  },
+  {
+   "no": 49,
+   "tur": "dolayli",
+   "komut": "Evin her tarafında ışıklar sönük, akşam oldu artık.",
+   "beklenen": {
+    "oda": "tum_ev",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"tum_ev\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}",
+   "gecerli_json": true,
+   "tam_dogru": false,
+   "ms": 784,
+   "led": "kapali"
+  },
+  {
+   "no": 50,
+   "tur": "yazim",
+   "komut": "mutfk isigini ac",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "cikti": "{\"oda\":\"mutfak\",\"cihaz\":\"perde\",\"islem\":\"ac\"}",
+   "gecerli_json": true,
+   "tam_dogru": false,
+   "ms": 367,
+   "led": "degismedi (perde bu kartta yok, yalniz JSON)"
+  }
+ ]
+}

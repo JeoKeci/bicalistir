@@ -1,0 +1,1127 @@
+{
+ "aciklama": "Gemini'nin bağımsız ev komutu kümesinin denetimi. Model çalıştırılmadı. 8 Aralık 2026.",
+ "dosya": "bagimsiz_test\\evkomut_gemini.jsonl",
+ "kume_boyutlari": {
+  "egitim": 47889,
+  "gelistirme": 998,
+  "zor": 40,
+  "t2": 20
+ },
+ "bicim_hatalari": [],
+ "tekrar": [],
+ "sayim": {
+  "toplam": 50,
+  "tur": {
+   "dogrudan": 10,
+   "kibar": 10,
+   "gunluk": 10,
+   "dolayli": 10,
+   "yazim": 10
+  },
+  "oda": {
+   "salon": 10,
+   "yatak_odasi": 8,
+   "mutfak": 9,
+   "cocuk_odasi": 8,
+   "tum_ev": 8,
+   "banyo": 7
+  },
+  "cihaz": {
+   "isik": 28,
+   "perde": 11,
+   "klima": 11
+  },
+  "islem": {
+   "ac": 18,
+   "kapat": 20,
+   "renk": 12
+  },
+  "deger": {
+   "kirmizi": 3,
+   "mavi": 3,
+   "mor": 2,
+   "yesil": 2,
+   "beyaz": 2
+  }
+ },
+ "alt_sinirlar": {
+  "toplam 50": true,
+  "her türden 10": true,
+  "her oda ≥ 5": true,
+  "isik ≥ 25": true,
+  "klima ≥ 10": true,
+  "perde ≥ 10": true,
+  "renk ≥ 10": true,
+  "her renk ≥ 2": true
+ },
+ "yakinlik_ozet": {
+  "egitim": {
+   "birebir": 9,
+   "esik_3_ve_alti": 12
+  },
+  "gelistirme": {
+   "birebir": 0,
+   "esik_3_ve_alti": 0
+  },
+  "zor": {
+   "birebir": 0,
+   "esik_3_ve_alti": 0
+  },
+  "t2": {
+   "birebir": 1,
+   "esik_3_ve_alti": 1
+  }
+ },
+ "yakinlik": [
+  {
+   "no": 1,
+   "tur": "dogrudan",
+   "komut": "Salonun ışığını aç.",
+   "egitim": {
+    "uzaklik": 4,
+    "en_yakin": "salon ışığını yak"
+   },
+   "gelistirme": {
+    "uzaklik": 6,
+    "en_yakin": "salon ışığını açıver"
+   },
+   "zor": {
+    "uzaklik": 9,
+    "en_yakin": "salon lambasını yak"
+   },
+   "t2": {
+    "uzaklik": 0,
+    "en_yakin": "salonun ışığını aç"
+   }
+  },
+  {
+   "no": 2,
+   "tur": "kibar",
+   "komut": "Yatak odasının perdesini örter misin lütfen?",
+   "egitim": {
+    "uzaklik": 7,
+    "en_yakin": "yatak odasının perdesini açabilir misin lütfen"
+   },
+   "gelistirme": {
+    "uzaklik": 17,
+    "en_yakin": "yatak odasındaki perdeleri açsana lütfen"
+   },
+   "zor": {
+    "uzaklik": 19,
+    "en_yakin": "çocuk odasının perdesini biraz açar mısın"
+   },
+   "t2": {
+    "uzaklik": 18,
+    "en_yakin": "yatak odasının perdelerini aç"
+   }
+  },
+  {
+   "no": 3,
+   "tur": "gunluk",
+   "komut": "Ya şu salonun ışığını bi' yakıver be.",
+   "egitim": {
+    "uzaklik": 12,
+    "en_yakin": "salonun ışığını yakıver"
+   },
+   "gelistirme": {
+    "uzaklik": 15,
+    "en_yakin": "yatak odamın ışığını yakıver"
+   },
+   "zor": {
+    "uzaklik": 18,
+    "en_yakin": "parti var salonun ışığını mor yap"
+   },
+   "t2": {
+    "uzaklik": 18,
+    "en_yakin": "salonun ışığını aç"
+   }
+  },
+  {
+   "no": 4,
+   "tur": "dolayli",
+   "komut": "Salonun perdesi hâlâ kapalı kalmış, dışarıyı hiç göremiyoruz.",
+   "egitim": {
+    "uzaklik": 25,
+    "en_yakin": "salonun perdesi hâlâ kapalı açar mısın lütfen"
+   },
+   "gelistirme": {
+    "uzaklik": 27,
+    "en_yakin": "salonun perdesi kapalı kalmış aç"
+   },
+   "zor": {
+    "uzaklik": 35,
+    "en_yakin": "banyonun perdesini aç da ışık girsin"
+   },
+   "t2": {
+    "uzaklik": 39,
+    "en_yakin": "salonun ışığını kapatma kırmızı yap"
+   }
+  },
+  {
+   "no": 5,
+   "tur": "yazim",
+   "komut": "salnun isigini krmizi yap",
+   "egitim": {
+    "uzaklik": 10,
+    "en_yakin": "salonun ışığını kırmızı yap"
+   },
+   "gelistirme": {
+    "uzaklik": 15,
+    "en_yakin": "salon perdelerini aç"
+   },
+   "zor": {
+    "uzaklik": 13,
+    "en_yakin": "banyo ışığını kırmızı yap"
+   },
+   "t2": {
+    "uzaklik": 14,
+    "en_yakin": "banyonun ışığını mavi yap"
+   }
+  },
+  {
+   "no": 6,
+   "tur": "dogrudan",
+   "komut": "Mutfak perdesini kapat.",
+   "egitim": {
+    "uzaklik": 0,
+    "en_yakin": "mutfak perdesini kapat"
+   },
+   "gelistirme": {
+    "uzaklik": 4,
+    "en_yakin": "mutfak perdesini kapatsana"
+   },
+   "zor": {
+    "uzaklik": 9,
+    "en_yakin": "çocuk odası perdesini kapat"
+   },
+   "t2": {
+    "uzaklik": 4,
+    "en_yakin": "mutfak perdesini aç"
+   }
+  },
+  {
+   "no": 7,
+   "tur": "kibar",
+   "komut": "Rica etsem çocuk odasının klimasını açabilir misin?",
+   "egitim": {
+    "uzaklik": 0,
+    "en_yakin": "rica etsem çocuk odasının klimasını açabilir misin"
+   },
+   "gelistirme": {
+    "uzaklik": 14,
+    "en_yakin": "rica etsem yatak odamın perdesini açabilir misin"
+   },
+   "zor": {
+    "uzaklik": 28,
+    "en_yakin": "yatak odası klimasını aç"
+   },
+   "t2": {
+    "uzaklik": 23,
+    "en_yakin": "çocuk odasının klimasını aç"
+   }
+  },
+  {
+   "no": 8,
+   "tur": "gunluk",
+   "komut": "Hadi bi' zahmet tüm evin ışıklarını mavi yapalım.",
+   "egitim": {
+    "uzaklik": 19,
+    "en_yakin": "bütün evin ışıklarını mavi yap"
+   },
+   "gelistirme": {
+    "uzaklik": 23,
+    "en_yakin": "evin bütün ışıklarını mavi yap şimdi"
+   },
+   "zor": {
+    "uzaklik": 28,
+    "en_yakin": "parti var salonun ışığını mor yap"
+   },
+   "t2": {
+    "uzaklik": 24,
+    "en_yakin": "bütün evin ışıklarını beyaz yap"
+   }
+  },
+  {
+   "no": 9,
+   "tur": "dolayli",
+   "komut": "Mutfakta sıcaktan piştik, klima da duruyor hâlâ.",
+   "egitim": {
+    "uzaklik": 22,
+    "en_yakin": "mutfakta ışık kapalı duruyor aç"
+   },
+   "gelistirme": {
+    "uzaklik": 26,
+    "en_yakin": "yatak odasında ışık kapalı duruyor aç"
+   },
+   "zor": {
+    "uzaklik": 30,
+    "en_yakin": "mutfaktaki ışık beyaz olsun lütfen"
+   },
+   "t2": {
+    "uzaklik": 31,
+    "en_yakin": "mutfaktaki ışığı kapat"
+   }
+  },
+  {
+   "no": 10,
+   "tur": "yazim",
+   "komut": "mutfkta klimyi ac",
+   "egitim": {
+    "uzaklik": 4,
+    "en_yakin": "mutfakta klimayı aç"
+   },
+   "gelistirme": {
+    "uzaklik": 11,
+    "en_yakin": "mutfaktaki ışıkları aç"
+   },
+   "zor": {
+    "uzaklik": 14,
+    "en_yakin": "yatak odası klimasını aç"
+   },
+   "t2": {
+    "uzaklik": 11,
+    "en_yakin": "mutfak perdesini aç"
+   }
+  },
+  {
+   "no": 11,
+   "tur": "dogrudan",
+   "komut": "Yatak odasındaki klimayı çalıştır.",
+   "egitim": {
+    "uzaklik": 0,
+    "en_yakin": "yatak odasındaki klimayı çalıştır"
+   },
+   "gelistirme": {
+    "uzaklik": 13,
+    "en_yakin": "yatak odasında lamba yansın"
+   },
+   "zor": {
+    "uzaklik": 14,
+    "en_yakin": "yatak odası klimasını aç"
+   },
+   "t2": {
+    "uzaklik": 8,
+    "en_yakin": "yatak odasında klimayı kapat"
+   }
+  },
+  {
+   "no": 12,
+   "tur": "kibar",
+   "komut": "Salondaki ışığı mor yapabilir misin acaba?",
+   "egitim": {
+    "uzaklik": 7,
+    "en_yakin": "salondaki ışığı mora çevirir misin acaba"
+   },
+   "gelistirme": {
+    "uzaklik": 13,
+    "en_yakin": "salonda ışığı yakabilir misin lütfen"
+   },
+   "zor": {
+    "uzaklik": 11,
+    "en_yakin": "salondaki ışığı yakar mısın acaba"
+   },
+   "t2": {
+    "uzaklik": 24,
+    "en_yakin": "salonun ışığını kapatma kırmızı yap"
+   }
+  },
+  {
+   "no": 13,
+   "tur": "gunluk",
+   "komut": "Abi mutfaktaki perdeyi bi' açıver de hava alsın.",
+   "egitim": {
+    "uzaklik": 20,
+    "en_yakin": "mutfaktaki perde açık kalmasın"
+   },
+   "gelistirme": {
+    "uzaklik": 24,
+    "en_yakin": "mutfaktaki lamba açık kalmasın"
+   },
+   "zor": {
+    "uzaklik": 29,
+    "en_yakin": "banyonun perdesini aç da ışık girsin"
+   },
+   "t2": {
+    "uzaklik": 29,
+    "en_yakin": "mutfak perdesini aç"
+   }
+  },
+  {
+   "no": 14,
+   "tur": "dolayli",
+   "komut": "Yatak odasında gece yarısı ışık gözümü alıyor, uyuyamıyorum.",
+   "egitim": {
+    "uzaklik": 26,
+    "en_yakin": "yatak odasına giriyorum ışığı beyaz yap yatıyorum"
+   },
+   "gelistirme": {
+    "uzaklik": 25,
+    "en_yakin": "yatak odasına geçiyorum ışığı mor yap yatıyorum"
+   },
+   "zor": {
+    "uzaklik": 33,
+    "en_yakin": "yatak odasında klima çalışıyor kapatır mısın"
+   },
+   "t2": {
+    "uzaklik": 35,
+    "en_yakin": "yatak odasının ışığını kırmızı yap"
+   }
+  },
+  {
+   "no": 15,
+   "tur": "yazim",
+   "komut": "yatk odasi prdeyi ac",
+   "egitim": {
+    "uzaklik": 6,
+    "en_yakin": "yatak odamda perdeyi aç"
+   },
+   "gelistirme": {
+    "uzaklik": 12,
+    "en_yakin": "banyodaki lambayı aç"
+   },
+   "zor": {
+    "uzaklik": 12,
+    "en_yakin": "yatak odası klimasını aç"
+   },
+   "t2": {
+    "uzaklik": 12,
+    "en_yakin": "yatak odasının perdelerini aç"
+   }
+  },
+  {
+   "no": 16,
+   "tur": "dogrudan",
+   "komut": "Çocuk odasının lambasını söndür.",
+   "egitim": {
+    "uzaklik": 0,
+    "en_yakin": "çocuk odasının lambasını söndür"
+   },
+   "gelistirme": {
+    "uzaklik": 6,
+    "en_yakin": "çocuk odası lambalarını söndür"
+   },
+   "zor": {
+    "uzaklik": 16,
+    "en_yakin": "yatak odası klimasını aç"
+   },
+   "t2": {
+    "uzaklik": 6,
+    "en_yakin": "çocuk odasının ışıklarını söndür"
+   }
+  },
+  {
+   "no": 17,
+   "tur": "kibar",
+   "komut": "Mutfak lambasını yakar mısın, zahmet olmazsa?",
+   "egitim": {
+    "uzaklik": 13,
+    "en_yakin": "mutfağın lambasını yakar mısın sağ ol"
+   },
+   "gelistirme": {
+    "uzaklik": 18,
+    "en_yakin": "mutfakta lambayı açar mısın acaba"
+   },
+   "zor": {
+    "uzaklik": 23,
+    "en_yakin": "mutfağın klimasını kapatır mısın üşüdüm"
+   },
+   "t2": {
+    "uzaklik": 29,
+    "en_yakin": "mutfağın ışığını yak lütfen"
+   }
+  },
+  {
+   "no": 18,
+   "tur": "gunluk",
+   "komut": "Şey, yatak odasındaki klimayı kapatıversene sana zahmet.",
+   "egitim": {
+    "uzaklik": 19,
+    "en_yakin": "yatak odasındaki lambayı kapatıver sağ ol"
+   },
+   "gelistirme": {
+    "uzaklik": 24,
+    "en_yakin": "yatak odamdaki klimayı kapalı bırakma açar mısın"
+   },
+   "zor": {
+    "uzaklik": 28,
+    "en_yakin": "yatak odasında klima çalışıyor kapatır mısın"
+   },
+   "t2": {
+    "uzaklik": 26,
+    "en_yakin": "yatak odasında klimayı kapat"
+   }
+  },
+  {
+   "no": 19,
+   "tur": "dolayli",
+   "komut": "Çocuk odasında güneş içeri çok vuruyor, perde hâlâ açık kalmış.",
+   "egitim": {
+    "uzaklik": 28,
+    "en_yakin": "çocuk odasında perde hâlâ açık kapat"
+   },
+   "gelistirme": {
+    "uzaklik": 33,
+    "en_yakin": "çocuk odasında klima açık duruyor kapat"
+   },
+   "zor": {
+    "uzaklik": 38,
+    "en_yakin": "çocuk odasında lamba yanıyor mu yanıyorsa söndür"
+   },
+   "t2": {
+    "uzaklik": 41,
+    "en_yakin": "çocuk odasındaki ışığı mor yap"
+   }
+  },
+  {
+   "no": 20,
+   "tur": "yazim",
+   "komut": "cocuk odasnin isigni yesl yap",
+   "egitim": {
+    "uzaklik": 11,
+    "en_yakin": "çocuk odasının ışığını yeşil yap"
+   },
+   "gelistirme": {
+    "uzaklik": 15,
+    "en_yakin": "çocuk odasının lambalarını yak"
+   },
+   "zor": {
+    "uzaklik": 16,
+    "en_yakin": "çocuk odası perdesini kapat"
+   },
+   "t2": {
+    "uzaklik": 15,
+    "en_yakin": "çocuk odasındaki ışığı mor yap"
+   }
+  },
+  {
+   "no": 21,
+   "tur": "dogrudan",
+   "komut": "Banyodaki ışığı beyaz yap.",
+   "egitim": {
+    "uzaklik": 0,
+    "en_yakin": "banyodaki ışığı beyaz yap"
+   },
+   "gelistirme": {
+    "uzaklik": 10,
+    "en_yakin": "banyo ışığını beyaza boya"
+   },
+   "zor": {
+    "uzaklik": 5,
+    "en_yakin": "banyodaki ışığı bir yak"
+   },
+   "t2": {
+    "uzaklik": 10,
+    "en_yakin": "banyonun ışığını mavi yap"
+   }
+  },
+  {
+   "no": 22,
+   "tur": "kibar",
+   "komut": "Banyodaki ışığı açabilir misin lütfen?",
+   "egitim": {
+    "uzaklik": 4,
+    "en_yakin": "banyoda ışığı yakabilir misin lütfen"
+   },
+   "gelistirme": {
+    "uzaklik": 7,
+    "en_yakin": "mutfaktaki ışığı açabilir misin lütfen"
+   },
+   "zor": {
+    "uzaklik": 17,
+    "en_yakin": "banyodaki ışığı bir yak"
+   },
+   "t2": {
+    "uzaklik": 22,
+    "en_yakin": "banyonun ışığını mavi yap"
+   }
+  },
+  {
+   "no": 23,
+   "tur": "gunluk",
+   "komut": "Çocuk odasının perdesini bi' kapatıver de rahat uyusunlar.",
+   "egitim": {
+    "uzaklik": 21,
+    "en_yakin": "çocuk odasının perdesini kapalı bırakma aç"
+   },
+   "gelistirme": {
+    "uzaklik": 23,
+    "en_yakin": "çocuk odasının perdesini kapat çıkıyorum"
+   },
+   "zor": {
+    "uzaklik": 22,
+    "en_yakin": "çocuk odasının perdesini biraz açar mısın"
+   },
+   "t2": {
+    "uzaklik": 34,
+    "en_yakin": "çocuk odasının ışıklarını söndür"
+   }
+  },
+  {
+   "no": 24,
+   "tur": "dolayli",
+   "komut": "Banyoda zifiri karanlıkta kaldım, lamba yanmıyor.",
+   "egitim": {
+    "uzaklik": 22,
+    "en_yakin": "banyoda klima kapalı kalmış açar mısın"
+   },
+   "gelistirme": {
+    "uzaklik": 28,
+    "en_yakin": "banyodaki klima çalışmasın"
+   },
+   "zor": {
+    "uzaklik": 29,
+    "en_yakin": "salonda klima kapalı çalıştırır mısın"
+   },
+   "t2": {
+    "uzaklik": 25,
+    "en_yakin": "banyoda ışık açık kalmış kapatır mısın"
+   }
+  },
+  {
+   "no": 25,
+   "tur": "yazim",
+   "komut": "bnyonun isigini kpat",
+   "egitim": {
+    "uzaklik": 8,
+    "en_yakin": "banyonun perdesini kapat"
+   },
+   "gelistirme": {
+    "uzaklik": 13,
+    "en_yakin": "banyo ışıklarını kapa"
+   },
+   "zor": {
+    "uzaklik": 15,
+    "en_yakin": "salon lambasını yak"
+   },
+   "t2": {
+    "uzaklik": 12,
+    "en_yakin": "salonun perdelerini kapat"
+   }
+  },
+  {
+   "no": 26,
+   "tur": "dogrudan",
+   "komut": "Tüm evin perdelerini aç.",
+   "egitim": {
+    "uzaklik": 3,
+    "en_yakin": "bütün evin perdelerini aç"
+   },
+   "gelistirme": {
+    "uzaklik": 7,
+    "en_yakin": "salon perdelerini aç"
+   },
+   "zor": {
+    "uzaklik": 17,
+    "en_yakin": "çocuk odası perdesini kapat"
+   },
+   "t2": {
+    "uzaklik": 10,
+    "en_yakin": "mutfak perdesini aç"
+   }
+  },
+  {
+   "no": 27,
+   "tur": "kibar",
+   "komut": "Evin tamamındaki klimaları kapatabilir misin?",
+   "egitim": {
+    "uzaklik": 0,
+    "en_yakin": "evin tamamındaki klimaları kapatabilir misin"
+   },
+   "gelistirme": {
+    "uzaklik": 4,
+    "en_yakin": "evin tamamındaki klimaları açabilir misin"
+   },
+   "zor": {
+    "uzaklik": 26,
+    "en_yakin": "yatak odasında klima çalışıyor kapatır mısın"
+   },
+   "t2": {
+    "uzaklik": 26,
+    "en_yakin": "yatak odasında klimayı kapat"
+   }
+  },
+  {
+   "no": 28,
+   "tur": "gunluk",
+   "komut": "Valla şu banyonun ışığını bi' kırmızı yap bakalım nasıl duracak.",
+   "egitim": {
+    "uzaklik": 25,
+    "en_yakin": "parti var banyonun ışığını kırmızı yapar mısın acaba"
+   },
+   "gelistirme": {
+    "uzaklik": 31,
+    "en_yakin": "salonun ışığını kırmızıya boya artık"
+   },
+   "zor": {
+    "uzaklik": 37,
+    "en_yakin": "banyo ışığını kırmızı yap"
+   },
+   "t2": {
+    "uzaklik": 37,
+    "en_yakin": "yatak odasının ışığını kırmızı yap"
+   }
+  },
+  {
+   "no": 29,
+   "tur": "dolayli",
+   "komut": "Salonda klima gereksiz yere çalışıyor, içerisi buz gibi oldu.",
+   "egitim": {
+    "uzaklik": 31,
+    "en_yakin": "salonun kliması çalışmıyor aç şimdi sağ ol"
+   },
+   "gelistirme": {
+    "uzaklik": 35,
+    "en_yakin": "salonda klimayı çalıştırır mısın lütfen"
+   },
+   "zor": {
+    "uzaklik": 35,
+    "en_yakin": "salonda klima kapalı çalıştırır mısın"
+   },
+   "t2": {
+    "uzaklik": 43,
+    "en_yakin": "salondaki klimayı aç"
+   }
+  },
+  {
+   "no": 30,
+   "tur": "yazim",
+   "komut": "tum evin isklarni ac",
+   "egitim": {
+    "uzaklik": 10,
+    "en_yakin": "bütün evin ışıklarını aç"
+   },
+   "gelistirme": {
+    "uzaklik": 15,
+    "en_yakin": "her odanın klimasını aç"
+   },
+   "zor": {
+    "uzaklik": 16,
+    "en_yakin": "salon lambasını yak"
+   },
+   "t2": {
+    "uzaklik": 15,
+    "en_yakin": "mutfak perdesini aç"
+   }
+  },
+  {
+   "no": 31,
+   "tur": "dogrudan",
+   "komut": "Salondaki klimayı durdur.",
+   "egitim": {
+    "uzaklik": 0,
+    "en_yakin": "salondaki klimayı durdur"
+   },
+   "gelistirme": {
+    "uzaklik": 9,
+    "en_yakin": "salondaki klimayı açar mısın"
+   },
+   "zor": {
+    "uzaklik": 15,
+    "en_yakin": "salon lambasını yak"
+   },
+   "t2": {
+    "uzaklik": 6,
+    "en_yakin": "salondaki klimayı aç"
+   }
+  },
+  {
+   "no": 32,
+   "tur": "kibar",
+   "komut": "Çocuk odasının ışığını maviye çevirebilir misin?",
+   "egitim": {
+    "uzaklik": 4,
+    "en_yakin": "çocuk odasının ışığını maviye çevirir misin"
+   },
+   "gelistirme": {
+    "uzaklik": 17,
+    "en_yakin": "oturma odasının ışıklarını yeşile çevirir misin"
+   },
+   "zor": {
+    "uzaklik": 23,
+    "en_yakin": "yatak odamın ışığını maviye boya"
+   },
+   "t2": {
+    "uzaklik": 26,
+    "en_yakin": "yatak odasının ışığını kırmızı yap"
+   }
+  },
+  {
+   "no": 33,
+   "tur": "gunluk",
+   "komut": "Evin her yerindeki klimaları bi' açalım artık ya.",
+   "egitim": {
+    "uzaklik": 18,
+    "en_yakin": "geldik her yerdeki klimaları çalıştırsana"
+   },
+   "gelistirme": {
+    "uzaklik": 20,
+    "en_yakin": "üşüdüm her yerdeki klimaları çalıştır"
+   },
+   "zor": {
+    "uzaklik": 30,
+    "en_yakin": "banyonun klimasını çalıştırsana"
+   },
+   "t2": {
+    "uzaklik": 33,
+    "en_yakin": "salondaki klimayı aç"
+   }
+  },
+  {
+   "no": 34,
+   "tur": "dolayli",
+   "komut": "Tüm evden çıkıyoruz artık, perdeler açık kalmasın.",
+   "egitim": {
+    "uzaklik": 18,
+    "en_yakin": "evden çıkıyorum banyo kliması açık kalmasın"
+   },
+   "gelistirme": {
+    "uzaklik": 24,
+    "en_yakin": "dışarı çıkıyorum salonun lambası açık kalmasın"
+   },
+   "zor": {
+    "uzaklik": 24,
+    "en_yakin": "evden çıkıyorum bütün ışıkları kapat"
+   },
+   "t2": {
+    "uzaklik": 33,
+    "en_yakin": "banyoda ışık açık kalmış kapatır mısın"
+   }
+  },
+  {
+   "no": 35,
+   "tur": "yazim",
+   "komut": "salndaki prdeyi kpat",
+   "egitim": {
+    "uzaklik": 3,
+    "en_yakin": "salondaki perdeyi kapat"
+   },
+   "gelistirme": {
+    "uzaklik": 10,
+    "en_yakin": "banyodaki perdeyi kapatıver"
+   },
+   "zor": {
+    "uzaklik": 14,
+    "en_yakin": "çocuk odası perdesini kapat"
+   },
+   "t2": {
+    "uzaklik": 10,
+    "en_yakin": "salondaki klimayı aç"
+   }
+  },
+  {
+   "no": 36,
+   "tur": "dogrudan",
+   "komut": "Mutfak aydınlatmasını yeşil renge çevir.",
+   "egitim": {
+    "uzaklik": 7,
+    "en_yakin": "mutfak lambasını yeşil renge çevir"
+   },
+   "gelistirme": {
+    "uzaklik": 16,
+    "en_yakin": "banyonun ışıklarını yeşil renge çevir"
+   },
+   "zor": {
+    "uzaklik": 20,
+    "en_yakin": "salonun lambasını yeşil renkte yak"
+   },
+   "t2": {
+    "uzaklik": 21,
+    "en_yakin": "salonun ışığını yeşile çevir"
+   }
+  },
+  {
+   "no": 37,
+   "tur": "kibar",
+   "komut": "Salondaki perdeleri açar mısın lütfen?",
+   "egitim": {
+    "uzaklik": 3,
+    "en_yakin": "salondaki perdeyi açar mısın lütfen"
+   },
+   "gelistirme": {
+    "uzaklik": 11,
+    "en_yakin": "mutfaktaki perdeleri kapatır mısın lütfen"
+   },
+   "zor": {
+    "uzaklik": 17,
+    "en_yakin": "salondaki ışığı yakar mısın acaba"
+   },
+   "t2": {
+    "uzaklik": 20,
+    "en_yakin": "salonun perdelerini kapat"
+   }
+  },
+  {
+   "no": 38,
+   "tur": "gunluk",
+   "komut": "Kanka salonun ışığını söndürsene, gerek kalmadı.",
+   "egitim": {
+    "uzaklik": 17,
+    "en_yakin": "salonun ışığını söndürsene hadi"
+   },
+   "gelistirme": {
+    "uzaklik": 19,
+    "en_yakin": "lütfen salonun ışığını söndürme mor yap"
+   },
+   "zor": {
+    "uzaklik": 28,
+    "en_yakin": "oturma odasının ışığı sönsün artık"
+   },
+   "t2": {
+    "uzaklik": 27,
+    "en_yakin": "salonun ışığını kapatma kırmızı yap"
+   }
+  },
+  {
+   "no": 39,
+   "tur": "dolayli",
+   "komut": "Yatak odasındaki ışığın rengi çok sıktı, biraz mor ortam iyi giderdi.",
+   "egitim": {
+    "uzaklik": 33,
+    "en_yakin": "yatak odasındaki ışığı beyaz renkte yak şimdi"
+   },
+   "gelistirme": {
+    "uzaklik": 36,
+    "en_yakin": "yatak odasındaki ışığı açabilir misin"
+   },
+   "zor": {
+    "uzaklik": 39,
+    "en_yakin": "yatak odasının ışığını loş değil beyaz yap"
+   },
+   "t2": {
+    "uzaklik": 41,
+    "en_yakin": "yatak odasının ışığını kırmızı yap"
+   }
+  },
+  {
+   "no": 40,
+   "tur": "yazim",
+   "komut": "yatak odasnin isigni mvi yap",
+   "egitim": {
+    "uzaklik": 9,
+    "en_yakin": "yatak odasının ışığını mavi yap"
+   },
+   "gelistirme": {
+    "uzaklik": 13,
+    "en_yakin": "yatak odasındaki ışığı yak"
+   },
+   "zor": {
+    "uzaklik": 14,
+    "en_yakin": "yatak odası klimasını aç"
+   },
+   "t2": {
+    "uzaklik": 14,
+    "en_yakin": "yatak odasının perdelerini aç"
+   }
+  },
+  {
+   "no": 41,
+   "tur": "dogrudan",
+   "komut": "Banyonun ışığını kapat.",
+   "egitim": {
+    "uzaklik": 0,
+    "en_yakin": "banyonun ışığını kapat"
+   },
+   "gelistirme": {
+    "uzaklik": 8,
+    "en_yakin": "banyo ışıklarını kapa"
+   },
+   "zor": {
+    "uzaklik": 11,
+    "en_yakin": "banyodaki ışığı bir yak"
+   },
+   "t2": {
+    "uzaklik": 6,
+    "en_yakin": "banyonun ışığını mavi yap"
+   }
+  },
+  {
+   "no": 42,
+   "tur": "kibar",
+   "komut": "Yatak odasının lambasını kırmızı yapabilir misin?",
+   "egitim": {
+    "uzaklik": 6,
+    "en_yakin": "yatak odasının lambasını kırmızı yapar mısın"
+   },
+   "gelistirme": {
+    "uzaklik": 10,
+    "en_yakin": "çocuk odasının lambasını kırmızı yapar mısın"
+   },
+   "zor": {
+    "uzaklik": 23,
+    "en_yakin": "yatak odasında klima çalışıyor kapatır mısın"
+   },
+   "t2": {
+    "uzaklik": 18,
+    "en_yakin": "yatak odasının ışığını kırmızı yap"
+   }
+  },
+  {
+   "no": 43,
+   "tur": "gunluk",
+   "komut": "Heh, çocuk odasındaki lambayı bi' beyaza çekiver.",
+   "egitim": {
+    "uzaklik": 10,
+    "en_yakin": "çocuk odasındaki lambayı beyaza çevir"
+   },
+   "gelistirme": {
+    "uzaklik": 21,
+    "en_yakin": "çocuk odasındaki perdeyi kapatıver"
+   },
+   "zor": {
+    "uzaklik": 20,
+    "en_yakin": "çocukların odasındaki lambayı mora çevir"
+   },
+   "t2": {
+    "uzaklik": 25,
+    "en_yakin": "çocuk odasındaki ışığı mor yap"
+   }
+  },
+  {
+   "no": 44,
+   "tur": "dolayli",
+   "komut": "Banyodaki lamba boşa yanıyor, kimse yok orada.",
+   "egitim": {
+    "uzaklik": 17,
+    "en_yakin": "banyodaki lamba mor yansın karanlık oldu"
+   },
+   "gelistirme": {
+    "uzaklik": 23,
+    "en_yakin": "banyoda lamba beyaz yansın bakalım"
+   },
+   "zor": {
+    "uzaklik": 27,
+    "en_yakin": "banyodaki ışığı bir yak"
+   },
+   "t2": {
+    "uzaklik": 30,
+    "en_yakin": "banyoda ışık açık kalmış kapatır mısın"
+   }
+  },
+  {
+   "no": 45,
+   "tur": "yazim",
+   "komut": "cocuk odsi klmayi kpat",
+   "egitim": {
+    "uzaklik": 9,
+    "en_yakin": "çocuk odası klimasını kapat"
+   },
+   "gelistirme": {
+    "uzaklik": 11,
+    "en_yakin": "çocuk odası klimalarını kapat"
+   },
+   "zor": {
+    "uzaklik": 12,
+    "en_yakin": "çocuk odası perdesini kapat"
+   },
+   "t2": {
+    "uzaklik": 12,
+    "en_yakin": "yatak odasında klimayı kapat"
+   }
+  },
+  {
+   "no": 46,
+   "tur": "dogrudan",
+   "komut": "Evdeki bütün ışıkları söndür.",
+   "egitim": {
+    "uzaklik": 0,
+    "en_yakin": "evdeki bütün ışıkları söndür"
+   },
+   "gelistirme": {
+    "uzaklik": 17,
+    "en_yakin": "çocuk odası lambalarını söndür"
+   },
+   "zor": {
+    "uzaklik": 15,
+    "en_yakin": "evdeki ışıkların hepsini söndür"
+   },
+   "t2": {
+    "uzaklik": 6,
+    "en_yakin": "evdeki bütün ışıkları kapat"
+   }
+  },
+  {
+   "no": 47,
+   "tur": "kibar",
+   "komut": "Mutfaktaki klimayı kapatır mısın rica etsem?",
+   "egitim": {
+    "uzaklik": 8,
+    "en_yakin": "mutfaktaki klimayı kapatır mısın acaba"
+   },
+   "gelistirme": {
+    "uzaklik": 11,
+    "en_yakin": "mutfaktaki lambayı kapatır mısın acaba"
+   },
+   "zor": {
+    "uzaklik": 17,
+    "en_yakin": "mutfağın klimasını kapatır mısın üşüdüm"
+   },
+   "t2": {
+    "uzaklik": 25,
+    "en_yakin": "mutfaktaki ışığı kapat"
+   }
+  },
+  {
+   "no": 48,
+   "tur": "gunluk",
+   "komut": "Mutfaktaki ışığı da kapatıver de çıkalım.",
+   "egitim": {
+    "uzaklik": 13,
+    "en_yakin": "mutfaktaki ışığı kapatır mısın"
+   },
+   "gelistirme": {
+    "uzaklik": 18,
+    "en_yakin": "mutfaktaki ışığı kapat da film izleyelim"
+   },
+   "zor": {
+    "uzaklik": 23,
+    "en_yakin": "mutfaktaki ışık beyaz olsun lütfen"
+   },
+   "t2": {
+    "uzaklik": 18,
+    "en_yakin": "mutfaktaki ışığı kapat"
+   }
+  },
+  {
+   "no": 49,
+   "tur": "dolayli",
+   "komut": "Evin her tarafında ışıklar sönük, akşam oldu artık.",
+   "egitim": {
+    "uzaklik": 22,
+    "en_yakin": "evin tamamındaki ışıkları yeşil yap artık"
+   },
+   "gelistirme": {
+    "uzaklik": 24,
+    "en_yakin": "evin tamamındaki ışıkları mavi renge çevir artık"
+   },
+   "zor": {
+    "uzaklik": 26,
+    "en_yakin": "oturma odasında ışıkları kapat artık"
+   },
+   "t2": {
+    "uzaklik": 32,
+    "en_yakin": "evdeki bütün ışıkları kapat"
+   }
+  },
+  {
+   "no": 50,
+   "tur": "yazim",
+   "komut": "mutfk isigini ac",
+   "egitim": {
+    "uzaklik": 8,
+    "en_yakin": "mutfak ışığını aç"
+   },
+   "gelistirme": {
+    "uzaklik": 14,
+    "en_yakin": "mutfaktaki ışıkları aç"
+   },
+   "zor": {
+    "uzaklik": 13,
+    "en_yakin": "mutfak ışığını söndür"
+   },
+   "t2": {
+    "uzaklik": 8,
+    "en_yakin": "mutfak perdesini aç"
+   }
+  }
+ ]
+}

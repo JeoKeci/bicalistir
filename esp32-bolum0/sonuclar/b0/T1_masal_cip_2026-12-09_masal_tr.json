@@ -1,0 +1,34 @@
+{
+ "aciklama": "T1 masalları ve T5 hızı çipte (ESP32-S3, internet yok, Wi-Fi/Bluetooth başlatılmadı). Ham metin; puanlama ayrı.",
+ "model": "masal_tr",
+ "tarih": "2026-12-09T00:02:03",
+ "ayar": {
+  "baslangic": "Bir gün Tekir",
+  "yeni_token": 200,
+  "sicaklik": 0.8,
+  "top_p": 0.9,
+  "ilk_tohum": 1
+ },
+ "ornekler": [
+  {
+   "tohum": 1,
+   "yeni_token": 200,
+   "tok_s": 37.97,
+   "metin": "Bir gün Tekire büyük bir tane tane duruyordu. Turuncu bir çiçek gördü. Duvara tırmandı. Tekne vardı ve zıpladı. Turna çok şaşırdı.\n\nAnnesi geldi. \"Neden ağladın?\" diye sordu. Turu inceledi. \"Tuz sesi yapabiliriz,\" dedi. Tur aldı, ağlamaya başladı.\n\nTuhaftı! Duvarlar çok güzeldi. Turuncu her şeyi merak etti. Çok şaşırdı.\n\nAnnesiyle birlikte oynadı. Tuvalete"
+  },
+  {
+   "tohum": 2,
+   "yeni_token": 200,
+   "tok_s": 37.97,
+   "metin": "Bir gün Tekirde bir sürü oyuncak bebek gördü. Tekneyi aldı ve uzaklaştı. Tekne kırmızıydı ve çok güzeldi. Evine gitti. Tekne, pembe bir ışık vardı. Ama ağaçta bir kuş gördü. Kuş, kanadını aldı ve havuç yedi.\n\nKuş, Tom'u kucağına aldı ve gülümsedi. \"Merhaba! Bu topum!\" dedi. Tom, \"Topu tekrar kapalıyız!\" dedi. Tom, \"Evet!\" dedi. \"Onu uzatacağım.\""
+  },
+  {
+   "tohum": 3,
+   "yeni_token": 200,
+   "tok_s": 37.97,
+   "metin": "Bir gün Tekir küçük bir çocuk gördü. Küçük bir kızdı. Kızın adı Mırnav'dı. Artık birlikte eğlenmek istemiyordu. Nehirde oynamak isterdi.\n\nYavrusu sadece bir kızdı. Mırnav'ın arkadaşı Sam'i buldu. Sam ile buluşup birlikte yürüdüler. Ama birden, kırmızı bir top gördüler. Kırmızı, sarı, toplar… Kırmızı, sarı, sarı… Hepsi çok sevindi.\n\nMırnav, Tom'a baktı. \""
+  }
+ ],
+ "T5_hiz_tok_s_3_ortalama": 37.98,
+ "olc_ham": "/olc\n>>> Bir gün Tekire büyük bir yapboz gördü. Çok küçüktü ve kapısıydı. Kapıya zıpladı, sallandı. Tekneye baktı. \"Ne oldu?\" diye sordu. Tekrar zıpladı.\n\nTekrar ağaçların altında top oynadılar. Tekne havaya attılar. Gözleri parladı. Tekrar kapıya koydular. Tekrar yaprakları aldılar.\n\nTekrar eve gittiler. Akşam yemeği için çok sevindiler. Güneş batarken, ormanda do\n[200 yeni token, 37.98 tok/s, tohum 4]\n>>> Bir gün Tekire büyük bir köpek gördü. Köpeğin adı Pamuk'tu. Birden, büyük bir kuş gördü. Kuş çok sıkıca tuttu ve kontrol etti. Pamuk'un gözleri parlıyordu.\n\n\"Ah!\" dedi Pamuk. \"Korkma Pamuk, Pamuk'u kuşa verdim.\" Pamuk çok sevindi. \"Evet!\" dedi. Pamuk Pamuk'u korudu. Pamuk'u görünce çok sevindi.\n\nGüneş batarken, ağaçların altında bir sürü karn\n[200 yeni token, 37.98 tok/s, tohum 5]\n>>> Bir gün Tekir küçük bir kuş gördü. Kuş çok korkmuştu. Kuş kırıldı. Her gün onu kucağına aldı ve eve gitti. Onu gördü. İçinde büyük bir ayı vardı. Ayı, büyük, yeşil ve renkliydi.\n\nKuş, ayıcığın adı Elif'ti. Elif'e kızdı. \"Hadi ayı hızlı koşuyorum,\" dedi ama birlikte çalışmaya başladılar. Elif, sincapa yaklaştı. Birden, küçük bir köpek gördü. Köpek çok ac\n[200 yeni token, 37.98 tok/s, tohum 6]\nOLCUM: 3 calistirma ortalamasi 37.98 tok/s (model masal_tr, iki cekirdek)\n\nmasal_tr>"
+}

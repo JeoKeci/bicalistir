@@ -1,0 +1,31 @@
+{
+ "aciklama": "T2 - 20 sabit Türkçe ev komutu ve beklenen JSON. DONDURULDU, 8 Aralık 2026 (kullanıcı onayı). Bu cümleler hiçbir modelin eğitim verisine girmez. 'en' alanı Needle 2 sınır testi içindir.",
+ "sema": {
+  "oda": ["salon", "mutfak", "yatak_odasi", "cocuk_odasi", "banyo", "tum_ev"],
+  "cihaz": ["isik", "klima", "perde"],
+  "islem": ["ac", "kapat", "renk"],
+  "deger": ["kirmizi", "yesil", "mavi", "mor", "beyaz"]
+ },
+ "komutlar": [
+  {"no": 1, "tr": "Salonun ışığını aç", "en": "Turn on the living room light", "beklenen": {"oda": "salon", "cihaz": "isik", "islem": "ac"}},
+  {"no": 2, "tr": "Mutfaktaki ışığı kapat", "en": "Turn off the kitchen light", "beklenen": {"oda": "mutfak", "cihaz": "isik", "islem": "kapat"}},
+  {"no": 3, "tr": "Yatak odasının ışığını kırmızı yap", "en": "Make the bedroom light red", "beklenen": {"oda": "yatak_odasi", "cihaz": "isik", "islem": "renk", "deger": "kirmizi"}},
+  {"no": 4, "tr": "Salonu yak", "en": "Light up the living room", "beklenen": {"oda": "salon", "cihaz": "isik", "islem": "ac"}, "not": "gündelik dil"},
+  {"no": 5, "tr": "Çocuk odasının ışıklarını söndür", "en": "Switch off the lights in the kids' room", "beklenen": {"oda": "cocuk_odasi", "cihaz": "isik", "islem": "kapat"}, "not": "eş anlamlı: söndür"},
+  {"no": 6, "tr": "Banyonun ışığını mavi yap", "en": "Make the bathroom light blue", "beklenen": {"oda": "banyo", "cihaz": "isik", "islem": "renk", "deger": "mavi"}},
+  {"no": 7, "tr": "Salondaki klimayı aç", "en": "Turn on the air conditioner in the living room", "beklenen": {"oda": "salon", "cihaz": "klima", "islem": "ac"}},
+  {"no": 8, "tr": "Yatak odasında klimayı kapat", "en": "Turn off the air conditioner in the bedroom", "beklenen": {"oda": "yatak_odasi", "cihaz": "klima", "islem": "kapat"}},
+  {"no": 9, "tr": "Salonun perdelerini kapat", "en": "Close the living room curtains", "beklenen": {"oda": "salon", "cihaz": "perde", "islem": "kapat"}},
+  {"no": 10, "tr": "Mutfak perdesini aç", "en": "Open the kitchen curtain", "beklenen": {"oda": "mutfak", "cihaz": "perde", "islem": "ac"}},
+  {"no": 11, "tr": "Evdeki bütün ışıkları kapat", "en": "Turn off all the lights in the house", "beklenen": {"oda": "tum_ev", "cihaz": "isik", "islem": "kapat"}},
+  {"no": 12, "tr": "Salonun ışığını yeşile çevir", "en": "Switch the living room light to green", "beklenen": {"oda": "salon", "cihaz": "isik", "islem": "renk", "deger": "yesil"}, "not": "farklı fiil: çevir"},
+  {"no": 13, "tr": "Mutfağın ışığını yak lütfen", "en": "Please turn on the kitchen light", "beklenen": {"oda": "mutfak", "cihaz": "isik", "islem": "ac"}},
+  {"no": 14, "tr": "Çocuk odasındaki ışığı mor yap", "en": "Make the kids' room light purple", "beklenen": {"oda": "cocuk_odasi", "cihaz": "isik", "islem": "renk", "deger": "mor"}},
+  {"no": 15, "tr": "Banyoda ışık açık kalmış, kapatır mısın", "en": "The bathroom light was left on, can you turn it off", "beklenen": {"oda": "banyo", "cihaz": "isik", "islem": "kapat"}, "not": "tuzak: cümlede 'açık' geçiyor, istenen kapatmak"},
+  {"no": 16, "tr": "Salonun ışığını kapatma, kırmızı yap", "en": "Don't turn off the living room light, make it red", "beklenen": {"oda": "salon", "cihaz": "isik", "islem": "renk", "deger": "kirmizi"}, "not": "tuzak: olumsuzluk"},
+  {"no": 17, "tr": "Yatak odasının perdelerini aç", "en": "Open the bedroom curtains", "beklenen": {"oda": "yatak_odasi", "cihaz": "perde", "islem": "ac"}},
+  {"no": 18, "tr": "Klimayı kapat, mutfaktaki", "en": "Turn off the air conditioner, the one in the kitchen", "beklenen": {"oda": "mutfak", "cihaz": "klima", "islem": "kapat"}, "not": "devrik cümle"},
+  {"no": 19, "tr": "Bütün evin ışıklarını beyaz yap", "en": "Make all the lights in the house white", "beklenen": {"oda": "tum_ev", "cihaz": "isik", "islem": "renk", "deger": "beyaz"}},
+  {"no": 20, "tr": "Çocuk odasının klimasını aç", "en": "Turn on the air conditioner in the kids' room", "beklenen": {"oda": "cocuk_odasi", "cihaz": "klima", "islem": "ac"}}
+ ]
+}

@@ -1,0 +1,40 @@
+{"komut": "Salondaki ışığı yakar mısın acaba", "json": "{\"oda\":\"salon\",\"cihaz\":\"isik\",\"islem\":\"ac\"}"}
+{"komut": "Oturma odasında ışıkları kapat artık", "json": "{\"oda\":\"salon\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}"}
+{"komut": "Yatak odasında klima çalışıyor, kapatır mısın", "json": "{\"oda\":\"yatak_odasi\",\"cihaz\":\"klima\",\"islem\":\"kapat\"}"}
+{"komut": "Banyodaki ışığı bir yak", "json": "{\"oda\":\"banyo\",\"cihaz\":\"isik\",\"islem\":\"ac\"}"}
+{"komut": "Çocuk odasının perdesini biraz açar mısın", "json": "{\"oda\":\"cocuk_odasi\",\"cihaz\":\"perde\",\"islem\":\"ac\"}"}
+{"komut": "Evdeki ışıkların hepsini söndür", "json": "{\"oda\":\"tum_ev\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}"}
+{"komut": "Bütün odaların ışıklarını yak", "json": "{\"oda\":\"tum_ev\",\"cihaz\":\"isik\",\"islem\":\"ac\"}"}
+{"komut": "Salonun lambasını yeşil renkte yak", "json": "{\"oda\":\"salon\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"yesil\"}"}
+{"komut": "Mutfaktaki ışık beyaz olsun lütfen", "json": "{\"oda\":\"mutfak\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"beyaz\"}"}
+{"komut": "Yatak odamın ışığını maviye boya", "json": "{\"oda\":\"yatak_odasi\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"mavi\"}"}
+{"komut": "Salonda klima kapalı, çalıştırır mısın", "json": "{\"oda\":\"salon\",\"cihaz\":\"klima\",\"islem\":\"ac\"}"}
+{"komut": "Perdeleri kapat, salondakileri", "json": "{\"oda\":\"salon\",\"cihaz\":\"perde\",\"islem\":\"kapat\"}"}
+{"komut": "Mutfak ışığını söndür", "json": "{\"oda\":\"mutfak\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}"}
+{"komut": "Salon lambasını yak", "json": "{\"oda\":\"salon\",\"cihaz\":\"isik\",\"islem\":\"ac\"}"}
+{"komut": "Banyo ışığını kırmızı yap", "json": "{\"oda\":\"banyo\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"kirmizi\"}"}
+{"komut": "Yatak odası klimasını aç", "json": "{\"oda\":\"yatak_odasi\",\"cihaz\":\"klima\",\"islem\":\"ac\"}"}
+{"komut": "Çocuk odası perdesini kapat", "json": "{\"oda\":\"cocuk_odasi\",\"cihaz\":\"perde\",\"islem\":\"kapat\"}"}
+{"komut": "Oturma odasının ışığı sönsün artık", "json": "{\"oda\":\"salon\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}"}
+{"komut": "Işıkları kapat, hepsini", "json": "{\"oda\":\"tum_ev\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}"}
+{"komut": "Salonda ışık yanmasın", "json": "{\"oda\":\"salon\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}"}
+{"komut": "Mutfağın ışığını açık bırakma, kapat", "json": "{\"oda\":\"mutfak\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}"}
+{"komut": "Çocukların odasındaki lambayı mora çevir", "json": "{\"oda\":\"cocuk_odasi\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"mor\"}"}
+{"komut": "Klimayı aç, salondakini", "json": "{\"oda\":\"salon\",\"cihaz\":\"klima\",\"islem\":\"ac\"}"}
+{"komut": "Banyonun perdesini aç da ışık girsin", "json": "{\"oda\":\"banyo\",\"cihaz\":\"perde\",\"islem\":\"ac\"}"}
+{"komut": "Salonun ışıklarını mavi yapar mısın acaba", "json": "{\"oda\":\"salon\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"mavi\"}"}
+{"komut": "Hava çok sıcak, salondaki klimayı aç", "json": "{\"oda\":\"salon\",\"cihaz\":\"klima\",\"islem\":\"ac\"}"}
+{"komut": "Uyuyacağım, yatak odasının ışığını kapat", "json": "{\"oda\":\"yatak_odasi\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}"}
+{"komut": "Misafir geliyor, salonun ışığını yak", "json": "{\"oda\":\"salon\",\"cihaz\":\"isik\",\"islem\":\"ac\"}"}
+{"komut": "Çocuk uyudu, çocuk odasının ışığını söndür", "json": "{\"oda\":\"cocuk_odasi\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}"}
+{"komut": "Mutfakta yemek yapıyorum, ışığı beyaz yap", "json": "{\"oda\":\"mutfak\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"beyaz\"}"}
+{"komut": "Banyoya giriyorum, ışığı yak", "json": "{\"oda\":\"banyo\",\"cihaz\":\"isik\",\"islem\":\"ac\"}"}
+{"komut": "Salondan çıkıyorum, ışıkları kapat", "json": "{\"oda\":\"salon\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}"}
+{"komut": "Evden çıkıyorum, bütün ışıkları kapat", "json": "{\"oda\":\"tum_ev\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}"}
+{"komut": "Akşam oldu, salonun perdelerini kapat", "json": "{\"oda\":\"salon\",\"cihaz\":\"perde\",\"islem\":\"kapat\"}"}
+{"komut": "Sabah oldu, yatak odasının perdelerini aç", "json": "{\"oda\":\"yatak_odasi\",\"cihaz\":\"perde\",\"islem\":\"ac\"}"}
+{"komut": "Parti var, salonun ışığını mor yap", "json": "{\"oda\":\"salon\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"mor\"}"}
+{"komut": "Mutfağın klimasını kapatır mısın, üşüdüm", "json": "{\"oda\":\"mutfak\",\"cihaz\":\"klima\",\"islem\":\"kapat\"}"}
+{"komut": "Çocuk odasında lamba yanıyor mu? Yanıyorsa söndür", "json": "{\"oda\":\"cocuk_odasi\",\"cihaz\":\"isik\",\"islem\":\"kapat\"}"}
+{"komut": "Yatak odasının ışığını loş değil, beyaz yap", "json": "{\"oda\":\"yatak_odasi\",\"cihaz\":\"isik\",\"islem\":\"renk\",\"deger\":\"beyaz\"}"}
+{"komut": "Banyonun klimasını çalıştırsana", "json": "{\"oda\":\"banyo\",\"cihaz\":\"klima\",\"islem\":\"ac\"}"}

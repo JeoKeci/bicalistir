@@ -1,0 +1,30 @@
+{
+ "aciklama": "T1 kör puanlama anahtarı (Claude alt ajanı modeli bilmeden puanlar). Resmî T1 = tekir örnekleri; masal_tr örnekleri körlüğü sağlamak ve karşılaştırma için.",
+ "karistirma_tohumu": 20261209,
+ "anahtar": {
+  "A": {
+   "model": "tekir",
+   "tohum": 1
+  },
+  "B": {
+   "model": "tekir",
+   "tohum": 2
+  },
+  "C": {
+   "model": "masal_tr",
+   "tohum": 2
+  },
+  "D": {
+   "model": "masal_tr",
+   "tohum": 1
+  },
+  "E": {
+   "model": "masal_tr",
+   "tohum": 3
+  },
+  "F": {
+   "model": "tekir",
+   "tohum": 3
+  }
+ }
+}

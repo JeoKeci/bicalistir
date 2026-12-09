@@ -1,0 +1,16 @@
+# Yerelde oluşan dosyalar (yayınlanmaz)
+__pycache__/
+radar/cihaz.json
+radar/kayitlar/
+cip/build/
+cip/sdkconfig
+cip/sdkconfig.old
+cip/modeller.bin
+cip/paket.json
+cip/olcumler/
+cip/indirilenler/
+egitim/veri/
+egitim/ciktilar/
+egitim/llama2.c/
+egitim/veri_evkomut/*
+!egitim/veri_evkomut/zor_gelistirme.jsonl

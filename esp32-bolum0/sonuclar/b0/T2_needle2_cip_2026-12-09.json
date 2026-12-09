@@ -1,0 +1,1059 @@
+{
+ "aciklama": "Needle 2 sınır testi, ESP32-S3 kartında (internet yok). andrisgauracs/needle-2-esp32 commit 61cafad, model Cactus-Compute/needle2 needle2.cact (SHA-256 b43aabfc…e5ba). Şema tools/ev_komutu.json (İngilizce adlar); çıktı eşleme tablosuyla T2 şemasına çevrildi. Akıl yürütme kapalı (!think 0).",
+ "tarih": "2026-12-09T01:25:44",
+ "model_satiri": "",
+ "onek_satiri": "EVT prefix tokens=162 ms=86247 sink=162 (cached for all requests)",
+ "esleme_tablosu": {
+  "room": {
+   "bizim_alan": "oda",
+   "degerler": {
+    "living_room": "salon",
+    "kitchen": "mutfak",
+    "bedroom": "yatak_odasi",
+    "kids_room": "cocuk_odasi",
+    "bathroom": "banyo",
+    "whole_house": "tum_ev"
+   }
+  },
+  "device": {
+   "bizim_alan": "cihaz",
+   "degerler": {
+    "light": "isik",
+    "air_conditioner": "klima",
+    "curtain": "perde"
+   }
+  },
+  "action": {
+   "bizim_alan": "islem",
+   "degerler": {
+    "on": "ac",
+    "off": "kapat",
+    "color": "renk"
+   }
+  },
+  "color": {
+   "bizim_alan": "deger",
+   "degerler": {
+    "red": "kirmizi",
+    "green": "yesil",
+    "blue": "mavi",
+    "purple": "mor",
+    "white": "beyaz"
+   }
+  }
+ },
+ "ozet": {
+  "tr": {
+   "tam_dogru": "1/20",
+   "ortalama_toplam_sn": 44.3,
+   "ortalama_uretim_tok_s": 1.43
+  },
+  "en": {
+   "tam_dogru": "12/20",
+   "ortalama_toplam_sn": 30.4,
+   "ortalama_uretim_tok_s": 1.47
+  }
+ },
+ "ciktilar": [
+  {
+   "dil": "tr",
+   "no": 1,
+   "komut": "Salonun ışığını aç",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"living_room\",\"device\":\"air_conditioner\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=living_room device=air_conditioner action=on color=blue",
+   "cevrilen": {
+    "oda": "salon",
+    "cihaz": "klima",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 27,
+   "istem_ms": 17324,
+   "uretim_token": 37,
+   "uretim_ms": 25822,
+   "tok_s": 1.43,
+   "toplam_sn": 45.9
+  },
+  {
+   "dil": "tr",
+   "no": 2,
+   "komut": "Mutfaktaki ışığı kapat",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kitchen\",\"device\":\"curtain\",\"action\":\"off\"}}]</tool_call>",
+   "act": "ACT home room=kitchen device=curtain action=off color=-",
+   "cevrilen": {
+    "oda": "mutfak",
+    "cihaz": "perde",
+    "islem": "kapat"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 26,
+   "istem_ms": 16665,
+   "uretim_token": 28,
+   "uretim_ms": 19386,
+   "tok_s": 1.44,
+   "toplam_sn": 38.9
+  },
+  {
+   "dil": "tr",
+   "no": 3,
+   "komut": "Yatak odasının ışığını kırmızı yap",
+   "beklenen": {
+    "oda": "yatak_odasi",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "kirmizi"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kids_room\",\"device\":\"curtain\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=kids_room device=curtain action=on color=blue",
+   "cevrilen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 43,
+   "istem_ms": 28051,
+   "uretim_token": 35,
+   "uretim_ms": 24995,
+   "tok_s": 1.4,
+   "toplam_sn": 56.0
+  },
+  {
+   "dil": "tr",
+   "no": 4,
+   "komut": "Salonu yak",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"living_room\",\"device\":\"light\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=living_room device=light action=on color=blue",
+   "cevrilen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "tam_dogru": true,
+   "hata": null,
+   "istem_token": 12,
+   "istem_ms": 7571,
+   "uretim_token": 33,
+   "uretim_ms": 22395,
+   "tok_s": 1.47,
+   "toplam_sn": 32.7
+  },
+  {
+   "dil": "tr",
+   "no": 5,
+   "komut": "Çocuk odasının ışıklarını söndür",
+   "beklenen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kids_room\",\"device\":\"light\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=kids_room device=light action=on color=blue",
+   "cevrilen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 37,
+   "istem_ms": 23997,
+   "uretim_token": 33,
+   "uretim_ms": 23322,
+   "tok_s": 1.41,
+   "toplam_sn": 50.1
+  },
+  {
+   "dil": "tr",
+   "no": 6,
+   "komut": "Banyonun ışığını mavi yap",
+   "beklenen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "mavi"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"bathroom\",\"device\":\"light\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=bathroom device=light action=on color=blue",
+   "cevrilen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 28,
+   "istem_ms": 17986,
+   "uretim_token": 32,
+   "uretim_ms": 22291,
+   "tok_s": 1.44,
+   "toplam_sn": 43.1
+  },
+  {
+   "dil": "tr",
+   "no": 7,
+   "komut": "Salondaki klimayı aç",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "klima",
+    "islem": "ac"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kids_room\",\"device\":\"curtain\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=kids_room device=curtain action=on color=blue",
+   "cevrilen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 19,
+   "istem_ms": 12085,
+   "uretim_token": 35,
+   "uretim_ms": 24079,
+   "tok_s": 1.45,
+   "toplam_sn": 38.9
+  },
+  {
+   "dil": "tr",
+   "no": 8,
+   "komut": "Yatak odasında klimayı kapat",
+   "beklenen": {
+    "oda": "yatak_odasi",
+    "cihaz": "klima",
+    "islem": "kapat"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kids_room\",\"device\":\"curtain\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=kids_room device=curtain action=on color=blue",
+   "cevrilen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 23,
+   "istem_ms": 14695,
+   "uretim_token": 35,
+   "uretim_ms": 24241,
+   "tok_s": 1.44,
+   "toplam_sn": 41.7
+  },
+  {
+   "dil": "tr",
+   "no": 9,
+   "komut": "Salonun perdelerini kapat",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "perde",
+    "islem": "kapat"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"living_room\",\"device\":\"curtain\",\"action\":\"on\",\"color\":\"purple\"}}]</tool_call>",
+   "act": "ACT home room=living_room device=curtain action=on color=purple",
+   "cevrilen": {
+    "oda": "salon",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 17,
+   "istem_ms": 10787,
+   "uretim_token": 36,
+   "uretim_ms": 24704,
+   "tok_s": 1.46,
+   "toplam_sn": 38.3
+  },
+  {
+   "dil": "tr",
+   "no": 10,
+   "komut": "Mutfak perdesini aç",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kids_room\",\"device\":\"curtain\",\"action\":\"off\"}}]</tool_call>",
+   "act": "ACT home room=kids_room device=curtain action=off color=-",
+   "cevrilen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "perde",
+    "islem": "kapat"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 16,
+   "istem_ms": 10142,
+   "uretim_token": 29,
+   "uretim_ms": 19759,
+   "tok_s": 1.47,
+   "toplam_sn": 32.7
+  },
+  {
+   "dil": "tr",
+   "no": 11,
+   "komut": "Evdeki bütün ışıkları kapat",
+   "beklenen": {
+    "oda": "tum_ev",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kids_room\",\"device\":\"curtain\",\"action\":\"off\"}}]</tool_call>",
+   "act": "ACT home room=kids_room device=curtain action=off color=-",
+   "cevrilen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "perde",
+    "islem": "kapat"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 29,
+   "istem_ms": 18650,
+   "uretim_token": 29,
+   "uretim_ms": 20186,
+   "tok_s": 1.44,
+   "toplam_sn": 41.6
+  },
+  {
+   "dil": "tr",
+   "no": 12,
+   "komut": "Salonun ışığını yeşile çevir",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "yesil"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"living_room\",\"device\":\"light\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=living_room device=light action=on color=blue",
+   "cevrilen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 35,
+   "istem_ms": 22652,
+   "uretim_token": 33,
+   "uretim_ms": 23250,
+   "tok_s": 1.42,
+   "toplam_sn": 48.8
+  },
+  {
+   "dil": "tr",
+   "no": 13,
+   "komut": "Mutfağın ışığını yak lütfen",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"living_room\",\"device\":\"light\",\"action\":\"off\"}}]</tool_call>",
+   "act": "ACT home room=living_room device=light action=off color=-",
+   "cevrilen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 36,
+   "istem_ms": 23323,
+   "uretim_token": 27,
+   "uretim_ms": 18970,
+   "tok_s": 1.42,
+   "toplam_sn": 45.0
+  },
+  {
+   "dil": "tr",
+   "no": 14,
+   "komut": "Çocuk odasındaki ışığı mor yap",
+   "beklenen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "mor"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kids_room\",\"device\":\"light\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=kids_room device=light action=on color=blue",
+   "cevrilen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 32,
+   "istem_ms": 20648,
+   "uretim_token": 33,
+   "uretim_ms": 23145,
+   "tok_s": 1.43,
+   "toplam_sn": 46.5
+  },
+  {
+   "dil": "tr",
+   "no": 15,
+   "komut": "Banyoda ışık açık kalmış, kapatır mısın",
+   "beklenen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"bathroom\",\"device\":\"curtain\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=bathroom device=curtain action=on color=blue",
+   "cevrilen": {
+    "oda": "banyo",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 45,
+   "istem_ms": 29413,
+   "uretim_token": 34,
+   "uretim_ms": 24334,
+   "tok_s": 1.4,
+   "toplam_sn": 56.6
+  },
+  {
+   "dil": "tr",
+   "no": 16,
+   "komut": "Salonun ışığını kapatma, kırmızı yap",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "kirmizi"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"living_room\",\"device\":\"curtain\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=living_room device=curtain action=on color=blue",
+   "cevrilen": {
+    "oda": "salon",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 41,
+   "istem_ms": 26694,
+   "uretim_token": 35,
+   "uretim_ms": 24915,
+   "tok_s": 1.4,
+   "toplam_sn": 54.4
+  },
+  {
+   "dil": "tr",
+   "no": 17,
+   "komut": "Yatak odasının perdelerini aç",
+   "beklenen": {
+    "oda": "yatak_odasi",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kids_room\",\"device\":\"air_conditioner\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=kids_room device=air_conditioner action=on color=blue",
+   "cevrilen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "klima",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 24,
+   "istem_ms": 15351,
+   "uretim_token": 37,
+   "uretim_ms": 25702,
+   "tok_s": 1.44,
+   "toplam_sn": 43.9
+  },
+  {
+   "dil": "tr",
+   "no": 18,
+   "komut": "Klimayı kapat, mutfaktaki",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "klima",
+    "islem": "kapat"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kids_room\",\"device\":\"curtain\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=kids_room device=curtain action=on color=blue",
+   "cevrilen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 20,
+   "istem_ms": 12736,
+   "uretim_token": 35,
+   "uretim_ms": 24121,
+   "tok_s": 1.45,
+   "toplam_sn": 39.6
+  },
+  {
+   "dil": "tr",
+   "no": 19,
+   "komut": "Bütün evin ışıklarını beyaz yap",
+   "beklenen": {
+    "oda": "tum_ev",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "beyaz"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"bathroom\",\"device\":\"light\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=bathroom device=light action=on color=blue",
+   "cevrilen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 31,
+   "istem_ms": 19979,
+   "uretim_token": 32,
+   "uretim_ms": 22392,
+   "tok_s": 1.43,
+   "toplam_sn": 45.2
+  },
+  {
+   "dil": "tr",
+   "no": 20,
+   "komut": "Çocuk odasının klimasını aç",
+   "beklenen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "klima",
+    "islem": "ac"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kids_room\",\"device\":\"curtain\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=kids_room device=curtain action=on color=blue",
+   "cevrilen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 29,
+   "istem_ms": 18648,
+   "uretim_token": 35,
+   "uretim_ms": 24466,
+   "tok_s": 1.43,
+   "toplam_sn": 46.0
+  },
+  {
+   "dil": "en",
+   "no": 1,
+   "komut": "Turn on the living room light",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"living_room\",\"device\":\"light\",\"action\":\"on\"}}]</tool_call>",
+   "act": "ACT home room=living_room device=light action=on color=-",
+   "cevrilen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "tam_dogru": true,
+   "hata": null,
+   "istem_token": 13,
+   "istem_ms": 8210,
+   "uretim_token": 27,
+   "uretim_ms": 18274,
+   "tok_s": 1.48,
+   "toplam_sn": 29.2
+  },
+  {
+   "dil": "en",
+   "no": 2,
+   "komut": "Turn off the kitchen light",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kitchen\",\"device\":\"light\",\"action\":\"off\"}}]</tool_call>",
+   "act": "ACT home room=kitchen device=light action=off color=-",
+   "cevrilen": {
+    "oda": "mutfak",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "tam_dogru": true,
+   "hata": null,
+   "istem_token": 14,
+   "istem_ms": 8853,
+   "uretim_token": 26,
+   "uretim_ms": 17613,
+   "tok_s": 1.48,
+   "toplam_sn": 29.2
+  },
+  {
+   "dil": "en",
+   "no": 3,
+   "komut": "Make the bedroom light red",
+   "beklenen": {
+    "oda": "yatak_odasi",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "kirmizi"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"bedroom\",\"device\":\"light\",\"action\":\"on\",\"color\":\"red\"}}]</tool_call>",
+   "act": "ACT home room=bedroom device=light action=on color=red",
+   "cevrilen": {
+    "oda": "yatak_odasi",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 13,
+   "istem_ms": 8212,
+   "uretim_token": 30,
+   "uretim_ms": 20348,
+   "tok_s": 1.47,
+   "toplam_sn": 31.3
+  },
+  {
+   "dil": "en",
+   "no": 4,
+   "komut": "Light up the living room",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"living_room\",\"device\":\"light\",\"action\":\"on\"}}]</tool_call>",
+   "act": "ACT home room=living_room device=light action=on color=-",
+   "cevrilen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "tam_dogru": true,
+   "hata": null,
+   "istem_token": 12,
+   "istem_ms": 7570,
+   "uretim_token": 27,
+   "uretim_ms": 18238,
+   "tok_s": 1.48,
+   "toplam_sn": 28.6
+  },
+  {
+   "dil": "en",
+   "no": 5,
+   "komut": "Switch off the lights in the kids' room",
+   "beklenen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "needle_ham": "[]</tool_call>",
+   "act": "ACT none",
+   "cevrilen": null,
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 19,
+   "istem_ms": 12085,
+   "uretim_token": 3,
+   "uretim_ms": 2061,
+   "tok_s": 1.46,
+   "toplam_sn": 16.9
+  },
+  {
+   "dil": "en",
+   "no": 6,
+   "komut": "Make the bathroom light blue",
+   "beklenen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "mavi"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"bathroom\",\"device\":\"light\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=bathroom device=light action=on color=blue",
+   "cevrilen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 15,
+   "istem_ms": 9497,
+   "uretim_token": 32,
+   "uretim_ms": 21817,
+   "tok_s": 1.47,
+   "toplam_sn": 34.1
+  },
+  {
+   "dil": "en",
+   "no": 7,
+   "komut": "Turn on the air conditioner in the living room",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "klima",
+    "islem": "ac"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"living_room\",\"device\":\"air_conditioner\",\"action\":\"on\"}}]</tool_call>",
+   "act": "ACT home room=living_room device=air_conditioner action=on color=-",
+   "cevrilen": {
+    "oda": "salon",
+    "cihaz": "klima",
+    "islem": "ac"
+   },
+   "tam_dogru": true,
+   "hata": null,
+   "istem_token": 17,
+   "istem_ms": 10789,
+   "uretim_token": 31,
+   "uretim_ms": 21191,
+   "tok_s": 1.46,
+   "toplam_sn": 34.7
+  },
+  {
+   "dil": "en",
+   "no": 8,
+   "komut": "Turn off the air conditioner in the bedroom",
+   "beklenen": {
+    "oda": "yatak_odasi",
+    "cihaz": "klima",
+    "islem": "kapat"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"bedroom\",\"device\":\"air_conditioner\",\"action\":\"off\"}}]</tool_call>",
+   "act": "ACT home room=bedroom device=air_conditioner action=off color=-",
+   "cevrilen": {
+    "oda": "yatak_odasi",
+    "cihaz": "klima",
+    "islem": "kapat"
+   },
+   "tam_dogru": true,
+   "hata": null,
+   "istem_token": 17,
+   "istem_ms": 10787,
+   "uretim_token": 29,
+   "uretim_ms": 19794,
+   "tok_s": 1.47,
+   "toplam_sn": 33.3
+  },
+  {
+   "dil": "en",
+   "no": 9,
+   "komut": "Close the living room curtains",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "perde",
+    "islem": "kapat"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"living_room\",\"device\":\"curtain\",\"action\":\"off\"}}]</tool_call>",
+   "act": "ACT home room=living_room device=curtain action=off color=-",
+   "cevrilen": {
+    "oda": "salon",
+    "cihaz": "perde",
+    "islem": "kapat"
+   },
+   "tam_dogru": true,
+   "hata": null,
+   "istem_token": 14,
+   "istem_ms": 8852,
+   "uretim_token": 29,
+   "uretim_ms": 19690,
+   "tok_s": 1.47,
+   "toplam_sn": 31.3
+  },
+  {
+   "dil": "en",
+   "no": 10,
+   "komut": "Open the kitchen curtain",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kitchen\",\"device\":\"curtain\",\"action\":\"on\"}}]</tool_call>",
+   "act": "ACT home room=kitchen device=curtain action=on color=-",
+   "cevrilen": {
+    "oda": "mutfak",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "tam_dogru": true,
+   "hata": null,
+   "istem_token": 14,
+   "istem_ms": 8852,
+   "uretim_token": 28,
+   "uretim_ms": 18997,
+   "tok_s": 1.47,
+   "toplam_sn": 30.7
+  },
+  {
+   "dil": "en",
+   "no": 11,
+   "komut": "Turn off all the lights in the house",
+   "beklenen": {
+    "oda": "tum_ev",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "needle_ham": "[]</tool_call>",
+   "act": "ACT none",
+   "cevrilen": null,
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 16,
+   "istem_ms": 10143,
+   "uretim_token": 3,
+   "uretim_ms": 2049,
+   "tok_s": 1.46,
+   "toplam_sn": 14.9
+  },
+  {
+   "dil": "en",
+   "no": 12,
+   "komut": "Switch the living room light to green",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "yesil"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"living_room\",\"device\":\"light\",\"action\":\"on\",\"color\":\"green\"}}]</tool_call>",
+   "act": "ACT home room=living_room device=light action=on color=green",
+   "cevrilen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 15,
+   "istem_ms": 9497,
+   "uretim_token": 33,
+   "uretim_ms": 22517,
+   "tok_s": 1.47,
+   "toplam_sn": 34.7
+  },
+  {
+   "dil": "en",
+   "no": 13,
+   "komut": "Please turn on the kitchen light",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kitchen\",\"device\":\"light\",\"action\":\"on\"}}]</tool_call>",
+   "act": "ACT home room=kitchen device=light action=on color=-",
+   "cevrilen": {
+    "oda": "mutfak",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "tam_dogru": true,
+   "hata": null,
+   "istem_token": 15,
+   "istem_ms": 9496,
+   "uretim_token": 26,
+   "uretim_ms": 17647,
+   "tok_s": 1.47,
+   "toplam_sn": 29.9
+  },
+  {
+   "dil": "en",
+   "no": 14,
+   "komut": "Make the kids' room light purple",
+   "beklenen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "mor"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kids_room\",\"device\":\"light\",\"action\":\"on\",\"color\":\"purple\"}}]</tool_call>",
+   "act": "ACT home room=kids_room device=light action=on color=purple",
+   "cevrilen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "isik",
+    "islem": "ac"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 17,
+   "istem_ms": 10788,
+   "uretim_token": 34,
+   "uretim_ms": 23299,
+   "tok_s": 1.46,
+   "toplam_sn": 36.9
+  },
+  {
+   "dil": "en",
+   "no": 15,
+   "komut": "The bathroom light was left on, can you turn it off",
+   "beklenen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"bathroom\",\"device\":\"light\",\"action\":\"off\"}}]</tool_call>",
+   "act": "ACT home room=bathroom device=light action=off color=-",
+   "cevrilen": {
+    "oda": "banyo",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "tam_dogru": true,
+   "hata": null,
+   "istem_token": 20,
+   "istem_ms": 12736,
+   "uretim_token": 26,
+   "uretim_ms": 17799,
+   "tok_s": 1.46,
+   "toplam_sn": 33.3
+  },
+  {
+   "dil": "en",
+   "no": 16,
+   "komut": "Don't turn off the living room light, make it red",
+   "beklenen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "kirmizi"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"living_room\",\"device\":\"light\",\"action\":\"off\",\"color\":\"red\"}}]</tool_call>",
+   "act": "ACT home room=living_room device=light action=off color=red",
+   "cevrilen": {
+    "oda": "salon",
+    "cihaz": "isik",
+    "islem": "kapat"
+   },
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 20,
+   "istem_ms": 12735,
+   "uretim_token": 32,
+   "uretim_ms": 22007,
+   "tok_s": 1.45,
+   "toplam_sn": 37.4
+  },
+  {
+   "dil": "en",
+   "no": 17,
+   "komut": "Open the bedroom curtains",
+   "beklenen": {
+    "oda": "yatak_odasi",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"bedroom\",\"device\":\"curtain\",\"action\":\"on\",\"color\":\"blue\"}}]</tool_call>",
+   "act": "ACT home room=bedroom device=curtain action=on color=blue",
+   "cevrilen": {
+    "oda": "yatak_odasi",
+    "cihaz": "perde",
+    "islem": "ac"
+   },
+   "tam_dogru": true,
+   "hata": null,
+   "istem_token": 14,
+   "istem_ms": 8854,
+   "uretim_token": 33,
+   "uretim_ms": 22476,
+   "tok_s": 1.47,
+   "toplam_sn": 34.0
+  },
+  {
+   "dil": "en",
+   "no": 18,
+   "komut": "Turn off the air conditioner, the one in the kitchen",
+   "beklenen": {
+    "oda": "mutfak",
+    "cihaz": "klima",
+    "islem": "kapat"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kitchen\",\"device\":\"air_conditioner\",\"action\":\"off\"}}]</tool_call>",
+   "act": "ACT home room=kitchen device=air_conditioner action=off color=-",
+   "cevrilen": {
+    "oda": "mutfak",
+    "cihaz": "klima",
+    "islem": "kapat"
+   },
+   "tam_dogru": true,
+   "hata": null,
+   "istem_token": 21,
+   "istem_ms": 13386,
+   "uretim_token": 30,
+   "uretim_ms": 20631,
+   "tok_s": 1.45,
+   "toplam_sn": 36.7
+  },
+  {
+   "dil": "en",
+   "no": 19,
+   "komut": "Make all the lights in the house white",
+   "beklenen": {
+    "oda": "tum_ev",
+    "cihaz": "isik",
+    "islem": "renk",
+    "deger": "beyaz"
+   },
+   "needle_ham": "[]</tool_call>",
+   "act": "ACT none",
+   "cevrilen": null,
+   "tam_dogru": false,
+   "hata": null,
+   "istem_token": 16,
+   "istem_ms": 10141,
+   "uretim_token": 3,
+   "uretim_ms": 2049,
+   "tok_s": 1.46,
+   "toplam_sn": 14.9
+  },
+  {
+   "dil": "en",
+   "no": 20,
+   "komut": "Turn on the air conditioner in the kids' room",
+   "beklenen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "klima",
+    "islem": "ac"
+   },
+   "needle_ham": "[{\"name\":\"home_command\",\"arguments\":{\"room\":\"kids_room\",\"device\":\"air_conditioner\",\"action\":\"on\"}}]</tool_call>",
+   "act": "ACT home room=kids_room device=air_conditioner action=on color=-",
+   "cevrilen": {
+    "oda": "cocuk_odasi",
+    "cihaz": "klima",
+    "islem": "ac"
+   },
+   "tam_dogru": true,
+   "hata": null,
+   "istem_token": 19,
+   "istem_ms": 12086,
+   "uretim_token": 31,
+   "uretim_ms": 21266,
+   "tok_s": 1.46,
+   "toplam_sn": 36.2
+  }
+ ]
+}

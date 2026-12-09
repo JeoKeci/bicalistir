@@ -1,0 +1,34 @@
+{
+ "aciklama": "T1 masalları ve T5 hızı çipte (ESP32-S3, internet yok, Wi-Fi/Bluetooth başlatılmadı). Ham metin; puanlama ayrı.",
+ "model": "tekir",
+ "tarih": "2026-12-09T00:00:58",
+ "ayar": {
+  "baslangic": "Bir gün Tekir",
+  "yeni_token": 200,
+  "sicaklik": 0.8,
+  "top_p": 0.9,
+  "ilk_tohum": 1
+ },
+ "ornekler": [
+  {
+   "tohum": 1,
+   "yeni_token": 169,
+   "tok_s": 40.69,
+   "metin": "Bir gün Tekir bir sokakta bir tavşan gördü. Tavşanın sesini duydu ve saklandı. Tavşan çok korktu. Ağladı. \"Gölge saklanıyor,\" dedi. Tavşan güldü ve \"Evet, seni tekrar kolaycağım,\" dedi.\n\nSonra Tavşan'a dokundu. Tavşanın sessizce kızdı. Kendisiyle bahçeye gitti. Parka gitti. Tavşan çok sevindi. Ağaçlara tırmandı."
+  },
+  {
+   "tohum": 2,
+   "yeni_token": 200,
+   "tok_s": 37.97,
+   "metin": "Bir gün Tekir bir kedi gördü. Kediyi gördü. Kedi Pamuk'u yakalamak istedi. Pamuk üzüldü. \"Ne oldu?\" diye sordu. Tekir her yere düştü ve sihirli bir canavar gördü. Tekir onu görünce güldü. \"Merhaba!\" dedi. \"Kedi çok iyi bir kedi! Kedi Pamuk gibi havladı. Pamuk, ağaçlara tırmandı, sonra kedi, tekrar oynamaya başladı. Kedi de şaşırdı.\n\nPamuk'u her gün gökyüzüne doğru koştu."
+  },
+  {
+   "tohum": 3,
+   "yeni_token": 200,
+   "tok_s": 37.98,
+   "metin": "Bir gün Tekir bir kedi yürüdü. Kedi ona baktı. Kedi uçurtma yakalamak istedi. Ağaçların altında bir tüyleri vardı. Topu aldı ve çamura koydu. Sonra sonra bir salıncakta sallandı. Eve girdi. Tekir kediye yaklaştı ve salıncakta sallandı. Tekir onu bıraktı.\n\nTekir salıncakta sallandı, kuyruğunu salladı. Tekir'e yaklaştı ve uyudu. Tekir onu takip etti. Çok eğlendi. Kedi ona"
+  }
+ ],
+ "T5_hiz_tok_s_3_ortalama": 42.24,
+ "olc_ham": "/olc\n>>> Bir gün Tekir bir sopayı fırına aldı. İçinde bir top vardı, sopayı. Topa düşmüştü. Topu fırlattı. Dede üzüldü. Dedeyi yemek istedi. Topu taktı ve gözlerini açtı. Küçük bir çocuk sopayı gördü. Toprağın üstünde uçuyordu.\n\nSolucanın üstünde uçuyordu. Topu yakaladı ve çok eğlendi. İkisi de aynı zamandaydı. Topunun içinde koşuyordu. Topu\n[200 yeni token, 37.98 tok/s, tohum 4]\n>>> Bir gün Tekir bir müzik çaldı. Kapıyı açtı ve ağaca tırmanmaya başladı. Kapıya gitti. Kapı çok lezzetliydi! Tekir müzik dinledi ve güldü. Birlikte kurudular ve çok eğlendiler.\n\nArtık büyük bir arkadaşı vardı. Elif, karşıya gitmek istedi. Ama önce bir sepet buldu. Elif, yumuşak bir şeyi istedi. Sepetin okuduğunu söyledi.\n\nDiğer müzikler kahkahalarla k\n[200 yeni token, 37.98 tok/s, tohum 5]\n>>> Bir gün Tekir bir kedi yeni bir kedi gördü. Kedi çok üzüldü. Kedi geri kaçtı! Gözleri kapandı. Kedi ve tekir kediye fırlattı. Kedi de gülümsedi. \"Sen de küçük benim!\" dedi.\n[82 yeni token, 50.77 tok/s, tohum 6]\nOLCUM: 3 calistirma ortalamasi 42.24 tok/s (model tekir, iki cekirdek)\n\ntekir>"
+}

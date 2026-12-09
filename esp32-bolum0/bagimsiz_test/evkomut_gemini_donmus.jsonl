@@ -1,0 +1,49 @@
+{"no": 1, "tur": "dogrudan", "komut": "Salonun ışığını aç.", "beklenen": {"oda": "salon", "cihaz": "isik", "islem": "ac"}}
+{"no": 2, "tur": "kibar", "komut": "Yatak odasının perdesini örter misin lütfen?", "beklenen": {"oda": "yatak_odasi", "cihaz": "perde", "islem": "kapat"}}
+{"no": 3, "tur": "gunluk", "komut": "Ya şu salonun ışığını bi' yakıver be.", "beklenen": {"oda": "salon", "cihaz": "isik", "islem": "ac"}}
+{"no": 4, "tur": "dolayli", "komut": "Salonun perdesi hâlâ kapalı kalmış, dışarıyı hiç göremiyoruz.", "beklenen": {"oda": "salon", "cihaz": "perde", "islem": "ac"}}
+{"no": 5, "tur": "yazim", "komut": "salnun isigini krmizi yap", "beklenen": {"oda": "salon", "cihaz": "isik", "islem": "renk", "deger": "kirmizi"}}
+{"no": 6, "tur": "dogrudan", "komut": "Mutfak perdesini kapat.", "beklenen": {"oda": "mutfak", "cihaz": "perde", "islem": "kapat"}}
+{"no": 7, "tur": "kibar", "komut": "Rica etsem çocuk odasının klimasını açabilir misin?", "beklenen": {"oda": "cocuk_odasi", "cihaz": "klima", "islem": "ac"}}
+{"no": 8, "tur": "gunluk", "komut": "Hadi bi' zahmet tüm evin ışıklarını mavi yapalım.", "beklenen": {"oda": "tum_ev", "cihaz": "isik", "islem": "renk", "deger": "mavi"}}
+{"no": 9, "tur": "dolayli", "komut": "Mutfakta sıcaktan piştik, klima da duruyor hâlâ.", "beklenen": {"oda": "mutfak", "cihaz": "klima", "islem": "ac"}}
+{"no": 10, "tur": "yazim", "komut": "mutfkta klimyi ac", "beklenen": {"oda": "mutfak", "cihaz": "klima", "islem": "ac"}}
+{"no": 11, "tur": "dogrudan", "komut": "Yatak odasındaki klimayı çalıştır.", "beklenen": {"oda": "yatak_odasi", "cihaz": "klima", "islem": "ac"}}
+{"no": 12, "tur": "kibar", "komut": "Salondaki ışığı mor yapabilir misin acaba?", "beklenen": {"oda": "salon", "cihaz": "isik", "islem": "renk", "deger": "mor"}}
+{"no": 13, "tur": "gunluk", "komut": "Abi mutfaktaki perdeyi bi' açıver de hava alsın.", "beklenen": {"oda": "mutfak", "cihaz": "perde", "islem": "ac"}}
+{"no": 15, "tur": "yazim", "komut": "yatk odasi prdeyi ac", "beklenen": {"oda": "yatak_odasi", "cihaz": "perde", "islem": "ac"}}
+{"no": 16, "tur": "dogrudan", "komut": "Çocuk odasının lambasını söndür.", "beklenen": {"oda": "cocuk_odasi", "cihaz": "isik", "islem": "kapat"}}
+{"no": 17, "tur": "kibar", "komut": "Mutfak lambasını yakar mısın, zahmet olmazsa?", "beklenen": {"oda": "mutfak", "cihaz": "isik", "islem": "ac"}}
+{"no": 18, "tur": "gunluk", "komut": "Şey, yatak odasındaki klimayı kapatıversene sana zahmet.", "beklenen": {"oda": "yatak_odasi", "cihaz": "klima", "islem": "kapat"}}
+{"no": 19, "tur": "dolayli", "komut": "Çocuk odasında güneş içeri çok vuruyor, perde hâlâ açık kalmış.", "beklenen": {"oda": "cocuk_odasi", "cihaz": "perde", "islem": "kapat"}}
+{"no": 20, "tur": "yazim", "komut": "cocuk odasnin isigni yesl yap", "beklenen": {"oda": "cocuk_odasi", "cihaz": "isik", "islem": "renk", "deger": "yesil"}}
+{"no": 21, "tur": "dogrudan", "komut": "Banyodaki ışığı beyaz yap.", "beklenen": {"oda": "banyo", "cihaz": "isik", "islem": "renk", "deger": "beyaz"}}
+{"no": 22, "tur": "kibar", "komut": "Banyodaki ışığı açabilir misin lütfen?", "beklenen": {"oda": "banyo", "cihaz": "isik", "islem": "ac"}}
+{"no": 23, "tur": "gunluk", "komut": "Çocuk odasının perdesini bi' kapatıver de rahat uyusunlar.", "beklenen": {"oda": "cocuk_odasi", "cihaz": "perde", "islem": "kapat"}}
+{"no": 24, "tur": "dolayli", "komut": "Banyoda zifiri karanlıkta kaldım, lamba yanmıyor.", "beklenen": {"oda": "banyo", "cihaz": "isik", "islem": "ac"}}
+{"no": 25, "tur": "yazim", "komut": "bnyonun isigini kpat", "beklenen": {"oda": "banyo", "cihaz": "isik", "islem": "kapat"}}
+{"no": 26, "tur": "dogrudan", "komut": "Tüm evin perdelerini aç.", "beklenen": {"oda": "tum_ev", "cihaz": "perde", "islem": "ac"}}
+{"no": 27, "tur": "kibar", "komut": "Evin tamamındaki klimaları kapatabilir misin?", "beklenen": {"oda": "tum_ev", "cihaz": "klima", "islem": "kapat"}}
+{"no": 28, "tur": "gunluk", "komut": "Valla şu banyonun ışığını bi' kırmızı yap bakalım nasıl duracak.", "beklenen": {"oda": "banyo", "cihaz": "isik", "islem": "renk", "deger": "kirmizi"}}
+{"no": 29, "tur": "dolayli", "komut": "Salonda klima gereksiz yere çalışıyor, içerisi buz gibi oldu.", "beklenen": {"oda": "salon", "cihaz": "klima", "islem": "kapat"}}
+{"no": 30, "tur": "yazim", "komut": "tum evin isklarni ac", "beklenen": {"oda": "tum_ev", "cihaz": "isik", "islem": "ac"}}
+{"no": 31, "tur": "dogrudan", "komut": "Salondaki klimayı durdur.", "beklenen": {"oda": "salon", "cihaz": "klima", "islem": "kapat"}}
+{"no": 32, "tur": "kibar", "komut": "Çocuk odasının ışığını maviye çevirebilir misin?", "beklenen": {"oda": "cocuk_odasi", "cihaz": "isik", "islem": "renk", "deger": "mavi"}}
+{"no": 33, "tur": "gunluk", "komut": "Evin her yerindeki klimaları bi' açalım artık ya.", "beklenen": {"oda": "tum_ev", "cihaz": "klima", "islem": "ac"}}
+{"no": 34, "tur": "dolayli", "komut": "Tüm evden çıkıyoruz artık, perdeler açık kalmasın.", "beklenen": {"oda": "tum_ev", "cihaz": "perde", "islem": "kapat"}}
+{"no": 35, "tur": "yazim", "komut": "salndaki prdeyi kpat", "beklenen": {"oda": "salon", "cihaz": "perde", "islem": "kapat"}}
+{"no": 36, "tur": "dogrudan", "komut": "Mutfak aydınlatmasını yeşil renge çevir.", "beklenen": {"oda": "mutfak", "cihaz": "isik", "islem": "renk", "deger": "yesil"}}
+{"no": 37, "tur": "kibar", "komut": "Salondaki perdeleri açar mısın lütfen?", "beklenen": {"oda": "salon", "cihaz": "perde", "islem": "ac"}}
+{"no": 38, "tur": "gunluk", "komut": "Kanka salonun ışığını söndürsene, gerek kalmadı.", "beklenen": {"oda": "salon", "cihaz": "isik", "islem": "kapat"}}
+{"no": 39, "tur": "dolayli", "komut": "Yatak odasındaki ışığın rengi çok sıktı, biraz mor ortam iyi giderdi.", "beklenen": {"oda": "yatak_odasi", "cihaz": "isik", "islem": "renk", "deger": "mor"}}
+{"no": 40, "tur": "yazim", "komut": "yatak odasnin isigni mvi yap", "beklenen": {"oda": "yatak_odasi", "cihaz": "isik", "islem": "renk", "deger": "mavi"}}
+{"no": 41, "tur": "dogrudan", "komut": "Banyonun ışığını kapat.", "beklenen": {"oda": "banyo", "cihaz": "isik", "islem": "kapat"}}
+{"no": 42, "tur": "kibar", "komut": "Yatak odasının lambasını kırmızı yapabilir misin?", "beklenen": {"oda": "yatak_odasi", "cihaz": "isik", "islem": "renk", "deger": "kirmizi"}}
+{"no": 43, "tur": "gunluk", "komut": "Heh, çocuk odasındaki lambayı bi' beyaza çekiver.", "beklenen": {"oda": "cocuk_odasi", "cihaz": "isik", "islem": "renk", "deger": "beyaz"}}
+{"no": 44, "tur": "dolayli", "komut": "Banyodaki lamba boşa yanıyor, kimse yok orada.", "beklenen": {"oda": "banyo", "cihaz": "isik", "islem": "kapat"}}
+{"no": 45, "tur": "yazim", "komut": "cocuk odsi klmayi kpat", "beklenen": {"oda": "cocuk_odasi", "cihaz": "klima", "islem": "kapat"}}
+{"no": 46, "tur": "dogrudan", "komut": "Evdeki bütün ışıkları söndür.", "beklenen": {"oda": "tum_ev", "cihaz": "isik", "islem": "kapat"}}
+{"no": 47, "tur": "kibar", "komut": "Mutfaktaki klimayı kapatır mısın rica etsem?", "beklenen": {"oda": "mutfak", "cihaz": "klima", "islem": "kapat"}}
+{"no": 48, "tur": "gunluk", "komut": "Mutfaktaki ışığı da kapatıver de çıkalım.", "beklenen": {"oda": "mutfak", "cihaz": "isik", "islem": "kapat"}}
+{"no": 49, "tur": "dolayli", "komut": "Evin her tarafında ışıklar sönük, akşam oldu artık.", "beklenen": {"oda": "tum_ev", "cihaz": "isik", "islem": "ac"}}
+{"no": 50, "tur": "yazim", "komut": "mutfk isigini ac", "beklenen": {"oda": "mutfak", "cihaz": "isik", "islem": "ac"}}
