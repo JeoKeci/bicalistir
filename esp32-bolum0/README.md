@@ -1,5 +1,7 @@
 # ESP32-S3'te internetsiz Türkçe yapay zekâ ve Wi-Fi radarı (Bölüm 0)
 
+[Ana sayfa](../README.md) | Video: [Kendi Yapay Zekâmı 1.138 TL'lik Çipe Kurdum (İnternet Yok)](https://youtu.be/-JLFMyyaNu8)
+
 [Bi' Çalıştır](https://www.youtube.com/@bicalistir) kanalındaki **Yerel Yapay Zekâ Merdiveni**'nin ilk basamağı. Kod bilmiyorum; hepsini Claude'la kurdum. Bu klasörde videodaki iki deneyin kodları, eğittiğimiz üç model ve ölçümlerin ham çıktıları var:
 
 1. **Kendi Türkçe yapay zekâm:** 1 MB'lık üç dil modeli kartın içinde, internetsiz çalışıyor. Biri Türkçe masal yazıyor, biri Tekir adlı kedinin masallarını, biri de Türkçe ev komutunu JSON'a çevirip karttaki ışığı yakıyor.

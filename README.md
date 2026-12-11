@@ -1,89 +1,24 @@
-# 0 TL 7/24 Otomatik Haber & Dikey Video Sistemi
+# Bi' Çalıştır
 
-> **Sıfır kiralık sunucu (VPS), sıfır aylık ses klonlama aboneliği, sıfır satış ortaklığı (affiliate) linki.**
+"Düzelttim" dedi. Bi' çalıştır bakalım.
 
-Bu depo, resmi duyuru sayfalarını ve RSS/Atom akışlarını **bilgisayarınız kapalıyken bile 7/24 ücretsiz** takip eden, yeni gelişme çıktığında **Telegram** üzerinden anında bildirim gönderen ve kendi bilgisayarınızda **0 TL** maliyetle dikey (`9:16`) video üreten açık kaynak başlangıç şablonudur.
+[Bi' Çalıştır](https://www.youtube.com/@bicalistir) YouTube kanalındaki videoların kodları, verileri ve ölçüm sonuçları bu depoda. Her videonun kendi klasörü var. Videoda ne yaptıysak klasörde de o duruyor; sen de kendi bilgisayarında açıp bi' çalıştırabilesin diye. Kod bilmiyorum; buradakilerin hepsini yapay zekâyla kurdum.
 
----
+## Videolar
 
-## Mimari (3 Ücretsiz Parça)
+En yenisi en üstte.
 
-1. **7/24 Gözcü — GitHub Actions (`0 TL`):**
-   - `.github/workflows/kontrol.yml` her saat bir kez çalışır (saat başından 17 dakika sonra; GitHub saat başlarında zamanlanmış işleri geciktirebiliyor).
-   - `takip.py` hiçbir harici kütüphane istemez (yalnız Python standart kütüphanesi).
-   - **Açık (public) depoda** GitHub'ın standart çalıştırıcıları ücretsiz.
-   - **Özel (private) depoda** ücretsiz planın aylık 12 dolarlık dahil kullanımı var (Linux'ta dakikası 0,006 dolar, yani yaklaşık 2.000 dakika). GitHub her çalıştırmayı tam dakikaya yuvarladığı için saatte bir çalışma ayda yaklaşık 720 dakika sayılır.
-   - Kaynak: [GitHub Actions faturalandırma](https://docs.github.com/en/billing/concepts/product-billing/github-actions), [çalıştırıcı fiyatları](https://docs.github.com/en/billing/reference/actions-runner-pricing).
-2. **Anlık Haberci — Telegram Botu (`0 TL`):**
-   - `@BotFather` ile ücretsiz bot oluşturursunuz.
-   - Anahtarlar kodun içine yazılmaz; **GitHub Secrets** üzerinden güvenle okunur.
-3. **Yerel Üretim Atölyesi — Kendi Bilgisayarınız (`0 TL`):**
-   - **Ses:** Kendi sesinizi klonlamak için yerel açık kaynak modeller (örn. Chatterbox Multilingual V3 / VoxCPM2) veya ekran kartınız yoksa ücretsiz `edge-tts` / kendi mikrofon kaydınız. (`edge-tts`, Microsoft Edge'in sesli okuma servisini kullanan resmî olmayan bir istemci; internet ister.)
-   - **Video:** `video_uret.py` (Pillow + FFmpeg) canlı ses dalgalı, animasyonlu ve altyazılı `1080×1920` MP4 videosunu saniyeler içinde üretir.
+| Video | Klasör | Kısaca |
+| --- | --- | --- |
+| [Kendi Yapay Zekâmı 1.138 TL'lik Çipe Kurdum (İnternet Yok)](https://youtu.be/-JLFMyyaNu8) | [`esp32-bolum0/`](esp32-bolum0/) | Yerel Yapay Zekâ Merdiveni, Bölüm 0. ESP32-S3 kartında internetsiz çalışan, sıfırdan eğitilmiş üç minik Türkçe model (masal, Tekir masalları, ev komutu) ve Wi-Fi sinyaliyle kamerasız hareket algılama. |
+| ["Sırrımı Paylaşıyorum" Diyip Sunucu Satıyorlar! Aynı Yapay Zekâ Otomasyonunu 0 TL'ye Kurdum](https://youtu.be/_AWXvvezVw0) | [`sifir-tl-otomasyon/`](sifir-tl-otomasyon/) | Kiralık sunucu olmadan GitHub Actions ile saatlik kaynak takibi, yeni duyuruda Telegram bildirimi ve kendi bilgisayarında dikey video üretimi. |
 
----
+## Klasör düzeni
 
-## Kurulum (5 Dakika)
+- Her klasörün kendi README dosyası var: ne işe yaradığı, nasıl çalıştırıldığı ve videodaki sonuçlar.
+- `.github/workflows/` kökte duruyor, çünkü GitHub iş akışlarını yalnızca buradan çalıştırıyor. İçindeki `kontrol.yml`, `sifir-tl-otomasyon` videosunun saatlik gözcüsü.
+- Yeni videolar geldikçe kendi klasörüyle bu listeye eklenecek.
 
-### 1. Depoyu kendi GitHub hesabınıza alın (Fork / Clone)
-Bu depoyu **Fork** edin (ya da kendi yeni deponuza kopyalayın).
+## Lisans
 
-### 2. Telegram Botu açın (Ücretsiz)
-1. Telegram'da `@BotFather` yazıp `/newbot` komutuyla botunuzu oluşturun ve **Bot Token** değerini alın.
-2. Botunuza bir mesaj atın, ardından `@userinfobot` üzerinden kendi **Chat ID** numaranızı öğrenin.
-3. GitHub deponuzda **Settings → Secrets and variables → Actions → New repository secret** yolundan iki gizli anahtar ekleyin:
-   - `TELEGRAM_BOT_TOKEN`
-   - `TELEGRAM_CHAT_ID`
-
-### 3. Takip etmek istediğiniz kaynakları düzenleyin
-`sources.json` dosyasına istediğiniz RSS/Atom akışını veya resmi duyuru sayfasını ekleyin:
-
-```json
-{
-  "kaynaklar": [
-    {
-      "ad": "Anthropic Duyuruları",
-      "tur": "anthropic_news",
-      "url": "https://www.anthropic.com/news",
-      "maks": 10
-    },
-    {
-      "ad": "Claude Code Sürümleri",
-      "tur": "rss",
-      "url": "https://github.com/anthropics/claude-code/releases.atom",
-      "maks": 5
-    }
-  ]
-}
-```
-
-### 4. GitHub Actions'ı etkinleştirin
-GitHub deponuzda **Actions** sekmesine girin, `0 TL Saatlik Kaynak Gözcüsü` iş akışını seçip **Run workflow** ile ilk testi yapın. Bundan sonra bilgisayarınız kapalıyken de saatte bir çalışır.
-
-- **İlk çalıştırma** mevcut yazıları bildirim göndermeden "görüldü" sayar; Telegram'a yalnız bundan sonra çıkan yeni yazılar gelir.
-- **60 gün kuralı:** Açık depolarda 60 gün boyunca hiçbir etkinlik olmazsa GitHub zamanlanmış iş akışlarını kendiliğinden kapatır ([GitHub belgesi](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)). Yeni yazı yakalandığında iş akışı `gorulenler.json` dosyasını güncellediği için bu genelde olmaz. Kapanırsa **Actions** sekmesinden yeniden etkinleştirin.
-
-### 5. Kendi bilgisayarınızda 0 TL video üretin
-Ön koşul: Python 3.10+, `pip install pillow`, ve sisteminizde kurulu **FFmpeg**.
-
-```bash
-# Yerel klonladığınız (veya kendi kaydettiğiniz) sesle dikey video üretme:
-python video_uret.py --haber ornek_haber.json --wav ses.wav --cikti out/duyuru.mp4
-```
-
-Ekran kartınız yoksa ve ücretsiz hazır Türkçe nöral ses kullanmak isterseniz (`pip install edge-tts`):
-
-```bash
-python video_uret.py --haber ornek_haber.json --motor edge --cikti out/duyuru.mp4
-```
-
----
-
-## Güvenlik ve Dürüstlük Notları
-- **Açık port / root VPS yok:** İnternete açık kontrol paneli ya da sınırsız yetkili başıboş ajan kurmaz.
-- **Sırlar güvende:** Token ve Chat ID hiçbir zaman kodun veya `gorulenler.json` dosyasının içine yazılmaz.
-- **YouTube gerçekçiliği:** Tamamen otomatik, insan dokunuşu olmayan şablonik videolar YouTube'un *özgün olmayan içerik* (eski adıyla "tekrar eden içerik") kuralına takılabilir; bu tür içerik para kazanmaya uygun sayılmıyor ([YouTube kanal para kazanma politikaları](https://support.google.com/youtube/answer/1311392?hl=tr)). Bu sistemi "tek tıkla pasif gelir makinesi" olarak değil, haberi ilk yakalayıp ham kurgu yükünü dakikalara indiren bir **ön hazırlık asistanı** olarak kullanın; son yorumu ve kontrolü mutlaka siz yapın.
-
----
-
-Lisans: MIT · Hazırlayan: **Bi' Çalıştır (`@bicalistir`)**
+Kod MIT lisansıyla paylaşılıyor, ayrıntılar [LICENSE](LICENSE) dosyasında. Başka lisanslı parçalar kendi lisans dosyalarıyla duruyor (örneğin `esp32-bolum0/cip/LICENSE-llama2c`).

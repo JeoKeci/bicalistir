@@ -7,6 +7,9 @@ on:
     - cron: "17 * * * *"
   workflow_dispatch:
 
+# Gözcünün dosyaları sifir-tl-otomasyon/ klasöründe. Bu dosya kökte durmak zorunda: GitHub iş akışlarını
+# yalnızca .github/workflows/ altından çalıştırır.
+
 permissions:
   contents: write
 
@@ -27,14 +30,14 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python takip.py
+        run: python sifir-tl-otomasyon/takip.py
 
       - name: Görülenler listesini kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet gorulenler.json; then
-            git add gorulenler.json
+          if ! git diff --quiet sifir-tl-otomasyon/gorulenler.json; then
+            git add sifir-tl-otomasyon/gorulenler.json
             git commit -m "chore: yeni duyuru kaydedildi"
             git push
           fi
