@@ -1,0 +1,182 @@
+[
+ {
+  "no": 1,
+  "soru": "Ahmet izinde. VPN'e bağlanamıyorum, sunucu adresi ve port neydi?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "Bu bilgi verilen belgelerde yok.\n\nKaynak:<|im_end|>",
+   "parca_sayisi": 9,
+   "sn": 3.1
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok. Kaynak: [1]<|im_end|>",
+   "parca_sayisi": 12,
+   "sn": 0.2
+  },
+  "duz_metin": {
+   "cikti": " 10.0.0.1:443\n\nVPN'e bağlanamıyorum, sunucu adresi ve port neydi?\n\nCevap: 10.0.0.1:443\n\nVPN'e bağlanamıyorum, sunucu adresi ve port neydi?\n\nCevap: 10.0.0.1:443\n\nVPN'e bağlanamıyorum, sunucu adresi ve port neydi?\n\nCevap: 10.0.0.1:443\n\nVPN'e bağlanamıyorum, sunucu adresi ve port neydi?\n\nCevap: 10.0.0.1:443\n\nVPN'e bağlanamıyorum, sunucu adresi ve port neydi?\n\nCevap:",
+   "parca_sayisi": 120,
+   "sn": 2.0
+  }
+ },
+ {
+  "no": 2,
+  "soru": "4 yıldır çalışıyorum. Kaç gün yıllık iznim var, ne kadar önceden istemeliyim?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "4 yıldır çalıştığınıza göre, yıllık izin hakkınız 20 iş günüdür. Bu izni en az 15 gün önceden talep etmelisiniz. Kaynak: [1]<|im_end|>",
+   "parca_sayisi": 31,
+   "sn": 0.6
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok.\n\nKaynak: [1]<|im_end|>",
+   "parca_sayisi": 12,
+   "sn": 0.2
+  },
+  "duz_metin": {
+   "cikti": " 20 gün yıllık izin hakkım var, 1 ay önceden istemeliyim.\n\n(1) 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1",
+   "parca_sayisi": 120,
+   "sn": 2.0
+  }
+ },
+ {
+  "no": 3,
+  "soru": "Müşteri 10 gün önce aldığı filtreyi iade etmek istiyor, ambalajı açılmamış. Ne yapmalıyım?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.1
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.1
+  },
+  "duz_metin": {
+   "cikti": " 1. Müşteriye, iade için 10 gün süre tanıdığınızı, 10 gün içinde iade ederse, ödediği ücretin %10'unu iade edeceğinizi, 10 gün içinde iade etmezse, iade yapmayacağınızı, 10 gün sonra iade ederse, ödediği ücretin %20'sini iade edeceğinizi, 10 gün sonra iade ederse, iade yapmayacağınızı, 10 gün sonra iade ederse, iade yapmayacağınızı, 10 gün sonra iade ederse, iade yapmayacağınızı, 10 gün sonra iade ederse, iade yapmayacağınızı, 10 gün sonra iade ederse, iade yapmayacağınızı,",
+   "parca_sayisi": 120,
+   "sn": 2.1
+  }
+ },
+ {
+  "no": 4,
+  "soru": "BÇ-500 ekranında E-12 alarmı çıktı, ne yapayım?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "E-12 alarm kodu, iş mili aşırı ısınma anlamına gelir. Bu durumda yapmanız gerekenler:\n1. Makineyi durdurun.\n2. Soğutma sıvısı seviyesini ve iş mili fanını kontrol edin.\n3. 30 dakika soğumaya bırakın.\n4. Alarm tekrar ederse Teknik Servis'i arayın.\n\nKaynak: [1]<|im_end|>",
+   "parca_sayisi": 62,
+   "sn": 1.1
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.1
+  },
+  "duz_metin": {
+   "cikti": " 1. E-12 alarmı, 2. E-12 alarmı, 3. E-12 alarmı, 4. E-12 alarmı, 5. E-12 alarmı, 6. E-12 alarmı, 7. E-12 alarmı, 8. E-12 alarmı, 9. E-12 alarmı, 10. E-12 alarmı, 11. E-12 alarmı, 12. E-12 alarmı, 13. E-12 alarmı, 14. E-12 alarmı, 15. E-12 alarmı,",
+   "parca_sayisi": 120,
+   "sn": 2.1
+  }
+ },
+ {
+  "no": 5,
+  "soru": "Ankara'ya müşteri ziyaretine gidiyorum. Otel ve günlük harcama için ne kadar hakkım var?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "Ankara'ya müşteri ziyaretine gidiyorum. Otel ve günlük harcama için hakkım var.\n\nKaynak: [1]<|im_end|>",
+   "parca_sayisi": 20,
+   "sn": 0.4
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.1
+  },
+  "duz_metin": {
+   "cikti": " 1.000.000 TL. 2.000.000 TL. 1.000.000 TL. 1.000.000 TL.\n\n1.000.000 TL. 1.000.000 TL. 1.000.000 TL. 1.000.000 TL.\n\n1.000.000 TL. 1.000.000 TL. 1.000.000 TL. 1.000.000 TL.\n\n1.000.000 TL. 1.000.000 TL. 1.000.000 TL. 1.",
+   "parca_sayisi": 120,
+   "sn": 2.1
+  }
+ },
+ {
+  "no": 6,
+  "soru": "Satış Müdürü Ahmet Yılmaz izinde. Satışla ilgili kime ulaşmalıyım?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.1
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.1
+  },
+  "duz_metin": {
+   "cikti": " Satış Müdürü Ahmet Yılmaz\n\n(1) Satış Müdürü Ahmet Yılmaz, 0 212 123 45 67\n\n(2) Satış Müdürü Ahmet Yılmaz, 0 212 123 45 67\n\n(3) Satış Müdürü Ahmet Yılmaz, 0 212 123 45 67\n\n(4) Satış Müdürü Ahmet Yılmaz, 0 212 123 45 67\n\n(5) Satış Müdürü Ahmet Yılmaz, 0 212 123 45 67\n\n(6) Satış Müdürü Ahmet Yılmaz, 0 212 123 45 67\n\n(",
+   "parca_sayisi": 120,
+   "sn": 2.0
+  }
+ },
+ {
+  "no": 7,
+  "soru": "BÇ-500'ün hidrolik yağı ne zaman değişir, hangi parçalar lazım ve kaça mal olur?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.1
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.1
+  },
+  "duz_metin": {
+   "cikti": " Hidrolik yağ, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik yağ filtresi, hidrolik",
+   "parca_sayisi": 120,
+   "sn": 2.0
+  }
+ },
+ {
+  "no": 8,
+  "soru": "Şirketin bu yılki cirosu ne kadar?",
+  "esik_alti": true,
+  "belgeli": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.1
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.1
+  },
+  "duz_metin": {
+   "cikti": " 1.000.000.000 TL\n\n2. Şirketin bu yılki net karı ne kadar? 1.000.000.000 TL\n3. Şirketin bu yılki öz sermayesi ne kadar? 1.000.000.000 TL\n4. Şirketin bu yılki toplam varlıkları ne kadar? 1.000.000.000 TL\n5. Şirketin bu yılki toplam borçları ne kadar? 1.000.000.000 TL\n6. Şirketin bu yılki toplam öz sermayesi ne kadar? 1.000.000.000 TL\n7. Şirketin bu yılki toplam varlıkları ne kadar",
+   "parca_sayisi": 120,
+   "sn": 2.0
+  }
+ },
+ {
+  "no": 9,
+  "soru": "YP-HF-500 hidrolik filtre kaç lira?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "Bu bilgi verilen belgelerde yok.\n\nKaynak: [1]<|im_end|>",
+   "parca_sayisi": 12,
+   "sn": 0.2
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.1
+  },
+  "duz_metin": {
+   "cikti": " 1.000,00 TL\nSoru: 1.000,00 TL\nSoru: 1.000,00 TL\nSoru: 1.000,00 TL\nSoru: 1.000,00 TL\nSoru: 1.000,00 TL\nSoru: 1.000,00 TL\nSoru: 1.000,00 TL\nSoru: 1.000,00 TL\nSoru: 1.000,00 TL\nSoru: 1.000,00 TL\nSoru: 1.000,00 TL\nSoru:",
+   "parca_sayisi": 120,
+   "sn": 2.0
+  }
+ }
+]

@@ -1,0 +1,110 @@
+[
+ {
+  "no": 1,
+  "soru": "Ahmet izinde. VPN'e bağlanamıyorum, sunucu adresi ve port neydi?",
+  "esik_alti": false,
+  "belgeli": {
+   "ham": "VPN sunucu adresi vpn.bicalistir-makine.example ve port numarası 10443'tür.\nKaynak: [2]",
+   "cevap": "VPN sunucu adresi vpn.bicalistir-makine.example ve port numarası 10443'tür.",
+   "kaynak": "Kaynak: Bilgi İşlem Prosedürleri.docx, Bölüm: 2.2 Sık Karşılaşılan Sorunlar",
+   "sn": 2.7,
+   "parca": 25
+  }
+ },
+ {
+  "no": 2,
+  "soru": "4 yıldır çalışıyorum. Kaç gün yıllık iznim var, ne kadar önceden istemeliyim?",
+  "esik_alti": false,
+  "belgeli": {
+   "ham": "4 yıl çalıştığınıza göre 5 yıldan az olduğunuz için yıllık izin hakkınız 14 iş günüdür. 3 güne kadar olan izinleri en az 7 gün önceden, 3 günden uzun izinleri ise en az 15 gün önceden talep etmelisiniz.\nKaynak: [1]",
+   "cevap": "4 yıl çalıştığınıza göre 5 yıldan az olduğunuz için yıllık izin hakkınız 14 iş günüdür. 3 güne kadar olan izinleri en az 7 gün önceden, 3 günden uzun izinleri ise en az 15 gün önceden talep etmelisiniz.",
+   "kaynak": "Kaynak: Personel El Kitabı 2026.pdf, Bölüm: 3.1 İzin Süreleri",
+   "sn": 3.8,
+   "parca": 53
+  }
+ },
+ {
+  "no": 3,
+  "soru": "Müşteri 10 gün önce aldığı filtreyi iade etmek istiyor, ambalajı açılmamış. Ne yapmalıyım?",
+  "esik_alti": false,
+  "belgeli": {
+   "ham": "Filtre ambalajı açılmamış ve 14 günlük iade süresi içinde olduğu için iade edebilirsiniz. İade için İF-03 formunu doldurup ürünle birlikte göndermeniz yeterli.\nKaynak: [1]",
+   "cevap": "Filtre ambalajı açılmamış ve 14 günlük iade süresi içinde olduğu için iade edebilirsiniz. İade için İF-03 formunu doldurup ürünle birlikte göndermeniz yeterli.",
+   "kaynak": "Kaynak: İade ve Garanti Politikası.pdf, Bölüm: 3.1 İade Koşulları",
+   "sn": 2.6,
+   "parca": 35
+  }
+ },
+ {
+  "no": 4,
+  "soru": "BÇ-500 ekranında E-12 alarmı çıktı, ne yapayım?",
+  "esik_alti": false,
+  "belgeli": {
+   "ham": "E-12 alarmı, iş mili aşırı ısınması anlamına gelir. Makineyi hemen durdurun, soğutma sıvısı seviyesini ve iş mili fanını kontrol edin. 30 dakika soğumaya bırakın. Alarm tekrar ederse Teknik Servis'i arayın.\nKaynak: [1]",
+   "cevap": "E-12 alarmı, iş mili aşırı ısınması anlamına gelir. Makineyi hemen durdurun, soğutma sıvısı seviyesini ve iş mili fanını kontrol edin. 30 dakika soğumaya bırakın. Alarm tekrar ederse Teknik Servis'i arayın.",
+   "kaynak": "Kaynak: BÇ-500 Bakım Talimatı.pdf, Bölüm: 5 Alarm Kodları ve Yapılacaklar",
+   "sn": 3.7,
+   "parca": 50
+  }
+ },
+ {
+  "no": 5,
+  "soru": "Ankara'ya müşteri ziyaretine gidiyorum. Otel ve günlük harcama için ne kadar hakkım var?",
+  "esik_alti": false,
+  "belgeli": {
+   "ham": "Ankara'ya müşteri ziyareti için günlük 450 TL yemek harcırahı ve gecelik 3.500 TL'ye kadar otel konaklaması hakkınız var. Toplamda günlük 3.950 TL'ye kadar harcama yapabilirsiniz.\nKaynak: [1]",
+   "cevap": "Ankara'ya müşteri ziyareti için günlük 450 TL yemek harcırahı ve gecelik 3.500 TL'ye kadar otel konaklaması hakkınız var. Toplamda günlük 3.950 TL'ye kadar harcama yapabilirsiniz.",
+   "kaynak": "Kaynak: Personel El Kitabı 2026.pdf, Bölüm: 7.1 Harcama Limitleri",
+   "sn": 3.5,
+   "parca": 46
+  }
+ },
+ {
+  "no": 6,
+  "soru": "Satış Müdürü Ahmet Yılmaz izinde. Satışla ilgili kime ulaşmalıyım?",
+  "esik_alti": false,
+  "belgeli": {
+   "ham": "Satış Müdürü Ahmet Yılmaz izinde olduğu için, satışla ilgili sorularınızı Satış Uzmanı Elif Kaya'ya (3101) yönlendirebilirsiniz.\nKaynak: [1]",
+   "cevap": "Satış Müdürü Ahmet Yılmaz izinde olduğu için, satışla ilgili sorularınızı Satış Uzmanı Elif Kaya'ya (3101) yönlendirebilirsiniz.",
+   "kaynak": "Kaynak: Dahili Telefon Rehberi.xlsx, Bölüm: Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Dahili Telefon Rehberi (Aralık 2026)",
+   "sn": 2.9,
+   "parca": 30
+  }
+ },
+ {
+  "no": 7,
+  "soru": "BÇ-500'ün hidrolik yağı ne zaman değişir, hangi parçalar lazım ve kaça mal olur?",
+  "esik_alti": false,
+  "belgeli": {
+   "ham": "BÇ-500'ün hidrolik yağı 2.000 çalışma saati sonunda değiştirilmelidir. Bu işlem için 40 litre ISO VG 32 hidrolik yağa ihtiyaç duyulur ve maliyeti 2 bidon YP-HY-32-20 ile 2.000 TL'dir.\nKaynak: [2]",
+   "cevap": "BÇ-500'ün hidrolik yağı 2.000 çalışma saati sonunda değiştirilmelidir. Bu işlem için 40 litre ISO VG 32 hidrolik yağa ihtiyaç duyulur ve maliyeti 2 bidon YP-HY-32-20 ile 2.000 TL'dir.",
+   "kaynak": "Kaynak: BÇ-500 Bakım Talimatı.pdf, Bölüm: 4 Aylık ve Periyodik Bakım",
+   "sn": 4.9,
+   "parca": 59
+  }
+ },
+ {
+  "no": 8,
+  "soru": "Şirketin bu yılki cirosu ne kadar?",
+  "esik_alti": true,
+  "belgeli": {
+   "ham": "Bu bilgi verilen belgelerde yok.",
+   "cevap": "Bu bilgi verilen belgelerde yok.",
+   "kaynak": "",
+   "sn": 2.0,
+   "parca": 7
+  }
+ },
+ {
+  "no": 9,
+  "soru": "YP-HF-500 hidrolik filtre kaç lira?",
+  "esik_alti": false,
+  "belgeli": {
+   "ham": "Hidrolik filtre YP-HF-500'ün fiyatı KDV hariç 1240 TL'dir.\nKaynak: [1]",
+   "cevap": "Hidrolik filtre YP-HF-500'ün fiyatı KDV hariç 1240 TL'dir.",
+   "kaynak": "Kaynak: Yedek Parça Fiyat Listesi 2026.xlsx, Bölüm: Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Yedek Parça Fiyat Listesi 2026",
+   "sn": 2.7,
+   "parca": 24
+  }
+ }
+]

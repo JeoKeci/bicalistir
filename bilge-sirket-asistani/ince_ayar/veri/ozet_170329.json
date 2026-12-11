@@ -1,0 +1,37 @@
+{
+ "ayarlar": {
+  "taban": "/tmp/taban",
+  "veri": "/mnt/kova/veri/train.csv",
+  "sinav": "/mnt/kova/veri/sinav_parcalari.json",
+  "cikti": "/mnt/kova/cikti/20261211-170329",
+  "birlesik": "/tmp/birlesik",
+  "adaptor": "",
+  "r": 16,
+  "alfa": 32,
+  "oran": 0.0002,
+  "yigin": 8,
+  "biriktir": 2,
+  "en_uzun": 2048,
+  "ayrilan": 48,
+  "adim_siniri": 0,
+  "tohum": 7
+ },
+ "veri": {
+  "toplam": 5999,
+  "egitim": 5951,
+  "ayrilan": 48,
+  "negatif": 274,
+  "kelime_parcasi": 4081959,
+  "cevap_parcasi": 302283
+ },
+ "ek_parametre": 47185920,
+ "egitim": {
+  "adim": 372,
+  "sure_dk": 18.2,
+  "ayrilan_kayip_bas": 1.1347,
+  "ayrilan_kayip_son": 0.8042,
+  "en_cok_bellek_gib": 27.0
+ },
+ "birlestirme_sn": 8,
+ "toplam_dk": 22.9
+}

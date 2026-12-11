@@ -1,0 +1,52 @@
+# Cloud Run işi: BİLGE 9B ince ayarı (europe-west4). Kurulum: bash bulut.sh kur
+# 1 x RTX PRO 6000 (96 GB), 20 vCPU, 80 GiB (bu ekran kartı için zorunlu en az değerler), en çok 3 saat, tekrar yok.
+apiVersion: run.googleapis.com/v1
+kind: Job
+metadata:
+  name: bilge-ince-ayar
+  annotations:
+    run.googleapis.com/launch-stage: BETA   # 1 saatten uzun GPU işi için gerekli
+  labels:
+    cloud.googleapis.com/location: europe-west4
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/gpu-zonal-redundancy-disabled: 'true'
+    spec:
+      taskCount: 1
+      template:
+        spec:
+          containers:
+          - name: egitim
+            image: docker.io/pytorch/pytorch:2.14.1-cuda13.0-cudnn9-runtime
+            command:
+            - bash
+            args:
+            - /mnt/kova/kod/is.sh
+            workingDir: /tmp
+            env:
+            - name: HF_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: hf-token
+                  key: latest
+            resources:
+              limits:
+                cpu: 20000m
+                memory: 80Gi
+                nvidia.com/gpu: '1'
+            volumeMounts:
+            - name: kova
+              mountPath: /mnt/kova
+          volumes:
+          - name: kova
+            csi:
+              driver: gcsfuse.run.googleapis.com
+              volumeAttributes:
+                bucketName: KOVA_ADINIZ
+          maxRetries: 0
+          timeoutSeconds: '10800'
+          nodeSelector:
+            run.googleapis.com/accelerator: nvidia-rtx-pro-6000

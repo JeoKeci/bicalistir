@@ -10,6 +10,7 @@ En yenisi en üstte.
 
 | Video | Klasör | Kısaca |
 | --- | --- | --- |
+| [TÜBİTAK BİLGE'yi Konuşturdum: İnternetsiz Şirket Asistanı](https://youtu.be/rE5WsJOMNdA) | [`bilge-sirket-asistani/`](bilge-sirket-asistani/) | TÜBİTAK BİLGEM'in BİLGE modelleriyle internete çıkmayan şirket asistanı. BİLGE'nin arama modeli doğru belgeyi buluyor; 18 dakikalık ince ayarla konuşturulan BİLGE 9B cevabı kaynağıyla yazıyor, 6 GB'lık eski bir ekran kartında. |
 | [Kendi Yapay Zekâmı 1.138 TL'lik Çipe Kurdum (İnternet Yok)](https://youtu.be/-JLFMyyaNu8) | [`esp32-bolum0/`](esp32-bolum0/) | Yerel Yapay Zekâ Merdiveni, Bölüm 0. ESP32-S3 kartında internetsiz çalışan, sıfırdan eğitilmiş üç minik Türkçe model (masal, Tekir masalları, ev komutu) ve Wi-Fi sinyaliyle kamerasız hareket algılama. |
 | ["Sırrımı Paylaşıyorum" Diyip Sunucu Satıyorlar! Aynı Yapay Zekâ Otomasyonunu 0 TL'ye Kurdum](https://youtu.be/_AWXvvezVw0) | [`sifir-tl-otomasyon/`](sifir-tl-otomasyon/) | Kiralık sunucu olmadan GitHub Actions ile saatlik kaynak takibi, yeni duyuruda Telegram bildirimi ve kendi bilgisayarında dikey video üretimi. |
 

@@ -1,0 +1,137 @@
+[
+ {
+  "no": 1,
+  "soru": "Ahmet izinde. VPN'e bağlanamıyorum, sunucu adresi ve port neydi?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "VPN sunucu adresi vpn.bicalistir-makine.example ve port 10443'tü.\nKaynak: [2]<|im_end|>",
+   "parca_sayisi": 25,
+   "sn": 0.9
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.2
+  }
+ },
+ {
+  "no": 2,
+  "soru": "4 yıldır çalışıyorum. Kaç gün yıllık iznim var, ne kadar önceden istemeliyim?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "4 yıl kıdeme sahip olduğunuz için 14 iş günü yıllık izin hakkınız var. 3 günden uzun bir izin talep etmek istiyorsanız, en az 15 gün önceden İK portalına başvurmanız gerekiyor.\nKaynak: [1]<|im_end|>",
+   "parca_sayisi": 45,
+   "sn": 1.5
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.2
+  }
+ },
+ {
+  "no": 3,
+  "soru": "Müşteri 10 gün önce aldığı filtreyi iade etmek istiyor, ambalajı açılmamış. Ne yapmalıyım?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "Filtre, teslim tarihinden itibaren 14 gün içinde iade edilebilir. Müşteri, iade için İF-03 formunu doldurmalı ve ürünle birlikte göndermelidir.\nKaynak: [1]<|im_end|>",
+   "parca_sayisi": 36,
+   "sn": 1.2
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu durumda, müşteri 14 gün içinde iade hakkını kullanmış. Ancak, ürün kullanılmamış ve ambalajı açılmamış olduğu için iade kabul edilebilir. Müşteriye iade için gerekli adımları anlatabilir ve iade sürecini başlatabilirsiniz.\nKaynak: [n]<|im_end|>",
+   "parca_sayisi": 45,
+   "sn": 1.5
+  }
+ },
+ {
+  "no": 4,
+  "soru": "BÇ-500 ekranında E-12 alarmı çıktı, ne yapayım?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "E-12 alarmı, iş milinin aşırı ısındığını gösterir. Öncelikle makineyi durdurun, soğutma sıvısı seviyesini ve iş mili fanını kontrol edin. 30 dakika soğumaya bırakın. Alarm tekrar ederse Teknik Servis'i arayın.\nKaynak: [1]<|im_end|>",
+   "parca_sayisi": 49,
+   "sn": 1.6
+  },
+  "belgesiz_sohbet": {
+   "cikti": "E-12 alarmı, BÇ-500'ün 12. kanalında bir sorun olduğunu gösterir. Bu, o kanalda bir arıza, bağlantı sorunu veya sinyal kaybı olabilir. Öncelikle, 12. kanalın bağlantısını kontrol edin. Kabloların doğru şekilde takılı olduğundan ve herhangi bir hasar görmediğinden emin olun. Ayrıca, 12. kanalda çalışan diğer cihazları kontrol edin. Belki de sorun onlardan kaynaklanıyordur. Eğer sorun devam ederse, BÇ-500'ün teknik servisine başvurmanız gerekebilir.\nKaynak: [n]<|im_end|>",
+   "parca_sayisi": 99,
+   "sn": 3.2
+  }
+ },
+ {
+  "no": 5,
+  "soru": "Ankara'ya müşteri ziyaretine gidiyorum. Otel ve günlük harcama için ne kadar hakkım var?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "Ankara'ya şehir dışı bir görevlendirme olduğu için günlük 1.200 TL harcırah hakkınız var. Ayrıca otel konaklamanız için gecelik 3.500 TL'ye kadar harcama yapabilirsiniz.\nKaynak: [1]<|im_end|>",
+   "parca_sayisi": 42,
+   "sn": 1.4
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.2
+  }
+ },
+ {
+  "no": 6,
+  "soru": "Satış Müdürü Ahmet Yılmaz izinde. Satışla ilgili kime ulaşmalıyım?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "Ahmet Yılmaz izinde olduğu için, satışla ilgili sorularınızı Satış Uzmanı Elif Kaya'ya (3101) yönlendirebilirsiniz.\nKaynak: [1]<|im_end|>",
+   "parca_sayisi": 28,
+   "sn": 0.9
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Satış Müdürü Ahmet Yılmaz izinde olduğu için, satışla ilgili sorularınızı doğrudan Satış Müdürü'ne yönlendirebilirsiniz. Ancak, acil bir durum söz konusuysa, şirket içi iletişim sistemimizi kullanarak ilgili departman yöneticisine ulaşabilirsiniz.\nKaynak: [n]<|im_end|>",
+   "parca_sayisi": 46,
+   "sn": 1.5
+  }
+ },
+ {
+  "no": 7,
+  "soru": "BÇ-500'ün hidrolik yağı ne zaman değişir, hangi parçalar lazım ve kaça mal olur?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "BÇ-500'ün hidrolik yağı 2.000 çalışma saati sonunda değiştirilmelidir. Bu işlem için 40 litre ISO VG 32 hidrolik yağ ve 1 adet hidrolik filtre (YP-HF-500) gereklidir. Toplam maliyet 40 litre x 40 TL/litre = 1600 TL'dir.\nKaynak: [2]<|im_end|>",
+   "parca_sayisi": 69,
+   "sn": 2.2
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.2
+  }
+ },
+ {
+  "no": 8,
+  "soru": "Şirketin bu yılki cirosu ne kadar?",
+  "esik_alti": true,
+  "belgeli": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.2
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.2
+  }
+ },
+ {
+  "no": 9,
+  "soru": "YP-HF-500 hidrolik filtre kaç lira?",
+  "esik_alti": false,
+  "belgeli": {
+   "cikti": "Hidrolik filtre 1240 TL, KDV hariç.\nKaynak: [1]<|im_end|>",
+   "parca_sayisi": 17,
+   "sn": 0.6
+  },
+  "belgesiz_sohbet": {
+   "cikti": "Bu bilgi verilen belgelerde yok.<|im_end|>",
+   "parca_sayisi": 7,
+   "sn": 0.2
+  }
+ }
+]

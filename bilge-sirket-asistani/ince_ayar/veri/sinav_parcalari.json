@@ -1,0 +1,290 @@
+[
+ {
+  "no": 1,
+  "soru": "Ahmet izinde. VPN'e bağlanamıyorum, sunucu adresi ve port neydi?",
+  "en_iyi": 0.5181,
+  "esik_alti": false,
+  "parcalar": [
+   {
+    "kaynak": "Bilgi İşlem Prosedürleri.docx",
+    "baslik": "2.1 Bağlantı Bilgileri",
+    "metin": "Ayar: Değer Uygulama: FortiClient VPN Sunucu adresi: vpn.bicalistir-makine.example Port: 10443 Kullanıcı adı: ad.soyad (e-posta adresinizin @ işaretinden önceki kısmı) İkinci doğrulama: Microsoft Authenticator kodu",
+    "puan": 0.5181
+   },
+   {
+    "kaynak": "Bilgi İşlem Prosedürleri.docx",
+    "baslik": "2.2 Sık Karşılaşılan Sorunlar",
+    "metin": "•\t\"Kimlik doğrulama başarısız\" hatası: kullanıcı adını e-posta adresinin tamamıyla değil, yalnızca ad.soyad olarak yazın. •\tBağlantı yüzde 40'ta takılıyor: ev internetinizde 10443 portu kapalı olabilir, telefonunuzun hücresel bağlantısıyla deneyin. •\tAuthenticator kodu kabul edilmiyor: telefonunuzun saatinin otomatik ayarlı olduğundan emin olun. VPN hesabı, uzaktan çalışma hakkı olan personele İK onayıyla açılır.",
+    "puan": 0.4555
+   },
+   {
+    "kaynak": "Bilgi İşlem Prosedürleri.docx",
+    "baslik": "2 VPN ile Uzaktan Bağlantı",
+    "metin": "Şirket dışından iç sistemlere (ERP, ortak klasörler, İK portalı) yalnızca VPN üzerinden bağlanılır.",
+    "puan": 0.3249
+   },
+   {
+    "kaynak": "Dahili Telefon Rehberi.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Dahili Telefon Rehberi (Aralık 2026)",
+    "metin": "Ad Soyad: Berk Tan; Birim: Bilgi İşlem; Görev: Sistem Yöneticisi; Dahili: 2401; E-posta: berk.tan@bicalistir-makine.example; İzindeyken Yerine Bakan: Mehmet Demir (2400)",
+    "puan": 0.2831
+   }
+  ]
+ },
+ {
+  "no": 2,
+  "soru": "4 yıldır çalışıyorum. Kaç gün yıllık iznim var, ne kadar önceden istemeliyim?",
+  "en_iyi": 0.5505,
+  "esik_alti": false,
+  "parcalar": [
+   {
+    "kaynak": "Personel El Kitabı 2026.pdf",
+    "baslik": "3.1 İzin Süreleri",
+    "metin": "Yıllık ücretli izin süreleri kıdeme göre aşağıdaki gibidir:\nKıdem | Yıllık İzin\n1 yıldan 5 yıla kadar (5 yıl dahil) | 14 iş günü\n5 yıldan fazla, 15 yıldan az | 20 iş günü\n15 yıl ve üzeri | 26 iş günü\n18 yaşından küçük ve 50 yaşından büyük çalışanların yıllık izni 20 iş gününden az olamaz.",
+    "puan": 0.5505
+   },
+   {
+    "kaynak": "Personel El Kitabı 2026.pdf",
+    "baslik": "3.3 İzin Talebi",
+    "metin": "İzin talepleri İK portalı (portal.bicalistir-makine.example) üzerinden yapılır:\n3 güne kadar olan izinler en az 7 gün önceden,\n3 günden uzun izinler en az 15 gün önceden talep edilir.\nTalep  birim  yöneticisinin  onayıyla  kesinleşir.  Onaylanmamış  izin  kullanılamaz.  Yıl  içinde  kullanılmayan  izin\ngünleri bir sonraki yıla en fazla 5 gün olarak aktarılabilir.",
+    "puan": 0.49
+   },
+   {
+    "kaynak": "Personel El Kitabı 2026.pdf",
+    "baslik": "4 Mazeret İzinleri",
+    "metin": "Aşağıdaki durumlarda ücretli mazeret izni verilir:\nDurum | Süre\nEvlilik veya evlat edinme | 3 gün\nEşin doğum yapması | 5 gün\nAnne, baba, eş, kardeş veya çocuğun vefatı | 3 gün\nEv taşıma (yılda bir kez, şirket uygulaması) | 1 gün\nMazeret izni belgesi (evlilik cüzdanı, doğum belgesi vb.) izin dönüşünden itibaren 5 iş günü içinde İK birimine\nteslim edilir.",
+    "puan": 0.4151
+   },
+   {
+    "kaynak": "Personel El Kitabı 2026.pdf",
+    "baslik": "3.2 Doğum Günü İzni",
+    "metin": "Şirket  uygulaması  olarak  her  çalışana  doğum  gününde  veya  doğum  gününü  izleyen  ilk  iş  gününde  1  gün\nücretli izin verilir. Bu izin yıllık izinden düşülmez ve başka bir tarihe aktarılamaz.",
+    "puan": 0.4141
+   }
+  ]
+ },
+ {
+  "no": 3,
+  "soru": "Müşteri 10 gün önce aldığı filtreyi iade etmek istiyor, ambalajı açılmamış. Ne yapmalıyım?",
+  "en_iyi": 0.4562,
+  "esik_alti": false,
+  "parcalar": [
+   {
+    "kaynak": "İade ve Garanti Politikası.pdf",
+    "baslik": "3.1 İade Koşulları",
+    "metin": "Yedek parçalar, teslim tarihinden itibaren 14 gün içinde ve ambalajı açılmamış olmak şartıyla iade edilebilir.\nİade için müşteriden İade Formu (İF-03) doldurması istenir ve form, ürünle birlikte gönderilir.",
+    "puan": 0.4562
+   },
+   {
+    "kaynak": "İade ve Garanti Politikası.pdf",
+    "baslik": "6 Fatura İptali ve Düzeltme",
+    "metin": "Hatalı düzenlenen faturalar için müşteri, faturanın kendisine ulaşmasından itibaren 7 gün içinde Muhasebe\nbirimine (dahili 2200) başvurur. E-faturalarda düzeltme, e-fatura sistemi üzerinden ret ve yeniden düzenleme\nyoluyla yapılır.",
+    "puan": 0.3972
+   },
+   {
+    "kaynak": "İade ve Garanti Politikası.pdf",
+    "baslik": "3.3 İade Edilemeyen Ürünler",
+    "metin": "Müşteri için özel olarak sipariş edilen veya üretilen parçalar\nAmbalajı açılmış elektronik kartlar\nYağlar ve kimyasallar",
+    "puan": 0.357
+   },
+   {
+    "kaynak": "İade ve Garanti Politikası.pdf",
+    "baslik": "3.2 Stoklama Bedeli",
+    "metin": "Kusursuz  ürün  iadelerinde  ürün  bedelinin  yüzde  15'i  stoklama  bedeli  olarak  kesilir,  kalan  tutar  10  iş  günü\niçinde müşteriye iade edilir. Hatalı veya yanlış gönderilen ürünlerde stoklama bedeli kesilmez.",
+    "puan": 0.3341
+   }
+  ]
+ },
+ {
+  "no": 4,
+  "soru": "BÇ-500 ekranında E-12 alarmı çıktı, ne yapayım?",
+  "en_iyi": 0.4955,
+  "esik_alti": false,
+  "parcalar": [
+   {
+    "kaynak": "BÇ-500 Bakım Talimatı.pdf",
+    "baslik": "5 Alarm Kodları ve Yapılacaklar",
+    "metin": "KodAnlamıYapılacak İşlem\nE-12 | İş mili aşırı ısınma | Makineyi durdurun. Soğutma sıvısı seviyesini ve iş mili fanını kontrol edin. 30 dakika\nsoğumaya bırakın. Alarm tekrar ederse Teknik Servis'i arayın.\nE-21 | Hidrolik basınç | Hidrolik yağ seviyesini kontrol edin, gerekirse tamamlayın. Sızıntı varsa makineyi\ndüşük | kullanmayın.\nE-34 | Kapı emniyet kilidi | Kapıyı tamamen kapatıp RESET tuşuna basın. Arıza sürerse kilit anahtarını\narızası | kurcalamayın, servisi arayın.\nE-40 | Eksen limit aşımı | Makineyi manuel moda alın, ilgili ekseni düşük hızda ters yöne çekin, ardından RESET\ntuşuna basın.\nE-55 | Takım değiştirici | Taret içindeki talaşı temizleyin, makineyi yeniden başlatın.",
+    "puan": 0.4955
+   },
+   {
+    "kaynak": "BÇ-500 Bakım Talimatı.pdf",
+    "baslik": "5 Alarm Kodları ve Yapılacaklar",
+    "metin": "zaman aşımı\nAlarm durumlarının tamamı Bakım Defteri'ne (form BK-05) tarih, saat ve alınan önlemle birlikte yazılır. İki kez\ntekrarlayan her alarm için Teknik Servis'e (dahili 3300) kayıt açılır.",
+    "puan": 0.4302
+   },
+   {
+    "kaynak": "BÇ-500 Bakım Talimatı.pdf",
+    "baslik": "1 Amaç",
+    "metin": "Bu  talimat,  BÇ-500  CNC  torna  tezgâhlarının  günlük,  haftalık,  aylık  ve  periyodik  bakımlarını  ve  alarm\ndurumunda yapılacakları tanımlar. Bakım yapılmadan önce Bölüm 6'daki güvenlik kuralları okunmalıdır.",
+    "puan": 0.3791
+   },
+   {
+    "kaynak": "İade ve Garanti Politikası.pdf",
+    "baslik": "4.1 Arıza Bildirimi",
+    "metin": "Arızalar  servis@bicalistir-makine.example  adresine  veya  Teknik  Servis'e  (dahili  3300)  bildirilir.  Bildirimde\nmakinenin seri numarası, ekranda görünen alarm kodu ve arızanın fotoğrafı yer almalıdır.",
+    "puan": 0.3534
+   }
+  ]
+ },
+ {
+  "no": 5,
+  "soru": "Ankara'ya müşteri ziyaretine gidiyorum. Otel ve günlük harcama için ne kadar hakkım var?",
+  "en_iyi": 0.5623,
+  "esik_alti": false,
+  "parcalar": [
+   {
+    "kaynak": "Personel El Kitabı 2026.pdf",
+    "baslik": "7.1 Harcama Limitleri",
+    "metin": "İş için yapılan harcamalar, faturası veya fişi olmak şartıyla aşağıdaki limitlere kadar karşılanır:\nKalem | Limit\nŞehir içi yemek (müşteri ziyareti günü)Günlük 450 TL\nŞehir dışı görevlendirme harcırahı | Günlük 1.200 TL\nOtel konaklama | Gecelik 3.500 TL'ye kadar\nÖzel araç kullanımı | Kilometre başına 6,50 TL\nTaksi | Yalnızca toplu taşıma olmayan saatlerde\nŞehir dışı görevlendirmelerde uçak bileti Satın Alma birimi tarafından alınır, çalışan kendisi bilet almaz.",
+    "puan": 0.5623
+   },
+   {
+    "kaynak": "Bilgi İşlem Prosedürleri.docx",
+    "baslik": "6 Misafir İnterneti",
+    "metin": "Ziyaretçiler \"BCM-Misafir\" kablosuz ağını kullanır. Ağın şifresi her gün değişir ve resepsiyondan alınır. Şirket bilgisayarları misafir ağına bağlanmaz.",
+    "puan": 0.3318
+   },
+   {
+    "kaynak": "İade ve Garanti Politikası.pdf",
+    "baslik": "1 Kapsam",
+    "metin": "Bu politika, Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. tarafından satılan makineler ile yedek parçaların garanti,\niade ve servis koşullarını düzenler. Politika kurumsal müşterilere yapılan satışlar için geçerlidir.",
+    "puan": 0.3263
+   },
+   {
+    "kaynak": "Personel El Kitabı 2026.pdf",
+    "baslik": "8 Maaş Avansı",
+    "metin": "Çalışanlar yılda en fazla 2 kez, net maaşlarının yüzde otuzuna kadar avans talep edebilir. Avans, takip eden üç\nayın maaşından eşit taksitlerle kesilir. Talep İK portalındaki \"Avans Talebi\" ekranından yapılır.",
+    "puan": 0.3023
+   }
+  ]
+ },
+ {
+  "no": 6,
+  "soru": "Satış Müdürü Ahmet Yılmaz izinde. Satışla ilgili kime ulaşmalıyım?",
+  "en_iyi": 0.5544,
+  "esik_alti": false,
+  "parcalar": [
+   {
+    "kaynak": "Dahili Telefon Rehberi.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Dahili Telefon Rehberi (Aralık 2026)",
+    "metin": "Ad Soyad: Ahmet Yılmaz; Birim: Satış; Görev: Satış Müdürü; Dahili: 3100; E-posta: ahmet.yilmaz@bicalistir-makine.example; İzindeyken Yerine Bakan: Elif Kaya (3101)",
+    "puan": 0.5544
+   },
+   {
+    "kaynak": "Dahili Telefon Rehberi.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Dahili Telefon Rehberi (Aralık 2026)",
+    "metin": "Ad Soyad: Elif Kaya; Birim: Satış; Görev: Satış Uzmanı; Dahili: 3101; E-posta: elif.kaya@bicalistir-makine.example; İzindeyken Yerine Bakan: Ahmet Yılmaz (3100)",
+    "puan": 0.4796
+   },
+   {
+    "kaynak": "Dahili Telefon Rehberi.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Dahili Telefon Rehberi (Aralık 2026)",
+    "metin": "Ad Soyad: Murat Aksoy; Birim: Satış; Görev: Bölge Satış Temsilcisi, Ankara; Dahili: 3102; E-posta: murat.aksoy@bicalistir-makine.example; İzindeyken Yerine Bakan: Elif Kaya (3101)",
+    "puan": 0.3987
+   },
+   {
+    "kaynak": "Dahili Telefon Rehberi.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Dahili Telefon Rehberi (Aralık 2026)",
+    "metin": "Ad Soyad: Selin Aydın; Birim: Muhasebe; Görev: Muhasebe Müdürü; Dahili: 2200; E-posta: selin.aydin@bicalistir-makine.example; İzindeyken Yerine Bakan: Kerem Er (2201)",
+    "puan": 0.3979
+   }
+  ]
+ },
+ {
+  "no": 7,
+  "soru": "BÇ-500'ün hidrolik yağı ne zaman değişir, hangi parçalar lazım ve kaça mal olur?",
+  "en_iyi": 0.5462,
+  "esik_alti": false,
+  "parcalar": [
+   {
+    "kaynak": "Yedek Parça Fiyat Listesi 2026.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Yedek Parça Fiyat Listesi 2026",
+    "metin": "Parça Kodu: YP-HF-500; Parça Adı: Hidrolik filtre; Uyumlu Makine: BÇ-500; Birim: Adet; Fiyat (TL, KDV hariç): 1240; Stok Durumu: Var; Teslim Süresi: 1 iş günü",
+    "puan": 0.5462
+   },
+   {
+    "kaynak": "BÇ-500 Bakım Talimatı.pdf",
+    "baslik": "4 Aylık ve Periyodik Bakım",
+    "metin": "Periyot | İşlem | Malzeme\nAylık | Kayış gerginliği kontrolü | Gerekirse kayış (YP-KY-500)\nAylık | Hidrolik yağ seviyesi kontrolü | ISO VG 32 hidrolik yağ\n2.000 çalışma saati | Hidrolik yağ değişimi | 40 litre ISO VG 32 (2 bidon YP-HY-32-20)\n2.000 çalışma saati | Hidrolik filtre değişimi | YP-HF-500\n6 ay | Soğutma sıvısı tamamen yenilenir | Bor yağı, yüzde 7 karışım\nYıllık | Yetkili servis genel bakımı | Servis kaydı ile\nÇalışma saati, kontrol panelindeki \"Sistem Bilgisi\" ekranından okunur.",
+    "puan": 0.5323
+   },
+   {
+    "kaynak": "Yedek Parça Fiyat Listesi 2026.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Yedek Parça Fiyat Listesi 2026",
+    "metin": "Parça Kodu: YP-SF-500; Parça Adı: Soğutma sıvısı filtresi; Uyumlu Makine: BÇ-500; Birim: Adet; Fiyat (TL, KDV hariç): 540; Stok Durumu: Var; Teslim Süresi: 1 iş günü",
+    "puan": 0.488
+   },
+   {
+    "kaynak": "Yedek Parça Fiyat Listesi 2026.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Yedek Parça Fiyat Listesi 2026",
+    "metin": "Parça Kodu: YP-EK-500; Parça Adı: Ana kontrol kartı; Uyumlu Makine: BÇ-500; Birim: Adet; Fiyat (TL, KDV hariç): 38500; Stok Durumu: Sipariş üzerine; Teslim Süresi: 20 iş günü",
+    "puan": 0.4872
+   }
+  ]
+ },
+ {
+  "no": 8,
+  "soru": "Şirketin bu yılki cirosu ne kadar?",
+  "en_iyi": 0.3224,
+  "esik_alti": true,
+  "parcalar": [
+   {
+    "kaynak": "Dahili Telefon Rehberi.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Dahili Telefon Rehberi (Aralık 2026)",
+    "metin": "Ad Soyad: Ayşe Koç; Birim: Satın Alma; Görev: Satın Alma Sorumlusu; Dahili: 2300; E-posta: ayse.koc@bicalistir-makine.example; İzindeyken Yerine Bakan: Tolga Şen (2301)",
+    "puan": 0.3224
+   },
+   {
+    "kaynak": "Dahili Telefon Rehberi.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Dahili Telefon Rehberi (Aralık 2026)",
+    "metin": "Ad Soyad: Elif Kaya; Birim: Satış; Görev: Satış Uzmanı; Dahili: 3101; E-posta: elif.kaya@bicalistir-makine.example; İzindeyken Yerine Bakan: Ahmet Yılmaz (3100)",
+    "puan": 0.3201
+   },
+   {
+    "kaynak": "Dahili Telefon Rehberi.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Dahili Telefon Rehberi (Aralık 2026)",
+    "metin": "Ad Soyad: Kerem Er; Birim: Muhasebe; Görev: Muhasebe Uzmanı; Dahili: 2201; E-posta: kerem.er@bicalistir-makine.example; İzindeyken Yerine Bakan: Selin Aydın (2200)",
+    "puan": 0.3178
+   },
+   {
+    "kaynak": "Dahili Telefon Rehberi.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Dahili Telefon Rehberi (Aralık 2026)",
+    "metin": "Ad Soyad: Tolga Şen; Birim: Satın Alma; Görev: Lojistik Uzmanı; Dahili: 2301; E-posta: tolga.sen@bicalistir-makine.example; İzindeyken Yerine Bakan: Ayşe Koç (2300)",
+    "puan": 0.3085
+   }
+  ]
+ },
+ {
+  "no": 9,
+  "soru": "YP-HF-500 hidrolik filtre kaç lira?",
+  "en_iyi": 0.6729,
+  "esik_alti": false,
+  "parcalar": [
+   {
+    "kaynak": "Yedek Parça Fiyat Listesi 2026.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Yedek Parça Fiyat Listesi 2026",
+    "metin": "Parça Kodu: YP-HF-500; Parça Adı: Hidrolik filtre; Uyumlu Makine: BÇ-500; Birim: Adet; Fiyat (TL, KDV hariç): 1240; Stok Durumu: Var; Teslim Süresi: 1 iş günü",
+    "puan": 0.6729
+   },
+   {
+    "kaynak": "Yedek Parça Fiyat Listesi 2026.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Yedek Parça Fiyat Listesi 2026",
+    "metin": "Parça Kodu: YP-SF-500; Parça Adı: Soğutma sıvısı filtresi; Uyumlu Makine: BÇ-500; Birim: Adet; Fiyat (TL, KDV hariç): 540; Stok Durumu: Var; Teslim Süresi: 1 iş günü",
+    "puan": 0.5841
+   },
+   {
+    "kaynak": "Yedek Parça Fiyat Listesi 2026.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Yedek Parça Fiyat Listesi 2026",
+    "metin": "Parça Kodu: YP-HY-32-20; Parça Adı: Hidrolik yağ ISO VG 32, 20 litre bidon; Uyumlu Makine: Tüm seriler; Birim: Bidon; Fiyat (TL, KDV hariç): 2850; Stok Durumu: Var; Teslim Süresi: 1 iş günü",
+    "puan": 0.5241
+   },
+   {
+    "kaynak": "Yedek Parça Fiyat Listesi 2026.xlsx",
+    "baslik": "Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Yedek Parça Fiyat Listesi 2026",
+    "metin": "Parça Kodu: YP-FN-500; Parça Adı: İş mili soğutma fanı; Uyumlu Makine: BÇ-500; Birim: Adet; Fiyat (TL, KDV hariç): 3650; Stok Durumu: Yok; Teslim Süresi: 10 iş günü",
+    "puan": 0.5064
+   }
+  ]
+ }
+]

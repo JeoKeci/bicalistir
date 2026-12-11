@@ -1,0 +1,43 @@
+izlenen süreçler: 4452, 5796, 12716
+izlenen süreçler: 4452, 5796, 12716
+izlenen süreçler: 4452, 5796, 12716
+izlenen süreçler: 4452, 5796, 12716
+izlenen süreçler: 4452, 5796, 7676, 12268, 12716
+süreç bitti: True, tur: 182
+--- görülen bağlantılar ---
+21:52:31  TCP 127.0.0.1:8090 -> 0.0.0.0:0 [Listen] pid 7676
+21:52:42  TCP 127.0.0.1:8090 -> 127.0.0.1:53133 [Established] pid 7676
+21:52:43  TCP 0.0.0.0:53136 -> 0.0.0.0:0 [Bound] pid 12716
+21:52:43  TCP 127.0.0.1:53136 -> 127.0.0.1:8090 [Established] pid 12716
+21:52:53  TCP 127.0.0.1:8090 -> 127.0.0.1:53156 [Established] pid 7676
+21:52:54  TCP 0.0.0.0:53156 -> 0.0.0.0:0 [Bound] pid 12716
+21:52:54  TCP 127.0.0.1:53156 -> 127.0.0.1:8090 [Established] pid 12716
+21:52:56  TCP 127.0.0.1:53157 -> 127.0.0.1:8090 [Established] pid 12716
+21:52:56  TCP 0.0.0.0:53157 -> 0.0.0.0:0 [Bound] pid 12716
+21:52:57  TCP 127.0.0.1:8090 -> 127.0.0.1:53157 [Established] pid 7676
+21:53:00  TCP 127.0.0.1:53158 -> 127.0.0.1:8090 [Established] pid 12716
+21:53:00  TCP 0.0.0.0:53158 -> 0.0.0.0:0 [Bound] pid 12716
+21:53:01  TCP 127.0.0.1:8090 -> 127.0.0.1:53158 [Established] pid 7676
+21:53:03  TCP 127.0.0.1:53159 -> 127.0.0.1:8090 [Established] pid 12716
+21:53:03  TCP 0.0.0.0:53159 -> 0.0.0.0:0 [Bound] pid 12716
+21:53:04  TCP 127.0.0.1:8090 -> 127.0.0.1:53159 [Established] pid 7676
+21:53:07  TCP 0.0.0.0:53160 -> 0.0.0.0:0 [Bound] pid 12716
+21:53:07  TCP 127.0.0.1:8090 -> 127.0.0.1:53160 [Established] pid 7676
+21:53:07  TCP 127.0.0.1:53160 -> 127.0.0.1:8090 [Established] pid 12716
+21:53:11  TCP 0.0.0.0:53161 -> 0.0.0.0:0 [Bound] pid 12716
+21:53:11  TCP 127.0.0.1:53161 -> 127.0.0.1:8090 [Established] pid 12716
+21:53:11  TCP 127.0.0.1:8090 -> 127.0.0.1:53161 [Established] pid 7676
+21:53:14  TCP 127.0.0.1:53162 -> 127.0.0.1:8090 [Established] pid 12716
+21:53:14  TCP 0.0.0.0:53162 -> 0.0.0.0:0 [Bound] pid 12716
+21:53:14  TCP 127.0.0.1:8090 -> 127.0.0.1:53162 [Established] pid 7676
+--- dış adres (127.0.0.1, ::1 ve 0.0.0.0 dışı) ---
+YOK
+--- cevap ---
+
+   Kaynak: BÇ-500 Bakım Talimatı.pdf, Bölüm: 4 Aylık ve Periyodik Bakım
+   4,6 sn, saniyede ~24 kelime parçası
+
+Soru 8: Şirketin bu yılki cirosu ne kadar?
+   BİLGE'nin bulduğu: Dahili Telefon Rehberi.xlsx > Bi' Çalıştır Makine Sanayi ve Ticaret A.Ş. Dahili Telefon Rehberi (Aralık 2026) (%32, 0,3 sn)
+   Bu bilgi şirket belgelerinde yok. (en yakın parça %32, eşik %40; model çağrılmadı)
+
