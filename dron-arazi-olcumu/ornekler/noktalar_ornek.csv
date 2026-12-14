@@ -1,0 +1,7 @@
+# Örnek dosya, UYDURMA değerler. Kendi YKN'lerinin ölçülmüş değerlerini yaz.
+# Sağa (Y) = doğu, 6 basamaklı, 500.000 civarı; Yukarı (X) = kuzey, 7 basamaklı. Ayraç ; ondalık nokta ya da virgül.
+Nokta;Saga_Y;Yukari_X;Kot
+N1;500120.000;4400250.000;812.345
+N2;500180.000;4400310.000;815.120
+N3;500240.000;4400190.000;809.870
+N4;500150.000;4400120.000;806.400

@@ -1,0 +1,8 @@
+# Örnek dosya, UYDURMA değerler. Her nokta için halkayı gözle bulduğun BİR fotoğraf ve halkanın merkezi (piksel).
+# Fotoğraf: dosya adı ya da DJI sıra numarası (DJI_20260101120000_0012_D.JPG için 0012).
+# u: soldan piksel, v: yukarıdan piksel (Paint'te imlecin konumu sol altta yazar).
+Nokta;Fotograf;u;v
+N1;0012;4100;3050
+N2;0015;2980;2210
+N3;0021;5230;1475
+N4;0026;3610;4720

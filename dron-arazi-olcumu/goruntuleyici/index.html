@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3B arazi modeli</title>
+<style>
+  :root {
+    --panel: rgba(18, 20, 24, .84);
+    --text: #e9ecef;
+    --muted: #9aa3ad;
+    --accent: #ffb347;
+    --line: rgba(255, 255, 255, .12);
+  }
+  html, body { margin: 0; height: 100%; background: #111418; color: var(--text);
+    font: 14px/1.45 system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+  #sahne { position: fixed; inset: 0; }
+  .panel { position: fixed; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px; backdrop-filter: blur(6px); }
+  #ust { top: 12px; left: 12px; width: 340px; max-width: calc(100% - 110px); box-sizing: border-box; }
+  #ust h1 { font-size: 16px; margin: 0 0 4px; }
+  .alt { color: var(--muted); font-size: 12.5px; }
+  #ilerleme { height: 6px; background: rgba(255, 255, 255, .1); border-radius: 3px; margin-top: 10px; overflow: hidden; }
+  #ilerleme > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  #durum { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .kontroller { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  button { background: rgba(255, 255, 255, .08); color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  button:hover { background: rgba(255, 255, 255, .16); }
+  button.acik { border-color: var(--accent); color: var(--accent); }
+  label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  input[type=range] { flex: 1; accent-color: var(--accent); }
+  #bilgi { bottom: 12px; left: 12px; width: 340px; max-width: calc(100% - 24px); box-sizing: border-box;
+    font-variant-numeric: tabular-nums; }
+  #bilgi .satir { display: flex; justify-content: space-between; gap: 12px; }
+  #bilgi b { color: var(--accent); font-weight: 600; }
+  #bilgi .not { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+  #bilgi .uyari { color: #ff8a80; font-size: 11.5px; }
+  #pusula { top: 12px; right: 12px; width: 58px; height: 58px; padding: 0; display: grid;
+    place-items: center; border-radius: 50%; }
+  #ipucu { bottom: 12px; right: 12px; font-size: 12px; color: var(--muted); max-width: 300px; }
+  .etiket { color: #fff; background: rgba(205, 35, 35, .9); padding: 1px 5px; border-radius: 4px;
+    font-size: 11px; font-weight: 600; pointer-events: none; }
+  .bulanik { filter: blur(5px); user-select: none; }
+  @media (max-width: 760px) { #ipucu { display: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="sahne"></div>
+
+<div id="ust" class="panel">
+  <h1>Dokulu 3B arazi modeli</h1>
+  <div class="alt" id="kaynak">WebODM çıktısı</div>
+  <div id="ilerleme"><div></div></div>
+  <div id="durum">Model yükleniyor…</div>
+  <div class="kontroller">
+    <button id="egik">Eğik görünüm</button>
+    <button id="ustten">Üstten</button>
+    <button id="tel">Tel kafes</button>
+    <button id="ykn" class="acik">YKN noktaları</button>
+    <button id="doku" class="acik">Doku modeli</button>
+    <button id="nokta">Nokta bulutu</button>
+  </div>
+  <label>Yükseklik abartısı
+    <input id="abarti" type="range" min="1" max="3" step="0.1" value="1">
+    <span id="abartiDeger">1,0×</span>
+  </label>
+  <label id="noktaBoyutSatir" style="display:none">Nokta boyutu
+    <input id="noktaBoyut" type="range" min="1" max="5" step="0.5" value="2">
+    <span id="noktaBoyutDeger">2,0 px</span>
+  </label>
+</div>
+
+<div id="pusula" class="panel" title="Kuzey">
+  <svg id="ok" width="42" height="42" viewBox="-21 -21 42 42" aria-label="Kuzey oku">
+    <polygon points="0,-17 6,2 0,-2 -6,2" fill="#ff5a4e"/>
+    <polygon points="0,17 6,2 0,6 -6,2" fill="#cfd4da" opacity=".55"/>
+  </svg>
+</div>
+
+<div id="bilgi" class="panel">
+  <div id="secim" class="alt">Modelde bir noktaya tıkla: kotu ve koordinatı burada görünür.</div>
+  <div class="not">Değerler dokulu yüzeyden okunur, yaklaşıktır. Ölçü için DTM'den okunan kot listesi esastır (kot_aktar.py).</div>
+</div>
+
+<div id="ipucu" class="panel">Sol tuş + sürükle: döndür · Sağ tuş + sürükle: kaydır · Tekerlek: yakınlaş · Tek tık: kot ve koordinat · D: otomatik dönüş · R: başa dön</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+// Adres parametreleri:
+//   ?veri=klasor/   WebODM görev klasörü (varsayılan: veri/). İçinde odm_texturing/ ve odm_georeferencing/ olmalı.
+//   ?tm=33          TM dilimini elle seç (27, 30, 33, 36, 39, 42, 45); ?tm=0 TM satırlarını gizler.
+//                   Verilmezse modelin ortasının boylamına en yakın dilim seçilir (yalnız Türkiye'deyse).
+//   ?yayin          Ekran kaydı ve paylaşım için: koordinatlar bulanık, yalnız kot okunur.
+const P = new URLSearchParams(location.search);
+const veriP = P.get('veri') || 'veri/';
+const VERI = (/^[a-z]+:|^\/\//i.test(veriP) ? 'veri/' : veriP).replace(/\/?$/, '/');   // yalnız bu sunucudan
+const MODEL = VERI + 'odm_texturing/odm_textured_model_geo.glb';
+const NOKTA = VERI + 'odm_georeferencing/odm_georeferenced_model.laz';
+const YKN = VERI + 'odm_georeferencing/gcp_list_utm.txt';
+const COORDS = VERI + 'odm_georeferencing/coords.txt';
+const YAYIN = P.has('yayin');
+
+const el = (id) => document.getElementById(id);
+const kap = el('sahne');
+el('kaynak').textContent = `WebODM çıktısı: ${VERI}`;
+if (YAYIN) {
+  el('kaynak').textContent = 'WebODM çıktısı';
+  el('secim').textContent = 'Modelde bir noktaya tıkla: kotu burada görünür.';
+  el('ipucu').style.display = 'none';
+}
+
+// ---------------------------------------------------------------------------
+// Koordinat dönüşümü: Krüger serisi (Karney 2011, 6. derece). koordinat.py ile aynı katsayılar ve aynı sonuç.
+// Datum dönüşümü yok: TUREF (ITRF96) ile WGS84 aynı kabul edilir; WebODM de (pyproj ile) böyle yapıyor.
+// ---------------------------------------------------------------------------
+const WGS84 = [6378137, 1 / 298.257223563], GRS80 = [6378137, 1 / 298.257222101];
+const ALFA = [[1 / 2, -2 / 3, 5 / 16, 41 / 180, -127 / 288, 7891 / 37800],
+  [0, 13 / 48, -3 / 5, 557 / 1440, 281 / 630, -1983433 / 1935360],
+  [0, 0, 61 / 240, -103 / 140, 15061 / 26880, 167603 / 181440],
+  [0, 0, 0, 49561 / 161280, -179 / 168, 6601661 / 7257600],
+  [0, 0, 0, 0, 34729 / 80640, -3418889 / 1995840],
+  [0, 0, 0, 0, 0, 212378941 / 319334400]];
+const BETA = [[1 / 2, -2 / 3, 37 / 96, -1 / 360, -81 / 512, 96199 / 604800],
+  [0, 1 / 48, 1 / 15, -437 / 1440, 46 / 105, -1118711 / 3870720],
+  [0, 0, 17 / 480, -37 / 840, -209 / 4480, 5569 / 90720],
+  [0, 0, 0, 4397 / 161280, -11 / 504, -830251 / 7257600],
+  [0, 0, 0, 0, 4583 / 161280, -108847 / 3991680],
+  [0, 0, 0, 0, 0, 20648693 / 638668800]];
+function tmKur(ad, lon0, k0, fe, fn, [a, f]) {
+  const n = f / (2 - f), e = Math.sqrt(f * (2 - f)), D = Math.PI / 180;
+  const A = a / (1 + n) * (1 + n ** 2 / 4 + n ** 4 / 64 + n ** 6 / 256);
+  const ns = [1, 2, 3, 4, 5, 6].map((i) => n ** i);
+  const alfa = ALFA.map((r) => r.reduce((s, c, i) => s + c * ns[i], 0));
+  const beta = BETA.map((r) => r.reduce((s, c, i) => s + c * ns[i], 0));
+  const taup = (tau) => {
+    const sig = Math.sinh(e * Math.atanh(e * tau / Math.hypot(1, tau)));
+    return tau * Math.hypot(1, sig) - sig * Math.hypot(1, tau);
+  };
+  const tauf = (tp) => {
+    const e2m = 1 - e * e;
+    let tau = tp / e2m;
+    for (let i = 0; i < 10; i++) {
+      const t2 = taup(tau);
+      const d = (tp - t2) / Math.hypot(1, t2) * (1 + e2m * tau * tau) / (e2m * Math.hypot(1, tau));
+      tau += d;
+      if (Math.abs(d) <= 1e-15 * Math.max(1, Math.abs(tau))) break;
+    }
+    return tau;
+  };
+  return {
+    ad, lon0,
+    ileri(enlem, boylam) {
+      const lam = (boylam - lon0) * D, tp = taup(Math.tan(enlem * D));
+      const xip = Math.atan2(tp, Math.cos(lam)), etap = Math.asinh(Math.sin(lam) / Math.hypot(tp, Math.cos(lam)));
+      let xi = xip, eta = etap;
+      alfa.forEach((c, j) => {
+        const k = 2 * (j + 1);
+        xi += c * Math.sin(k * xip) * Math.cosh(k * etap);
+        eta += c * Math.cos(k * xip) * Math.sinh(k * etap);
+      });
+      return [fe + k0 * A * eta, fn + k0 * A * xi];
+    },
+    geri(dogu, kuzey) {
+      const xi = (kuzey - fn) / (k0 * A), eta = (dogu - fe) / (k0 * A);
+      let xip = xi, etap = eta;
+      beta.forEach((c, j) => {
+        const k = 2 * (j + 1);
+        xip -= c * Math.sin(k * xi) * Math.cosh(k * eta);
+        etap -= c * Math.cos(k * xi) * Math.sinh(k * eta);
+      });
+      const tp = Math.sin(xip) / Math.hypot(Math.sinh(etap), Math.cos(xip));
+      return [Math.atan(tauf(tp)) / D, lon0 + Math.atan2(Math.sinh(etap), Math.cos(xip)) / D];
+    },
+  };
+}
+const utmKur = (dilim, kuzey) => tmKur(`UTM ${dilim}${kuzey ? 'N' : 'S'} (WGS84)`, 6 * dilim - 183, 0.9996, 500000,
+  kuzey ? 0 : 10000000, WGS84);
+const tm3Kur = (dom) => tmKur(`TM${dom} (TUREF)`, dom, 1, 500000, 0, GRS80);
+const TM_DILIMLERI = [27, 30, 33, 36, 39, 42, 45];
+window.koordinat = { tmKur, utmKur, tm3Kur };   // denetim için (testler/goruntuleyici_testi.md)
+
+let OFSET = null;          // [doğu, kuzey]: GLB koordinatları bu ofsete göre yereldir; Z mutlak kottur
+let modelSistemi = null;   // UTM sistemi (coords.txt'den)
+let tmSistemi = null;      // gösterilecek TM dilimi
+
+async function metinAl(yol) {
+  try {
+    const r = await fetch(yol, { cache: 'no-store' });
+    return r.ok ? await r.text() : null;
+  } catch (e) { return null; }
+}
+
+// coords.txt: 1. satır "WGS84 UTM 36N", 2. satır "doğu_ofseti kuzey_ofseti" (WebODM / ODM'in yazdığı dosya)
+const coordsSoz = metinAl(COORDS).then((metin) => {
+  if (!metin) return null;
+  const s = metin.trim().split(/\r?\n/);
+  const m = /UTM\s*(\d{1,2})\s*([NS])/i.exec(s[0] || '');
+  const o = (s[1] || '').trim().split(/\s+/).map(Number);
+  return { utm: m ? [+m[1], m[2].toUpperCase() === 'N'] : null, ofset: o.length >= 2 && o.every(Number.isFinite) ? o : null };
+});
+
+// ---------------------------------------------------------------------------
+// Sahne
+// ---------------------------------------------------------------------------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+kap.appendChild(renderer.domElement);
+
+const etiketR = new CSS2DRenderer();
+etiketR.setSize(window.innerWidth, window.innerHeight);
+Object.assign(etiketR.domElement.style, { position: 'fixed', inset: '0', pointerEvents: 'none' });
+kap.appendChild(etiketR.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x111418);
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.5, 6000);
+camera.position.set(250, 300, 400);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.maxPolarAngle = Math.PI * 0.49;
+
+// Model Z-yukarı (doğu, kuzey, kot); three.js Y-yukarı. Kök grubu çevirir.
+const kok = new THREE.Group();
+kok.rotation.x = -Math.PI / 2;
+scene.add(kok);
+const abartiG = new THREE.Group();   // yükseklik abartısı bu grubun z ölçeğiyle
+kok.add(abartiG);
+const model = new THREE.Group();     // içindekiler GLB koordinatlarında
+abartiG.add(model);
+
+let boyut = 420, zTaban = 0, zUst = 0, yuklendi = false;
+const yknGrup = new THREE.Group();
+model.add(yknGrup);
+const yknKonum = new Map();          // YKN adı → GLB koordinatı (ölçülen kot)
+let isaret = null;
+let gltfSahne = null, nokta = null, noktaYukleniyor = false;
+
+function egik() {
+  const hedefY = (zUst - zTaban) * 0.35 * abartiG.scale.z;
+  controls.target.set(0, hedefY, 0);
+  camera.position.set(boyut * 0.42, hedefY + boyut * 0.55, boyut * 0.78);
+  controls.update();
+}
+function ustten() {
+  controls.target.set(0, 0, 0);
+  camera.position.set(0, boyut * 1.3, 0.001);
+  controls.update();
+}
+
+const draco = new DRACOLoader();
+draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
+const loader = new GLTFLoader();
+loader.setDRACOLoader(draco);
+
+function ilerleme(oran, gelen, toplam, ad = 'Model') {
+  el('ilerleme').firstElementChild.style.width = (oran * 100).toFixed(0) + '%';
+  el('durum').textContent = `${ad} indiriliyor %${(oran * 100).toFixed(0)} `
+    + `(${(gelen / 1048576).toFixed(0)} / ${(toplam / 1048576).toFixed(0)} MB)`;
+}
+
+function hata(err) {
+  el('durum').textContent = 'Açılamadı: ' + (err && err.message ? err.message : err);
+  console.error(err);
+}
+
+// Bazı virüs programları (bizde Avast) yerel sunucudan gelen büyük ikili dosyaları bekletip kesebiliyor.
+// O durumda parcala.py dosyayı 4 MB'lık parçalara böler; görüntüleyici <veri>/parcalar/<liste>.json varsa
+// parçaları indirir, birleştirir ve SHA-256 ile doğrular. Liste yoksa dosya doğrudan indirilir.
+async function parcaliIndir(listeAdi, ad) {
+  let liste;
+  try {
+    const r = await fetch(VERI + 'parcalar/' + listeAdi, { cache: 'no-store' });
+    if (r.ok) liste = await r.json();
+  } catch (e) { /* liste yok */ }
+  if (!liste) return null;
+  let gelen = 0;
+  const parcaAl = async (p) => {   // kesilen parça birkaç kez yeniden istenir
+    for (let deneme = 1; ; deneme++) {
+      try {
+        const r = await fetch(VERI + 'parcalar/' + p);
+        if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`);
+        return new Uint8Array(await r.arrayBuffer());
+      } catch (e) {
+        if (deneme >= 5) throw e;
+        console.warn(`${p}: ${e.message}, yeniden deneniyor (${deneme})`);
+        await new Promise((ok) => setTimeout(ok, 400 * deneme));
+      }
+    }
+  };
+  const parcalar = await Promise.all(liste.parcalar.map(async (p) => {
+    const b = await parcaAl(p);
+    gelen += b.byteLength;
+    ilerleme(gelen / liste.boyut, gelen, liste.boyut, ad);
+    return b;
+  }));
+  const buf = new Uint8Array(liste.boyut);
+  let konum = 0;
+  for (const b of parcalar) { buf.set(b, konum); konum += b.byteLength; }
+  if (konum !== liste.boyut) throw new Error(`${ad}: boyut tutmuyor (${konum} / ${liste.boyut})`);
+  el('durum').textContent = `${ad}: SHA-256 kontrolü…`;
+  const ozet = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', buf)))
+    .map((x) => x.toString(16).padStart(2, '0')).join('');
+  if (ozet !== liste.sha256) throw new Error(`${ad}: SHA-256 tutmuyor, parçalar bozuk gelmiş`);
+  return buf;
+}
+
+// Doğrudan indirme, ilerleme çubuğuyla
+async function dogrudanIndir(yol, ad) {
+  const r = await fetch(yol);
+  if (!r.ok) throw new Error(`${yol}: HTTP ${r.status}`);
+  const toplam = +r.headers.get('Content-Length') || 0;
+  const okuyucu = r.body.getReader();
+  const parcalar = [];
+  let gelen = 0;
+  for (;;) {
+    const { done, value } = await okuyucu.read();
+    if (done) break;
+    parcalar.push(value);
+    gelen += value.byteLength;
+    if (toplam) ilerleme(gelen / toplam, gelen, toplam, ad);
+  }
+  const buf = new Uint8Array(gelen);
+  let konum = 0;
+  for (const p of parcalar) { buf.set(p, konum); konum += p.byteLength; }
+  return buf;
+}
+
+async function yukle() {
+  try {
+    const buf = (await parcaliIndir('model.json', 'Model')) || (await dogrudanIndir(MODEL, 'Model'));
+    el('durum').textContent = 'Model açılıyor…';
+    loader.parse(buf.buffer, '', modelHazir, hata);
+  } catch (e) {
+    hata(new Error(`${e.message}. Klasör doğru mu? Beklenen: ${MODEL}`));
+  }
+}
+
+// LAZ çözücü: laz-perf 0.0.7 (npm), jsDelivr'den. Değerler jsDelivr'in yayımladığı SHA-256 özetleri;
+// dosya değişirse tarayıcı yüklemeyi reddeder.
+const LAZPERF = 'https://cdn.jsdelivr.net/npm/laz-perf@0.0.7/lib/web/';
+const LAZPERF_JS_SRI = 'sha256-2akaCJed2fcXiE4zyfYZl+eRItosAr6EFKXX6ZBhmF4=';
+const LAZPERF_WASM_SRI = 'sha256-nBgCvDG1Z91Koc6asBDn5R4JXcQq+DebR0rm8iGpMn8=';
+
+function lazPerfYukle() {
+  if (window.createLazPerf) return Promise.resolve();
+  return new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = LAZPERF + 'laz-perf.js';
+    s.integrity = LAZPERF_JS_SRI;
+    s.crossOrigin = 'anonymous';
+    s.onload = ok;
+    s.onerror = () => no(new Error('laz-perf yüklenemedi (ağ ya da bütünlük hatası)'));
+    document.head.appendChild(s);
+  });
+}
+
+// Nokta bulutu: LAZ tarayıcıda laz-perf ile çözülür ve modelle aynı yerel çerçeveye
+// (ofseti çıkarılmış UTM, mutlak kot) konur.
+async function noktaYukle() {
+  if (nokta || noktaYukleniyor || !OFSET) return;
+  noktaYukleniyor = true;
+  try {
+    const buf = (await parcaliIndir('nokta.json', 'Nokta bulutu')) || (await dogrudanIndir(NOKTA, 'Nokta bulutu'));
+    el('durum').textContent = 'Nokta bulutu: çözücü yükleniyor…';
+    await lazPerfYukle();
+    // WASM önce bütünlük denetimiyle indirilip derlenir; hata olursa burada yakalanır.
+    const wasmYanit = await fetch(LAZPERF + 'laz-perf.wasm', { integrity: LAZPERF_WASM_SRI });
+    if (!wasmYanit.ok) throw new Error(`laz-perf.wasm: HTTP ${wasmYanit.status}`);
+    const wasmModul = await WebAssembly.compile(await wasmYanit.arrayBuffer());
+    const L = await window.createLazPerf({
+      locateFile: (p) => LAZPERF + p,
+      instantiateWasm: (imports, al) => {
+        WebAssembly.instantiate(wasmModul, imports).then((ins) => al(ins, wasmModul)).catch(hata);
+        return {};
+      },
+    });
+    const bas = new DataView(buf.buffer);
+    const olcek = [bas.getFloat64(131, true), bas.getFloat64(139, true), bas.getFloat64(147, true)];
+    const ofs = [bas.getFloat64(155, true), bas.getFloat64(163, true), bas.getFloat64(171, true)];
+    const dosya = L._malloc(buf.byteLength);
+    L.HEAPU8.set(buf, dosya);
+    const laz = new L.LASZip();
+    laz.open(dosya, buf.byteLength);
+    const n = laz.getCount(), uzunluk = laz.getPointLength(), bicim = laz.getPointFormat() & 0x3f;
+    const renkKonum = { 2: 20, 3: 28, 5: 28, 7: 30, 8: 30, 10: 30 }[bicim];
+    const kayit = L._malloc(uzunluk);
+    const pos = new Float32Array(n * 3);
+    const renk = new Uint16Array(n * 3);
+    const t0 = performance.now();
+    let hb = null, dv = null;
+    for (let i = 0; i < n; i += 200000) {
+      const son = Math.min(n, i + 200000);
+      for (let j = i; j < son; j++) {
+        laz.getPoint(kayit);
+        if (L.HEAPU8.buffer !== hb) { hb = L.HEAPU8.buffer; dv = new DataView(hb); }
+        const o = j * 3;
+        pos[o] = dv.getInt32(kayit, true) * olcek[0] + ofs[0] - OFSET[0];
+        pos[o + 1] = dv.getInt32(kayit + 4, true) * olcek[1] + ofs[1] - OFSET[1];
+        pos[o + 2] = dv.getInt32(kayit + 8, true) * olcek[2] + ofs[2];
+        if (renkKonum !== undefined) {
+          renk[o] = dv.getUint16(kayit + renkKonum, true);
+          renk[o + 1] = dv.getUint16(kayit + renkKonum + 2, true);
+          renk[o + 2] = dv.getUint16(kayit + renkKonum + 4, true);
+        }
+      }
+      el('ilerleme').firstElementChild.style.width = (son / n * 100).toFixed(0) + '%';
+      el('durum').textContent = `Nokta bulutu çözülüyor %${(son / n * 100).toFixed(0)} `
+        + `(${son.toLocaleString('tr-TR')} / ${n.toLocaleString('tr-TR')})`;
+      await new Promise((r) => setTimeout(r, 0));
+    }
+    laz.delete();
+    L._free(kayit);
+    L._free(dosya);
+    // Renk: 16 bitse 8 bite indirilir, sRGB'den doğrusala çevrilir (three.js köşe renklerini doğrusal kabul eder).
+    if (renkKonum === undefined) {
+      renk.fill(30000);
+    } else {
+      const lut = new Uint16Array(256);
+      for (let i = 0; i < 256; i++) {
+        const c = i / 255;
+        lut[i] = Math.round((c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)) * 65535);
+      }
+      let enCok = 0;
+      for (let j = 0; j < Math.min(renk.length, 300000); j++) if (renk[j] > enCok) enCok = renk[j];
+      const kay = enCok > 255 ? 8 : 0;
+      for (let j = 0; j < renk.length; j++) renk[j] = lut[Math.min(255, renk[j] >> kay)];
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(renk, 3, true));
+    geo.computeBoundingSphere();
+    nokta = new THREE.Points(geo, new THREE.PointsMaterial({
+      size: +el('noktaBoyut').value, sizeAttenuation: false, vertexColors: true }));
+    nokta.raycast = () => {};   // tıklama her zaman dokulu yüzeyden okunur
+    model.add(nokta);
+    // Bulut dokulu yüzeyle çakışır; görünsün diye doku modeli gizlenir (düğmeyle geri açılır).
+    if (gltfSahne) { gltfSahne.visible = false; el('doku').classList.remove('acik'); }
+    const sn = ((performance.now() - t0) / 1000).toFixed(1).replace('.', ',');
+    el('ilerleme').firstElementChild.style.width = '100%';
+    el('durum').textContent = `Nokta bulutu hazır · ${n.toLocaleString('tr-TR')} nokta · `
+      + `LAS biçim ${bicim} · ${sn} sn'de çözüldü`;
+    el('noktaBoyutSatir').style.display = '';
+    el('nokta').classList.add('acik');
+  } catch (e) {
+    hata(new Error(`Nokta bulutu: ${e.message}. Beklenen: ${NOKTA}`));
+  } finally {
+    noktaYukleniyor = false;
+  }
+}
+
+function modelHazir(gltf) {
+  modelKur(gltf).catch(hata);
+}
+async function modelKur(gltf) {
+  el('durum').textContent = 'Model açılıyor…';
+  gltfSahne = gltf.scene;
+  model.add(gltf.scene);
+  const kutu = new THREE.Box3();
+  let ucgen = 0;
+  const doku = new Set();
+  const aniz = renderer.capabilities.getMaxAnisotropy();
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    o.geometry.computeBoundingBox();
+    kutu.union(o.geometry.boundingBox);
+    ucgen += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+    const m = o.material;
+    if (m.map) { m.map.anisotropy = aniz; doku.add(m.map.uuid); }
+  });
+  const merkez = kutu.getCenter(new THREE.Vector3());
+  const olcu = kutu.getSize(new THREE.Vector3());
+  zTaban = kutu.min.z; zUst = kutu.max.z;
+  boyut = Math.max(olcu.x, olcu.y);
+  model.position.set(-merkez.x, -merkez.y, -zTaban);
+
+  // Ofset: önce GLB'nin kendi CESIUM_RTC bilgisi (WebODM yazıyor), yoksa coords.txt
+  const coords = await coordsSoz;
+  const rtc = gltf.parser.json.extensions && gltf.parser.json.extensions.CESIUM_RTC;
+  if (rtc && Array.isArray(rtc.center)) OFSET = [rtc.center[0], rtc.center[1]];
+  else if (coords && coords.ofset) OFSET = coords.ofset;
+  if (coords && coords.utm) modelSistemi = utmKur(...coords.utm);
+  if (OFSET && modelSistemi) {
+    const [enlem, boylam] = modelSistemi.geri(merkez.x + OFSET[0], merkez.y + OFSET[1]);
+    const tmP = P.get('tm');
+    if (tmP !== null) {
+      if (TM_DILIMLERI.includes(+tmP)) tmSistemi = tm3Kur(+tmP);
+    } else if (boylam > 25.5 && boylam < 46.5 && enlem > 34 && enlem < 44) {
+      const dom = TM_DILIMLERI.reduce((a, b) => (Math.abs(b - boylam) < Math.abs(a - boylam) ? b : a));
+      tmSistemi = tm3Kur(dom);
+    }
+  }
+  el('ilerleme').firstElementChild.style.width = '100%';
+  el('durum').textContent = `Hazır · ${Math.round(ucgen).toLocaleString('tr-TR')} üçgen · ${doku.size} doku · `
+    + `${Math.round(olcu.x)} × ${Math.round(olcu.y)} m · kot ${zTaban.toFixed(0)}–${zUst.toFixed(0)} m`
+    + (OFSET ? '' : ' · ofset bulunamadı: koordinatlar modelin yerel değerleri');
+  yuklendi = true;
+  egik();
+  if (OFSET) yknYukle();
+}
+
+yukle();
+
+// gcp_list_utm.txt: WebODM YKN'lerle işlenen görevde yazar. Satır: doğu kuzey kot piksel_x piksel_y fotoğraf [ad]
+async function yknYukle() {
+  const metin = await metinAl(YKN);
+  if (!metin) { el('ykn').style.display = 'none'; return; }
+  const goruldu = new Set();
+  for (const satir of metin.split(/\r?\n/).slice(1)) {
+    const s = satir.trim().split(/\s+/);
+    if (s.length < 6 || !s.slice(0, 3).every((v) => Number.isFinite(+v))) continue;
+    const ad = s[6] || `${s[0]}_${s[1]}`;
+    if (goruldu.has(ad)) continue;
+    goruldu.add(ad);
+    const x = +s[0] - OFSET[0], y = +s[1] - OFSET[1], z = +s[2];
+    const etiketAdi = s[6] || `YKN${goruldu.size}`;
+    yknKonum.set(etiketAdi, new THREE.Vector3(x, y, z));
+    const cizgi = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, y, z), new THREE.Vector3(x, y, z + 4)]),
+      new THREE.LineBasicMaterial({ color: 0xff3b30 }));
+    yknGrup.add(cizgi);
+    const d = document.createElement('div');
+    d.className = 'etiket';
+    d.textContent = etiketAdi;
+    const lbl = new CSS2DObject(d);
+    lbl.position.set(x, y, z + 4.5);
+    yknGrup.add(lbl);
+  }
+}
+
+// Tek tık: kot ve koordinat (sürükleme tık sayılmaz)
+const ray = new THREE.Raycaster();
+let basla = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { basla = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!yuklendi || !basla || e.button !== 0 || !gltfSahne) return;
+  if (Math.hypot(e.clientX - basla[0], e.clientY - basla[1]) > 4) return;
+  const p = new THREE.Vector2((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+  ray.setFromCamera(p, camera);
+  const vurus = ray.intersectObject(gltfSahne, true).find((h) => h.object.isMesh);
+  if (!vurus) return;
+  const yerel = model.worldToLocal(vurus.point.clone());   // GLB koordinatı
+  const yakin = yakinHalka(yerel);
+  // Yayın modunda koordinatlar ekrana hiç yazılmaz: yerlerinde bulanık sahte rakamlar durur.
+  const koord = (v) => YAYIN ? '<span class="bulanik">000000.00</span>' : v;
+  let html = `<div class="satir"><span>Kot</span><b>${sayi(yerel.z, 2)} m</b></div>`
+    + (yakin ? `<div class="satir"><span>${yakin.ad} · ölçülen kot</span><span>${sayi(yakin.v.z, 3)} m</span></div>` : '');
+  if (OFSET) {
+    const E = yerel.x + OFSET[0], N = yerel.y + OFSET[1];
+    if (tmSistemi && modelSistemi) {
+      const [enlem, boylam] = modelSistemi.geri(E, N);
+      const [tmY, tmX] = tmSistemi.ileri(enlem, boylam);
+      html += `<div class="satir"><span>${tmSistemi.ad} Sağa Y</span><span>${koord(tmY.toFixed(2))}</span></div>`
+        + `<div class="satir"><span>${tmSistemi.ad} Yukarı X</span><span>${koord(tmX.toFixed(2))}</span></div>`;
+      if (Math.abs(boylam - tmSistemi.lon0) > 1.5) {
+        html += `<div class="uyari">Bu nokta TM${tmSistemi.lon0} diliminin dışında; ?tm= ile kendi dilimini seç.</div>`;
+      }
+    }
+    const ad = modelSistemi ? modelSistemi.ad : 'Model sistemi';
+    html += `<div class="satir alt"><span>${ad}</span><span>${koord(E.toFixed(2) + ' · ' + N.toFixed(2))}</span></div>`;
+  }
+  el('secim').innerHTML = html;
+  isaretKoy(yerel);
+});
+
+// Yayın modunda ondalık virgülle yazılır (Türkçe).
+function sayi(v, basamak) {
+  const s = v.toFixed(basamak);
+  return YAYIN ? s.replace('.', ',') : s;
+}
+// Tıklanan yere yatayda 1,5 m'den yakın bir halka varsa onu döndürür (ölçülen kotu panelde göstermek için).
+function yakinHalka(yerel) {
+  let en = null, enAz = 1.5;
+  for (const [ad, v] of yknKonum) {
+    const m = Math.hypot(v.x - yerel.x, v.y - yerel.y);
+    if (m < enAz) { enAz = m; en = { ad, v, m }; }
+  }
+  return en;
+}
+function isaretKoy(yerel) {
+  if (!isaret) {
+    isaret = new THREE.Mesh(new THREE.SphereGeometry(0.8, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffb347 }));
+    model.add(isaret);
+  }
+  isaret.position.copy(yerel);
+  isaret.visible = true;
+}
+
+el('egik').onclick = egik;
+el('ustten').onclick = ustten;
+el('tel').onclick = (e) => {
+  const acik = e.currentTarget.classList.toggle('acik');
+  model.traverse((o) => { if (o.isMesh && o !== isaret) o.material.wireframe = acik; });
+};
+el('ykn').onclick = (e) => {
+  yknGrup.visible = e.currentTarget.classList.toggle('acik');
+  yknGrup.traverse((o) => { if (o.isCSS2DObject) o.element.style.display = yknGrup.visible ? '' : 'none'; });
+};
+el('doku').onclick = (e) => {
+  if (!gltfSahne) return;
+  gltfSahne.visible = e.currentTarget.classList.toggle('acik');
+};
+el('nokta').onclick = (e) => {
+  if (!nokta) { noktaYukle(); return; }
+  nokta.visible = e.currentTarget.classList.toggle('acik');
+};
+el('noktaBoyut').oninput = (e) => {
+  const v = +e.target.value;
+  if (nokta) nokta.material.size = v;
+  el('noktaBoyutDeger').textContent = v.toFixed(1).replace('.', ',') + ' px';
+};
+el('abarti').oninput = (e) => {
+  const k = +e.target.value;
+  abartiG.scale.z = k;
+  el('abartiDeger').textContent = k.toFixed(1).replace('.', ',') + '×';
+};
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  etiketR.setSize(window.innerWidth, window.innerHeight);
+});
+
+const ok = el('ok');
+const saat = new THREE.Clock();
+controls.autoRotateSpeed = 1;   // D ile açılan otomatik dönüş: 60 sn'de bir tur
+renderer.setAnimationLoop(() => {
+  const dt = saat.getDelta();
+  controls.update(dt);
+  renderer.render(scene, camera);
+  etiketR.render(scene, camera);
+  ok.style.transform = `rotate(${controls.getAzimuthalAngle()}rad)`;
+});
+// Kısayollar: D otomatik dönüşü açar ya da kapatır; R eğik görünüme döner.
+window.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.altKey || e.metaKey || !yuklendi) return;
+  const k = e.key.toLowerCase();
+  if (k === 'd') controls.autoRotate = !controls.autoRotate;
+  else if (k === 'r') egik();
+});
+</script>
+</body>
+</html>

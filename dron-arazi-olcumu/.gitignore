@@ -1,0 +1,11 @@
+# Saha verisi depoya girmez: WebODM görev klasörü, parçalar, fotoğraflar, rasterler, nokta bulutu, çıktılar
+goruntuleyici/veri*/
+*.glb
+*.laz
+*.las
+*.tif
+*.tfw
+DJI_*
+*.dxf
+*.xlsx
+cikti/
