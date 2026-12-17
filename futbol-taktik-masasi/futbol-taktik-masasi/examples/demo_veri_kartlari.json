@@ -1,0 +1,128 @@
+{
+  "version": "1.2",
+  "_not": "v1.2 veri kartlari ve forma deseni ornegi. Takimlar ve sayilar uydurma: gercek bir maci gostermez, kartlarin kaynak satiri da bunu soyler. Gercek videoda her sayi birincil kaynaktan birebir alinir.",
+  "meta": {
+    "title": "Veri Kartları — Demo C",
+    "eyebrow": "VERİ KARTLARI · ÖRNEK",
+    "brand": "Bi' Çalıştır",
+    "duration": 32.0,
+    "aspect": "16:9",
+    "theme": "dark-cockpit",
+    "chroma": false
+  },
+  "teams": {
+    "home": {
+      "name": "BİZİM TAKIM",
+      "short": "BİZ",
+      "color": "#FACC15",
+      "color2": "#1E3A8A",
+      "pattern": "stripes",
+      "stroke": "#0B1114",
+      "text_color": "#0B1114"
+    },
+    "away": {
+      "name": "RAKİP",
+      "short": "RKP",
+      "color": "#F8FAFC",
+      "color2": "#DC2626",
+      "pattern": "halves",
+      "stroke": "#0B1114",
+      "text_color": "#0B1114"
+    }
+  },
+  "initial_players": [],
+  "events": [
+    {
+      "t": 0.3, "type": "place_team", "team": "home", "formation": "4-3-3", "stagger": 0.05,
+      "players": [
+        { "slot": "GK", "id": "ahmet", "label": "Ahmet", "number": 1 },
+        { "slot": "LB", "id": "emre", "label": "Emre", "number": 3 },
+        { "slot": "LCB", "id": "yusuf", "label": "Yusuf", "number": 5 },
+        { "slot": "RCB", "id": "mehmet", "label": "Mehmet", "number": 4 },
+        { "slot": "RB", "id": "kerem", "label": "Kerem", "number": 2 },
+        { "slot": "LCM", "id": "burak", "label": "Burak", "number": 8 },
+        { "slot": "CM", "id": "can", "label": "Can", "number": 6 },
+        { "slot": "RCM", "id": "mert", "label": "Mert", "number": 10 },
+        { "slot": "LW", "id": "ali", "label": "Ali", "number": 11 },
+        { "slot": "ST", "id": "demir", "label": "Demir", "number": 9 },
+        { "slot": "RW", "id": "arda", "label": "Arda", "number": 7 }
+      ]
+    },
+    { "t": 1.1, "type": "place_team", "team": "away", "formation": "4-4-2", "depth_shift": -6, "stagger": 0.05, "badge_text": false },
+
+    {
+      "t": 3.0, "type": "data_card", "id": "kart_istatistik", "kind": "stat_compare", "duration": 5.0,
+      "eyebrow": "İLK YARI", "title": "Maçın özeti",
+      "data": {
+        "rows": [
+          { "label": "Topla oynama", "home": 58, "away": 42, "prefix": "%" },
+          { "label": "Şut", "home": 14, "away": 6 },
+          { "label": "İsabetli şut", "home": 6, "away": 2 },
+          { "label": "xG", "home": 1.84, "away": 0.62 }
+        ]
+      },
+      "kaynak": "Örnek veri · gerçek maç değil"
+    },
+
+    { "t": 8.6, "type": "camera_focus", "preset": "attack_half", "duration": 1.0 },
+    { "t": 9.0, "type": "run_arrow", "id": "ok_arda", "player": "arda", "path": ["auto", [86, 70]], "label": "ARKA DİREK", "keep_arrow_until": 12.0 },
+
+    {
+      "t": 12.2, "type": "data_card", "id": "kart_sut", "kind": "shot_map", "duration": 5.0,
+      "eyebrow": "ŞUT HARİTASI", "title": "Şutlar nereden geldi?",
+      "data": {
+        "team": "home",
+        "summary": "14 şut · 1,84 xG",
+        "shots": [
+          { "pos": [93, 46], "xg": 0.52, "result": "goal" },
+          { "pos": [88, 58], "xg": 0.21, "result": "saved" },
+          { "pos": [84, 35], "xg": 0.08, "result": "off" },
+          { "pos": [80, 50], "xg": 0.06, "result": "blocked" },
+          { "pos": [91, 62], "xg": 0.31, "result": "saved" },
+          { "pos": [76, 70], "xg": 0.04, "result": "off" },
+          { "pos": [86, 44], "xg": 0.12, "result": "saved" },
+          { "pos": [95, 52], "xg": 0.24, "result": "off" }
+        ]
+      },
+      "kaynak": "Örnek veri · gerçek maç değil"
+    },
+
+    { "t": 17.6, "type": "camera_focus", "preset": "full", "duration": 1.0 },
+    { "t": 17.8, "type": "highlight_zone", "id": "alan_sag", "shape": "corridor", "u_range": [55, 92], "v_range": [64, 92], "style": "hatched_lime", "label": "SAĞ KANAT", "until": 22.4 },
+
+    {
+      "t": 19.4, "type": "data_card", "id": "kart_kutu", "kind": "waffle", "duration": 4.6,
+      "eyebrow": "HÜCUM YÖNÜ", "title": "Atak nereden?",
+      "data": { "value": 62, "prefix": "%", "label": "Hücumların sağ kanattan gelen kısmı", "team": "home" },
+      "kaynak": "Örnek veri · gerçek maç değil"
+    },
+
+    { "t": 24.2, "type": "callout", "id": "bal_demir", "anchor": "demir", "text": "KİLİT OYUNCU", "variant": "accent", "until": 25.2 },
+    {
+      "t": 25.0, "type": "data_card", "id": "kart_oyuncu", "kind": "player_card", "duration": 4.0,
+      "eyebrow": "OYUNCU KARTI",
+      "data": {
+        "name": "Demir", "number": 9, "team": "home", "position": "Santrfor",
+        "stats": [
+          { "label": "Şut", "value": 5 },
+          { "label": "Gol", "value": 1 },
+          { "label": "xG", "value": 0.94 },
+          { "label": "Pas isabeti", "value": 81, "prefix": "%" }
+        ]
+      },
+      "kaynak": "Örnek veri · gerçek maç değil"
+    },
+
+    {
+      "t": 29.2, "type": "data_card", "id": "kart_sayi", "kind": "big_number", "duration": 2.8,
+      "eyebrow": "TAKIM", "title": "Toplam koşu",
+      "data": { "value": 112.4, "suffix": " km", "label": "90 dakikada kat edilen mesafe" },
+      "kaynak": "Örnek veri · gerçek maç değil"
+    }
+  ],
+  "captions": [
+    { "start": 3.2, "end": 7.6, "text": "İlk yarının özeti: top bizde, şutlar bizde.", "highlights": ["bizde"] },
+    { "start": 12.4, "end": 16.8, "text": "Şutların çoğu ceza sahasının içinden geldi.", "highlights": ["içinden"] },
+    { "start": 19.6, "end": 23.6, "text": "Hücumların büyük kısmı sağ kanattan.", "highlights": ["sağ", "kanattan"] }
+  ]
+}

@@ -1,0 +1,19 @@
+# Futbol Taktik Masasi — sabitli Python bagimliliklari
+# Python 3.12.2 (Windows x64) uzerinde denenmistir. Pillow 13 ve onnxruntime 1.32 Python 3.11+ ister;
+# sabitli surumlerin 3.11-3.14 icin Windows, macOS (arm64) ve Linux tekerleri PyPI'da var.
+#
+# Notlar:
+# - faster-whisper yalniz ses_coz.py (ses -> kelime zamanli transkript) icin gerekir.
+# - Pillow yalniz render_al.py --snapshots kontakt sayfa olusturma icin gerekir.
+# - Sessiz / yazili senaryo dogrulama ve derleme (senaryo_dogrula.py, derle.py)
+#   yalniz Python standart kutuphanesiyle calisir.
+
+faster-whisper==1.2.1
+Pillow==13.0.0
+
+# faster-whisper'in denenen temel alt bagimliliklari
+ctranslate2==4.9.1
+huggingface-hub==2.4.0
+tokenizers==0.23.3
+onnxruntime==1.32.0
+av==15.1.0

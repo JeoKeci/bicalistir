@@ -1,0 +1,31 @@
+{
+  "_aciklama": "Bu dosyayi 'ayarlar.json' adiyla kopyalayip kendi bilgisayariniza gore duzenleyin. Bos birakilan alanlar sistem PATH'inden otomatik aranir. Ortam degiskenleri (TAKTIK_FFMPEG, TAKTIK_WHISPER_MODEL, TAKTIK_HF_KOMUT vb.) bu dosyanin uzerine yazar.",
+  "python": "",
+  "ffmpeg": "",
+  "ffprobe": "",
+  "modeller_klasoru": "./modeller",
+  "whisper_model": "",
+  "hyperframes_komut": [
+    "npx",
+    "--yes",
+    "hyperframes@0.9.25"
+  ],
+  "hyperframes_bicim": "otomatik",
+  "hyperframes_workers": 4,
+  "hyperframes_telemetri_kapali": true,
+  "_ornek_windows": {
+    "ffmpeg": "C:/araclar/ffmpeg/bin/ffmpeg.exe",
+    "ffprobe": "C:/araclar/ffmpeg/bin/ffprobe.exe",
+    "modeller_klasoru": "C:/araclar/modeller",
+    "whisper_model": "C:/araclar/modeller/faster-whisper-large-v3-turbo"
+  },
+  "_ornek_macos_linux": {
+    "ffmpeg": "/usr/local/bin/ffmpeg",
+    "modeller_klasoru": "~/modeller",
+    "hyperframes_komut": [
+      "npx",
+      "--yes",
+      "hyperframes@0.9.25"
+    ]
+  }
+}

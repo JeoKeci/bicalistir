@@ -1,0 +1,153 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Konuşmadan Otomatik Taktik Masası — Demo A",
+    "eyebrow": "TAKTİK MASASI · CANLI SİMÜLASYON",
+    "brand": "Bi' Çalıştır",
+    "duration": 34.0,
+    "aspect": "16:9",
+    "theme": "dark-cockpit",
+    "chroma": false
+  },
+  "teams": {
+    "home": {
+      "name": "BİZİM TAKIM",
+      "short": "BİZ",
+      "color": "#D4FF2A",
+      "stroke": "#0B1114",
+      "text_color": "#0B1114"
+    },
+    "away": {
+      "name": "RAKİP",
+      "short": "RKP",
+      "color": "#4DA6FF",
+      "stroke": "#0B1114",
+      "text_color": "#0B1114"
+    }
+  },
+  "initial_players": [],
+  "events": [
+    { "t": 0.6, "type": "place_player", "id": "ahmet", "label": "Ahmet", "number": 1, "team": "home", "slot": "GK", "highlight": true },
+    { "t": 1.7, "type": "place_player", "id": "emre", "label": "Emre", "number": 3, "team": "home", "slot": "LB", "highlight": true },
+    { "t": 2.3, "type": "place_player", "id": "yusuf", "label": "Yusuf", "number": 5, "team": "home", "slot": "LCB", "highlight": true },
+    { "t": 2.9, "type": "place_player", "id": "mehmet", "label": "Mehmet", "number": 4, "team": "home", "slot": "RCB", "highlight": true },
+    { "t": 3.5, "type": "place_player", "id": "kerem", "label": "Kerem", "number": 2, "team": "home", "slot": "RB", "highlight": true },
+
+    { "t": 4.4, "type": "place_player", "id": "can", "label": "Can", "number": 6, "team": "home", "slot": "CDM", "highlight": true },
+    { "t": 4.9, "type": "place_player", "id": "burak", "label": "Burak", "number": 8, "team": "home", "slot": "LCM" },
+    { "t": 5.3, "type": "place_player", "id": "mert", "label": "Mert", "number": 10, "team": "home", "slot": "RCM" },
+    { "t": 5.8, "type": "place_player", "id": "ali", "label": "Ali", "number": 11, "team": "home", "slot": "LW" },
+    { "t": 6.2, "type": "place_player", "id": "demir", "label": "Demir", "number": 9, "team": "home", "slot": "ST", "highlight": true },
+    { "t": 6.6, "type": "place_player", "id": "arda", "label": "Arda", "number": 7, "team": "home", "slot": "RW" },
+
+    { "t": 7.2, "type": "set_formation", "team": "home", "formation": "4-3-3", "duration": 0.6, "badge_text": "BİZ · 4-3-3" },
+
+    {
+      "t": 7.6,
+      "type": "place_team",
+      "team": "away",
+      "formation": "4-4-2",
+      "depth_shift": -6,
+      "stagger": 0.06,
+      "badge_text": false
+    },
+
+    { "t": 10.2, "type": "phase_banner", "eyebrow": "DİZİLİŞ DEĞİŞİMİ", "title": "4-3-3 → 3-5-2", "duration": 2.3 },
+    { "t": 10.6, "type": "set_formation", "team": "home", "formation": "3-5-2", "duration": 1.6, "badge_text": "4-3-3 → 3-5-2" },
+
+    { "t": 14.8, "type": "camera_focus", "preset": "right_corridor", "duration": 1.1 },
+    {
+      "t": 15.6,
+      "type": "run_arrow",
+      "id": "mehmet_kacis",
+      "player": "mehmet",
+      "path": ["auto", [48, 86], [71, 74]],
+      "arrow_draw_sec": 0.75,
+      "run_delay_sec": 0.55,
+      "run_duration_sec": 1.9,
+      "follow_arrow": true,
+      "style": "curved_dashed",
+      "color": "#D4FF2A",
+      "label": "BOŞA KAÇIŞ",
+      "keep_arrow_until": 27.2
+    },
+
+    {
+      "t": 20.4,
+      "type": "highlight_zone",
+      "id": "bosluk_sag_ic",
+      "shape": "ellipse",
+      "center": [74, 72],
+      "rx": 12,
+      "ry": 13,
+      "style": "hatched_red",
+      "label": "BOŞALAN ALAN",
+      "clear_opponents": true,
+      "clear_team": "away",
+      "clear_margin": 7,
+      "clear_duration": 0.95,
+      "leave_ghost": true,
+      "fade_in": 0.6,
+      "until": 29.5
+    },
+
+    {
+      "t": 22.0,
+      "type": "callout",
+      "id": "takip_yok",
+      "anchor": "mehmet",
+      "offset": [0, -8],
+      "text": "RAKİP YOK · BOŞ ALAN!",
+      "variant": "danger",
+      "until": 27.4
+    },
+
+    {
+      "t": 24.5,
+      "type": "link_players",
+      "id": "sag_ucgen",
+      "players": ["can", "mehmet", "arda"],
+      "closed": true,
+      "fill_alpha": 0.14,
+      "color": "#D4FF2A",
+      "label": "3'LÜ ÜÇGEN",
+      "until": 29.5
+    },
+
+    {
+      "t": 26.2,
+      "type": "pass_ball",
+      "id": "pas_1",
+      "from": "can",
+      "to": "mehmet",
+      "duration": 1.0,
+      "lofted": true,
+      "show_trail": true,
+      "trail_until": 31.0
+    },
+
+    {
+      "t": 28.4,
+      "type": "pass_ball",
+      "id": "pas_2",
+      "from": "mehmet",
+      "to": "demir",
+      "duration": 0.9,
+      "lofted": false,
+      "show_trail": true,
+      "trail_until": 33.5
+    },
+
+    { "t": 30.2, "type": "clear_overlays", "keep": ["pas_2"] },
+    { "t": 30.6, "type": "camera_focus", "preset": "full", "duration": 1.1 }
+  ],
+  "captions": [
+    { "start": 0.5,  "end": 3.8,  "text": "Kalede Ahmet, savunmada Emre, Yusuf, Mehmet ve Kerem ile diziliyoruz.", "highlights": ["Ahmet,", "Mehmet"] },
+    { "start": 4.2,  "end": 7.6,  "text": "Orta saha ve hücum yerleşince klasik 4-3-3 ortaya çıkıyor.", "highlights": ["4-3-3"] },
+    { "start": 10.2, "end": 14.2, "text": "Peki top bizdeyken 4-3-3'ten 3-5-2'ye dönersek ne olur?", "highlights": ["3-5-2'ye"] },
+    { "start": 15.2, "end": 19.8, "text": "Mehmet sağ iç koridora doğru ok üstünde kaçıp boşa çıkıyor.", "highlights": ["Mehmet", "sağ", "boşa"] },
+    { "start": 20.2, "end": 24.4, "text": "Tam burada kocaman bir boşluk oluşuyor ve rakip oyuncu kalmıyor!", "highlights": ["boşluk", "rakip"] },
+    { "start": 24.8, "end": 28.2, "text": "Can bu boşluğa havadan pası bıraktığında sağ üçgen kuruluyor.", "highlights": ["Can", "üçgen"] },
+    { "start": 28.4, "end": 33.2, "text": "Mehmet tek dokunuşla Demir'i ceza sahasında topla buluşturuyor.", "highlights": ["Mehmet", "Demir'i"] }
+  ]
+}

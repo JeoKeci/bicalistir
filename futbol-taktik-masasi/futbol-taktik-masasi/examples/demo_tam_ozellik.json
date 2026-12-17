@@ -1,0 +1,777 @@
+{
+  "version": "1.2",
+  "_not": "Bütün özellikler tek senaryoda: 13 olay tipinin hepsi, beş veri kartı, forma deseni, otomatik odak, kamera hareketi ve caption_fixes. Örnek amaçlıdır; maç, takımlar ve sayılar kurgudur (kartların kaynak satırı bunu belirtir). Gerçek analiz videosunda her sayı birincil kaynaktan birebir alınır.",
+  "caption_fixes": {
+    "takımlarda": "takımlar da",
+    "sayılarda": "sayılar da",
+    "zeka": "zekâ",
+    "ikiz": "iki",
+    "topenin": "stoperin",
+    "bekiyor": "beki"
+  },
+  "meta": {
+    "title": "Sağ kanattan gelen gol",
+    "eyebrow": "ÖRNEK MAÇ · KURGU",
+    "brand": "Bi' Çalıştır",
+    "duration": 73.4,
+    "aspect": "16:9",
+    "theme": "isometric-25d",
+    "chroma": false
+  },
+  "teams": {
+    "home": {
+      "name": "BİZİM TAKIM",
+      "short": "BİZ",
+      "color": "#FACC15",
+      "color2": "#1E3A8A",
+      "pattern": "stripes",
+      "stroke": "#0B1114",
+      "text_color": "#0B1114"
+    },
+    "away": {
+      "name": "RAKİP",
+      "short": "RKP",
+      "color": "#F8FAFC",
+      "color2": "#DC2626",
+      "pattern": "halves",
+      "stroke": "#0B1114",
+      "text_color": "#0B1114"
+    }
+  },
+  "initial_players": [],
+  "events": [
+    {
+      "_not": "Giriş: yakın kamera, faz bandı; 'tahtayı kendisi kurdu' denince kamera geri çekilir.",
+      "t": 0.0,
+      "type": "camera_focus",
+      "preset": "center",
+      "duration": 0.05
+    },
+    {
+      "t": 0.25,
+      "type": "phase_banner",
+      "eyebrow": "Bİ' ÇALIŞTIR · TAKTİK MASASI",
+      "title": "Konuşmadan tahtaya",
+      "duration": 2.7
+    },
+    {
+      "t": 5.25,
+      "type": "camera_focus",
+      "preset": "full",
+      "duration": 1.6
+    },
+    {
+      "t": 6.75,
+      "type": "callout",
+      "id": "bal_ornek",
+      "anchor": [
+        50,
+        50
+      ],
+      "text": "TAKIMLAR VE SAYILAR ÖRNEK",
+      "variant": "neutral",
+      "until": 9.7
+    },
+    {
+      "_not": "Kadro: her oyuncu adı söylendiği saniyede iner (4-3-3 konumları).",
+      "t": 10.3,
+      "type": "place_player",
+      "id": "ahmet",
+      "label": "Ahmet",
+      "number": 1,
+      "team": "home",
+      "slot": "GK",
+      "pos": [
+        6,
+        50
+      ],
+      "highlight": true
+    },
+    {
+      "t": 11.26,
+      "type": "place_player",
+      "id": "emre",
+      "label": "Emre",
+      "number": 3,
+      "team": "home",
+      "slot": "LB",
+      "pos": [
+        27,
+        14
+      ],
+      "highlight": true
+    },
+    {
+      "t": 11.72,
+      "type": "place_player",
+      "id": "yusuf",
+      "label": "Yusuf",
+      "number": 5,
+      "team": "home",
+      "slot": "LCB",
+      "pos": [
+        22,
+        37
+      ],
+      "highlight": true
+    },
+    {
+      "t": 12.28,
+      "type": "place_player",
+      "id": "mehmet",
+      "label": "Mehmet",
+      "number": 4,
+      "team": "home",
+      "slot": "RCB",
+      "pos": [
+        22,
+        63
+      ],
+      "highlight": true
+    },
+    {
+      "t": 12.76,
+      "type": "place_player",
+      "id": "kerem",
+      "label": "Kerem",
+      "number": 2,
+      "team": "home",
+      "slot": "RB",
+      "pos": [
+        27,
+        86
+      ],
+      "highlight": true
+    },
+    {
+      "t": 13.98,
+      "type": "place_player",
+      "id": "burak",
+      "label": "Burak",
+      "number": 8,
+      "team": "home",
+      "slot": "LCM",
+      "pos": [
+        54,
+        30
+      ],
+      "highlight": true
+    },
+    {
+      "t": 14.4,
+      "type": "place_player",
+      "id": "can",
+      "label": "Can",
+      "number": 6,
+      "team": "home",
+      "slot": "CDM",
+      "pos": [
+        40,
+        50
+      ],
+      "highlight": true
+    },
+    {
+      "t": 14.72,
+      "type": "place_player",
+      "id": "mert",
+      "label": "Mert",
+      "number": 10,
+      "team": "home",
+      "slot": "RCM",
+      "pos": [
+        54,
+        70
+      ],
+      "highlight": true
+    },
+    {
+      "t": 16.06,
+      "type": "place_player",
+      "id": "ali",
+      "label": "Ali",
+      "number": 11,
+      "team": "home",
+      "slot": "LW",
+      "pos": [
+        74,
+        15
+      ],
+      "highlight": true
+    },
+    {
+      "t": 16.62,
+      "type": "place_player",
+      "id": "demir",
+      "label": "Demir",
+      "number": 9,
+      "team": "home",
+      "slot": "ST",
+      "pos": [
+        82,
+        50
+      ],
+      "highlight": true
+    },
+    {
+      "t": 16.98,
+      "type": "place_player",
+      "id": "arda",
+      "label": "Arda",
+      "number": 7,
+      "team": "home",
+      "slot": "RW",
+      "pos": [
+        74,
+        85
+      ],
+      "highlight": true
+    },
+    {
+      "_not": "Rakip 'Rakip 4-4-2' denince derin blokla iner; 'İki dörtlü hat' denince iki hat çizilir.",
+      "t": 17.55,
+      "type": "place_team",
+      "team": "away",
+      "formation": "4-4-2",
+      "depth_shift": -8,
+      "stagger": 0.05,
+      "badge_text": "RAKİP · 4-4-2"
+    },
+    {
+      "t": 20.0,
+      "type": "link_players",
+      "id": "hat_savunma",
+      "players": [
+        "away_rb_4",
+        "away_rcb_3",
+        "away_lcb_2",
+        "away_lb_1"
+      ],
+      "closed": false,
+      "color": "#F87171",
+      "label": "SAVUNMA HATTI",
+      "until": 22.3
+    },
+    {
+      "t": 20.4,
+      "type": "link_players",
+      "id": "hat_orta",
+      "players": [
+        "away_rm_8",
+        "away_rcm_7",
+        "away_lcm_6",
+        "away_lm_5"
+      ],
+      "closed": false,
+      "color": "#F87171",
+      "label": "ORTA SAHA HATTI",
+      "until": 22.3
+    },
+    {
+      "_not": "İlk yarı özeti: iki veri kartı arka arkaya, sonra kapalı ceza sahası.",
+      "t": 22.3,
+      "type": "clear_overlays",
+      "keep": []
+    },
+    {
+      "t": 22.45,
+      "type": "data_card",
+      "id": "kart_ozet",
+      "kind": "stat_compare",
+      "duration": 4.55,
+      "eyebrow": "İLK YARI",
+      "title": "Maçın özeti",
+      "data": {
+        "rows": [
+          {
+            "label": "Topla oynama",
+            "home": 58,
+            "away": 42,
+            "prefix": "%"
+          },
+          {
+            "label": "Şut",
+            "home": 14,
+            "away": 6
+          },
+          {
+            "label": "İsabetli şut",
+            "home": 3,
+            "away": 2
+          },
+          {
+            "label": "xG",
+            "home": 0.94,
+            "away": 0.71
+          }
+        ]
+      },
+      "kaynak": "Örnek veri · gerçek maç değil"
+    },
+    {
+      "t": 27.0,
+      "type": "data_card",
+      "id": "kart_sut",
+      "kind": "shot_map",
+      "duration": 4.5,
+      "eyebrow": "İLK YARI · ŞUTLAR",
+      "title": "Şutlar nereden geldi?",
+      "data": {
+        "team": "home",
+        "summary": "14 şut · 0,94 xG",
+        "shots": [
+          {
+            "pos": [
+              78,
+              42
+            ],
+            "xg": 0.04,
+            "result": "off"
+          },
+          {
+            "pos": [
+              76,
+              58
+            ],
+            "xg": 0.03,
+            "result": "blocked"
+          },
+          {
+            "pos": [
+              80,
+              35
+            ],
+            "xg": 0.05,
+            "result": "saved"
+          },
+          {
+            "pos": [
+              74,
+              50
+            ],
+            "xg": 0.03,
+            "result": "off"
+          },
+          {
+            "pos": [
+              79,
+              66
+            ],
+            "xg": 0.04,
+            "result": "blocked"
+          },
+          {
+            "pos": [
+              77,
+              30
+            ],
+            "xg": 0.03,
+            "result": "off"
+          },
+          {
+            "pos": [
+              81,
+              54
+            ],
+            "xg": 0.06,
+            "result": "saved"
+          },
+          {
+            "pos": [
+              72,
+              62
+            ],
+            "xg": 0.02,
+            "result": "off"
+          },
+          {
+            "pos": [
+              80,
+              72
+            ],
+            "xg": 0.04,
+            "result": "off"
+          },
+          {
+            "pos": [
+              75,
+              40
+            ],
+            "xg": 0.03,
+            "result": "blocked"
+          },
+          {
+            "pos": [
+              82,
+              47
+            ],
+            "xg": 0.06,
+            "result": "off"
+          },
+          {
+            "pos": [
+              88,
+              44
+            ],
+            "xg": 0.18,
+            "result": "saved"
+          },
+          {
+            "pos": [
+              90,
+              60
+            ],
+            "xg": 0.21,
+            "result": "off"
+          },
+          {
+            "pos": [
+              86,
+              70
+            ],
+            "xg": 0.12,
+            "result": "off"
+          }
+        ]
+      },
+      "kaynak": "Örnek veri · gerçek maç değil"
+    },
+    {
+      "t": 31.6,
+      "type": "highlight_zone",
+      "id": "kapali_kutu",
+      "shape": "corridor",
+      "u_range": [
+        83.5,
+        100
+      ],
+      "v_range": [
+        21,
+        79
+      ],
+      "style": "hatched_red",
+      "label": "CEZA SAHASI KAPALI",
+      "fade_in": 0.5,
+      "until": 34.2
+    },
+    {
+      "_not": "İkinci yarı: bant, sonra 3-4-3'e geçiş. Can üçüncü stoper, Kerem kanat beki (overrides).",
+      "t": 34.25,
+      "type": "clear_overlays",
+      "keep": []
+    },
+    {
+      "t": 34.4,
+      "type": "phase_banner",
+      "eyebrow": "İKİNCİ YARI",
+      "title": "4-3-3 → 3-4-3",
+      "duration": 2.2
+    },
+    {
+      "t": 36.9,
+      "type": "set_formation",
+      "team": "home",
+      "formation": "3-4-3",
+      "duration": 2.4,
+      "badge_text": "BİZ · 4-3-3 → 3-4-3",
+      "overrides": {
+        "can": [
+          20,
+          50
+        ],
+        "kerem": [
+          48,
+          89
+        ]
+      }
+    },
+    {
+      "t": 37.4,
+      "type": "callout",
+      "id": "bal_can",
+      "anchor": "can",
+      "text": "ÜÇÜNCÜ STOPER",
+      "variant": "info",
+      "until": 38.9
+    },
+    {
+      "t": 38.95,
+      "type": "callout",
+      "id": "bal_kerem",
+      "anchor": "kerem",
+      "text": "KANAT BEKİ",
+      "variant": "accent",
+      "until": 40.3
+    },
+    {
+      "_not": "Hamle: Kerem çizgiye çıkar, rakip sol bek peşinden gider (hayalet kalır), arkası boşalır.",
+      "t": 40.2,
+      "type": "camera_focus",
+      "zoom": 1.35,
+      "center": [
+        70,
+        66
+      ],
+      "duration": 1.2
+    },
+    {
+      "t": 40.4,
+      "type": "move_player",
+      "player": "kerem",
+      "to": [
+        68,
+        94
+      ],
+      "duration": 1.3
+    },
+    {
+      "_not": "Kerem dışarıdan bindirirken Arda içeri kat eder; ilk denemede 45,9'da kaydığı için rakip sol bek 44,3'te Arda'nın pulunun üstüne biniyordu.",
+      "t": 40.6,
+      "type": "move_player",
+      "player": "arda",
+      "to": [
+        77,
+        76
+      ],
+      "duration": 1.2
+    },
+    {
+      "t": 42.9,
+      "type": "move_player",
+      "player": "away_lb_1",
+      "to": [
+        73,
+        88
+      ],
+      "duration": 1.0,
+      "leave_ghost": true
+    },
+    {
+      "t": 44.45,
+      "type": "highlight_zone",
+      "id": "bos_alan",
+      "shape": "polygon",
+      "points": [
+        [
+          78,
+          66
+        ],
+        [
+          97,
+          66
+        ],
+        [
+          97,
+          97
+        ],
+        [
+          78,
+          97
+        ]
+      ],
+      "style": "hatched_lime",
+      "label": "BOŞ ALAN",
+      "clear_opponents": true,
+      "clear_team": "away",
+      "clear_margin": 3,
+      "fade_in": 0.6,
+      "until": 56.4
+    },
+    {
+      "_not": "Üçgen, boşa kaçış, ara pas, orta, kafa, gol.",
+      "t": 45.8,
+      "type": "move_player",
+      "player": "mert",
+      "to": [
+        62,
+        72
+      ],
+      "duration": 1.0
+    },
+    {
+      "t": 47.25,
+      "type": "link_players",
+      "id": "sag_ucgen",
+      "players": [
+        "mert",
+        "kerem",
+        "arda"
+      ],
+      "closed": true,
+      "fill_alpha": 0.14,
+      "color": "#D4FF2A",
+      "label": "SAĞ ÜÇGEN",
+      "until": 50.9
+    },
+    {
+      "t": 49.0,
+      "type": "run_arrow",
+      "id": "arda_kosu",
+      "player": "arda",
+      "path": [
+        "auto",
+        [
+          87,
+          78
+        ],
+        [
+          91,
+          88
+        ]
+      ],
+      "arrow_draw_sec": 0.6,
+      "run_delay_sec": 0.6,
+      "run_duration_sec": 2.1,
+      "follow_arrow": true,
+      "style": "curved_dashed",
+      "label": "BOŞA KAÇIŞ",
+      "keep_arrow_until": 56.4
+    },
+    {
+      "t": 50.9,
+      "type": "pass_ball",
+      "id": "pas_mert",
+      "from": "mert",
+      "to": [
+        91,
+        88
+      ],
+      "duration": 0.85,
+      "lofted": false,
+      "show_trail": true,
+      "trail_until": 56.4
+    },
+    {
+      "t": 51.0,
+      "type": "move_player",
+      "player": "demir",
+      "to": [
+        91,
+        46
+      ],
+      "duration": 1.2
+    },
+    {
+      "t": 52.7,
+      "type": "pass_ball",
+      "id": "orta",
+      "from": "arda",
+      "to": "demir",
+      "duration": 0.95,
+      "lofted": true,
+      "show_trail": true,
+      "trail_until": 56.4
+    },
+    {
+      "t": 54.4,
+      "type": "pass_ball",
+      "id": "kafa",
+      "from": "demir",
+      "to": [
+        99.5,
+        51
+      ],
+      "duration": 0.4,
+      "lofted": false,
+      "show_trail": true,
+      "trail_until": 56.4
+    },
+    {
+      "t": 55.2,
+      "type": "callout",
+      "id": "bal_gol",
+      "anchor": "demir",
+      "text": "GOL!",
+      "variant": "accent",
+      "until": 56.4
+    },
+    {
+      "_not": "Maç sonu verileri: üç kart arka arkaya; tahta arkada tam sahaya döner.",
+      "t": 56.45,
+      "type": "clear_overlays",
+      "keep": []
+    },
+    {
+      "t": 56.45,
+      "type": "camera_focus",
+      "preset": "full",
+      "duration": 1.0
+    },
+    {
+      "t": 56.6,
+      "type": "data_card",
+      "id": "kart_demir",
+      "kind": "player_card",
+      "duration": 3.4,
+      "eyebrow": "OYUNCU KARTI",
+      "data": {
+        "name": "Demir",
+        "number": 9,
+        "team": "home",
+        "position": "Santrfor",
+        "stats": [
+          {
+            "label": "Şut",
+            "value": 5
+          },
+          {
+            "label": "Gol",
+            "value": 1
+          },
+          {
+            "label": "xG",
+            "value": 0.68
+          },
+          {
+            "label": "Pas isabeti",
+            "value": 81,
+            "prefix": "%"
+          }
+        ]
+      },
+      "kaynak": "Örnek veri · gerçek maç değil"
+    },
+    {
+      "t": 60.05,
+      "type": "data_card",
+      "id": "kart_kanat",
+      "kind": "waffle",
+      "duration": 3.35,
+      "eyebrow": "HÜCUM YÖNÜ",
+      "title": "Ataklar nereden geldi?",
+      "data": {
+        "value": 62,
+        "prefix": "%",
+        "label": "Hücumların sağ kanattan gelen kısmı",
+        "team": "home"
+      },
+      "kaynak": "Örnek veri · gerçek maç değil"
+    },
+    {
+      "t": 63.42,
+      "type": "data_card",
+      "id": "kart_kosu",
+      "kind": "big_number",
+      "duration": 3.9,
+      "eyebrow": "TAKIM",
+      "title": "Toplam koşu",
+      "data": {
+        "value": 112.4,
+        "suffix": " km",
+        "label": "90 dakikada kat edilen mesafe",
+        "sub": "Takım toplamı",
+        "team": "home"
+      },
+      "kaynak": "Örnek veri · gerçek maç değil"
+    },
+    {
+      "_not": "Kapanış.",
+      "t": 69.5,
+      "type": "phase_banner",
+      "eyebrow": "Bİ' ÇALIŞTIR",
+      "title": "Siz anlatın, tahta kurulsun",
+      "duration": 3.7
+    }
+  ],
+  "captions": []
+}

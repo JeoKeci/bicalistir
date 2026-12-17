@@ -10,6 +10,7 @@ En yenisi en üstte.
 
 | Video | Klasör | Kısaca |
 | --- | --- | --- |
+| [Futbol Kanalı Otomasyonu, Bölüm 1: Konuştukça Kurulan Taktik Tahtası](https://youtu.be/AhmkOQq6QHA) | [`futbol-taktik-masasi/`](futbol-taktik-masasi/) | Futbol kanalı otomasyonunun ilk parçası. Analizini sesli anlatıyorsun, taktik tahtası kendini kuruyor: adı söylenen oyuncu sahaya iniyor, diziliş değişiyor, koşu okları ve veri kartları geliyor. Claude Code ve Antigravity için skill; ses senin bilgisayarında, internetsiz yazıya çevriliyor. |
 | [Haritacının Birkaç Günlük İşini Dronla Birkaç Saate İndirebilir miyiz?](https://youtu.be/C_5xt3aLzhQ) | [`dron-arazi-olcumu/`](dron-arazi-olcumu/) | Bir dron, ücretsiz WebODM ve Claude ile arazi ölçümü. Tarayıcıda açılan 3B model ve nokta bulutu, fotoğraflarda yer kontrol noktası halkası bulucu, zemin modelinden AutoCAD, Netcad ve Excel kot listesi. Saha verileri yok; araçlar kendi verinle çalışır. |
 | [TÜBİTAK BİLGE'yi Konuşturdum: İnternetsiz Şirket Asistanı](https://youtu.be/rE5WsJOMNdA) | [`bilge-sirket-asistani/`](bilge-sirket-asistani/) | TÜBİTAK BİLGEM'in BİLGE modelleriyle internete çıkmayan şirket asistanı. BİLGE'nin arama modeli doğru belgeyi buluyor; 18 dakikalık ince ayarla konuşturulan BİLGE 9B cevabı kaynağıyla yazıyor, 6 GB'lık eski bir ekran kartında. |
 | [Kendi Yapay Zekâmı 1.138 TL'lik Çipe Kurdum (İnternet Yok)](https://youtu.be/-JLFMyyaNu8) | [`esp32-bolum0/`](esp32-bolum0/) | Yerel Yapay Zekâ Merdiveni, Bölüm 0. ESP32-S3 kartında internetsiz çalışan, sıfırdan eğitilmiş üç minik Türkçe model (masal, Tekir masalları, ev komutu) ve Wi-Fi sinyaliyle kamerasız hareket algılama. |
@@ -23,4 +24,4 @@ En yenisi en üstte.
 
 ## Lisans
 
-Kod MIT lisansıyla paylaşılıyor, ayrıntılar [LICENSE](LICENSE) dosyasında. Başka lisanslı parçalar kendi lisans dosyalarıyla duruyor (örneğin `esp32-bolum0/cip/LICENSE-llama2c`).
+Kod MIT lisansıyla paylaşılıyor, ayrıntılar [LICENSE](LICENSE) dosyasında. Başka lisanslı parçalar kendi lisans dosyalarıyla duruyor (örneğin `esp32-bolum0/cip/LICENSE-llama2c`; GSAP için `futbol-taktik-masasi/LISANSLAR.md`).

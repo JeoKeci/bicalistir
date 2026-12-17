@@ -1,0 +1,13 @@
+# Yerel ayarlar ve ortamlar (kisisel yollar depoya gitmesin)
+ayarlar.json
+.venv/
+venv/
+modeller/
+
+# Python derleme onbellegi
+__pycache__/
+*.py[cod]
+
+# Ornek / deneme ciktilari
+deneme_cikti/
+*.bak
