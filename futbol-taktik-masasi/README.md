@@ -1,6 +1,6 @@
 # Futbol taktik masası: konuştukça kurulan taktik tahtası
 
-[Ana sayfa](../README.md) | Video: [Futbol Kanalı Otomasyonu, Bölüm 1: Konuştukça Kurulan Taktik Tahtası](https://youtu.be/AhmkOQq6QHA)
+[Ana sayfa](../README.md) | Videolar: [Bölüm 1](https://youtu.be/AhmkOQq6QHA) · [Bölüm 2](https://youtu.be/nW5_Fff3hQ0)
 
 Futbol analizini sesli anlatıyorsun, tahta kendini kuruyor: adı söylenen oyuncu sahaya iniyor, diziliş değişiyor, koşu okları çiziliyor, boşalan alan taranıyor, maç verileri kartlarla geliyor. Bu klasör o skill'in herkesin kendi bilgisayarına kurabileceği hâli; Claude Code ve Antigravity gibi `SKILL.md` okuyan ajanlarla çalışır. Örnek maçlar kurgu, takımlar ve sayılar gerçek bir maça ait değil. Kod bilmiyorum; hepsini yapay zekâyla (Claude ve Gemini) kurdum.
 
@@ -9,6 +9,34 @@ Konuşma kaydından (ses/video) veya yazılı futbol analiz metninden zaman damg
 - **Tamamen yerel:** Ses ve kareler dışarıya gönderilmez; konuşma çözümü CPU üzerinde yerel `faster-whisper` modeliyle yapılır.
 - **İki çıktı birden:** Tarayıcıda sesle senkron çalışan etkileşimli `onizleme.html` + HyperFrames üzerinden deterministik 16:9 / 9:16 MP4 video.
 - **13 olay tipi + 5 veri kartı:** Kadro sayımı, diziliş geçişi (`4-3-3 → 3-5-2`), ok üstünde koşu, alan tarama ve rakibi dışa açma, pas, üçgen, balon, kamera odağı, faz bandı, otomatik odak, forma deseni ve istatistik kartları.
+- **Tek komutla maç videosu (v1.6):** Maç dosyasından tahta, veri kartları, kendiliğinden bulunan kırılma anı ve o golün 3D tekrarı tek MP4'te. Yapay zekâ gerekmez.
+
+---
+
+## En kısa yol: tek komutla maç videosu
+
+Python komutu çalıştırabiliyorsan yapay zekâya gerek yok. Kurulumda Adım 0, 1, 2, 3 ve 5 yeterli. Whisper modeli (Adım 4) bu yol için gerekmez.
+
+```bash
+# 1. Maçı bul (ücretsiz BSD anahtarı: https://sports.bzzoiro.com/)
+python futbol-taktik-masasi/scripts/mac_videosu.py --ara "Fenerbahçe" --lig 11
+# 2. Videoyu yap: tahta + veri kartları + kırılma anındaki golün 3D tekrarı
+python futbol-taktik-masasi/scripts/mac_videosu.py --mac <ID> -o fb_ts
+# 3. Videoyu izlerken maçı kendi sesinle anlat, kaydı ekle
+python futbol-taktik-masasi/scripts/mac_videosu.py -o fb_ts --ses kaydim.m4a
+```
+
+- **Anahtar:** BSD anahtarını `BZZOIRO_API_KEY` ortam değişkenine ya da `ayarlar.json` içine `"bzzoiro_api_key"` olarak yaz. `ayarlar.json` `.gitignore`'da, depoya gitmez.
+- **Anahtarsız:** `examples/mac_verisi_sablon.json` dosyasını kopyala, kendi maçınla doldur ve `--mac` yerine `--dosya mac_verisi.json` ver.
+- **Çıktılar:** `fb_ts/mac_videosu.mp4` (sessiz) ve `fb_ts/mac_videosu_sesli.mp4`. Tarayıcı önizlemesi `fb_ts/tahta/onizleme.html`.
+- **Seçenekler:**
+  - 3D tekrar, kırılma anı adaylarından golü olan ilkini kurar. Adaylar ve kaynaklı nedenleri `<proje>/kirilma_adaylari.json` dosyasına yazılır.
+  - `--tekrar <dakika>` başka bir golün 3D tekrarını kurar, `--tekrar yok` tekrarı kapatır.
+  - `--tema dark-cockpit` ya da `tactical-notebook` görünümü değiştirir.
+  - `--kontrol` render almadan kontrol kareleri çıkarır.
+- **Python bilmiyorsan:** bu klasörü bilgisayarında çalışan bir yapay zekâ aracına (Claude Code, Antigravity, Codex gibi) ver ve "bunu kur" de. Sonra "şu maçın videosunu yap" de. `SKILL.md`'nin başındaki "En kısa yol" bölümü aracı bu komutlara yönlendirir.
+
+Ekrana giren her sayı maç dosyasından gelir. Oyuncu yerleri ve paslar temsilidir, ekranda "TEMSİLİ" yazar.
 
 ---
 
@@ -27,10 +55,15 @@ futbol-taktik-masasi/          # depodaki bu klasör
     │   ├── ses_coz.py         # Yerel faster-whisper kelime zamanlı transkript
     │   ├── senaryo_dogrula.py # Şema, zamanlama ve görsel hijyen doğrulayıcı
     │   ├── derle.py           # onizleme.html + HyperFrames (hf/) derleyici
-    │   └── render_al.py       # HyperFrames lint, kontrol karesi, MP4 ve ses miksi
-    ├── templates/             # Motor, temalar, 12 diziliş, gsap.min.js
-    ├── references/            # DSL şeması ve Türkçe taktik sözlüğü
-    └── examples/              # 3 hazır örnek senaryo
+    │   ├── render_al.py       # HyperFrames lint, kontrol karesi, MP4 ve ses miksi
+    │   ├── mac_videosu.py     # Tek komutla maç videosu (v1.6)
+    │   ├── kaynak_bzzoiro.py  # BSD'den maç dosyası (v1.5)
+    │   ├── mac_verisi_dogrula.py, mac_senaryo_uret.py, yayin.py  # maç dosyası araçları (v1.5)
+    │   ├── kirilma_ani.py     # Kırılma anı adayları (v1.6)
+    │   └── tekrar3d.py        # Golün 3D yayın tekrarı (v1.6)
+    ├── templates/             # Motor, temalar, 12 diziliş, gsap.min.js, tekrar3d/ (three.js), fonts/
+    ├── references/            # DSL şeması, Türkçe taktik sözlüğü, maç dosyası, yayın, kırılma anı, 3D tekrar
+    └── examples/              # 3 hazır örnek senaryo + maç dosyası şablonu
 ```
 
 ---
@@ -42,7 +75,7 @@ futbol-taktik-masasi/          # depodaki bu klasör
 | **Python 3.11 veya üstü** (3.12 ile denendi) | Tüm betikler | Sanal ortam (`venv`) önerilir |
 | **FFmpeg + FFprobe** | Ses kesme (`ses_coz.py`), süre ölçümü, −14 LUFS ses miksi | Sistem PATH'inde veya `ayarlar.json`'da |
 | **Node.js 22+ (LTS)** | HyperFrames `0.9.25` CLI (`npx`) | Yalnız `render_al.py` (lint, kontrol karesi, MP4) için |
-| **Yerel Whisper modeli** | Konuşmadan kelime zamanı çıkarma (`ses_coz.py`) | Yalnız yazılı/sessiz senaryo için şart değil |
+| **Yerel Whisper modeli** | Konuşmadan kelime zamanı çıkarma (`ses_coz.py`) | Tek komutlu yol ve yazılı/sessiz senaryo için gerekmez |
 
 > Yalnızca senaryo doğrulama ve tarayıcı önizlemesi (`onizleme.html`) denemek için **sadece Python** yeterlidir.
 
@@ -152,7 +185,9 @@ npx --yes hyperframes@0.9.25
 
 ---
 
-## Adım 4: Yerel Whisper modelinin indirilmesi
+## Adım 4: Yerel Whisper modelinin indirilmesi (isteğe bağlı)
+
+Yalnız konuşma kaydından tahta kuracaksan gerekir. Tek komutlu yol için bu adımı atla.
 
 `ses_coz.py`, internetten gizlice model indirmez (`local_files_only=True`). Modeli kurulumda bir kez kendi klasörünüze indirirsiniz.
 
@@ -280,6 +315,12 @@ python futbol-taktik-masasi/scripts/render_al.py deneme_cikti --render --draft -
 python futbol-taktik-masasi/scripts/render_al.py deneme_cikti --render -o deneme_cikti/out/demo.mp4
 ```
 
+### 5. Tek komut, anahtarsız (şablon maç dosyasıyla)
+```bash
+python futbol-taktik-masasi/scripts/mac_videosu.py --dosya futbol-taktik-masasi/examples/mac_verisi_sablon.json -o deneme_cikti/tek_komut --kontrol
+```
+Kontrol kareleri `deneme_cikti/tek_komut/tahta/work/kontrol_ozet.jpg` ve `deneme_cikti/tek_komut/tekrar3d/work/kontrol_ozet.jpg` içine yazılır. Videoyu almak için aynı komutu `--kontrol` olmadan çalıştırın. Şablondaki maç kurgudur.
+
 ---
 
 ## İki anlatım yolu
@@ -325,3 +366,29 @@ Bu skill iki farklı ses kaynağıyla aynı akışta çalışır:
 ## Lisanslar
 
 Paketteki tüm dosyaların, `templates/gsap.min.js` (GSAP 3.15.0) bileşeninin ve harici bağımlılıkların lisans ayrıntıları için [LISANSLAR.md](LISANSLAR.md) dosyasına bakın.
+
+## v1.5 · Gerçek maçtan önizleme
+
+futbol-taktik-masasi/examples/mac_verisi_sablon.json kurgusal örnektir. Kendi maçın için kopyadaki bütün örnek değerleri değiştir. Hazır veri dosyasıyla API anahtarı gerekmez. Canlı veri için Bzzoiro hesabındaki anahtarı yalnız kendi bilgisayarında BZZOIRO_API_KEY ortam değişkenine koy. Sohbete veya projeye yazma. Sağlayıcının kullanım koşullarını kontrol et.
+
+```text
+python futbol-taktik-masasi/scripts/kaynak_bzzoiro.py --ara Fenerbahçe --lig 11
+python futbol-taktik-masasi/scripts/kaynak_bzzoiro.py --event-id MAÇ_ID -o mac_verisi.json
+python futbol-taktik-masasi/scripts/mac_verisi_dogrula.py mac_verisi.json --json
+python futbol-taktik-masasi/scripts/mac_senaryo_uret.py mac_verisi.json -o taktik_senaryo.json
+python futbol-taktik-masasi/scripts/derle.py taktik_senaryo.json -o derleme
+```
+
+Eksik alanları doğrula veya atla. Çıktı `derleme/onizleme.html`. Maç saati, durdurma, yavaş tekrar, kamera takibi, şematik çizimler ve grafikler [yayın rehberinde](futbol-taktik-masasi/references/yayin.md).
+
+### Türkçe yazı ve oyuncu adları
+
+Derleyici, `futbol-taktik-masasi/templates/fonts/` altında `Inter.ttf` ve `JetBrainsMono.ttf` tam ailelerini bulursa bu iki fontu çıktıdaki `hf/assets/` klasörüne kopyalar. Türkçe ve Orta Avrupa harflerini kapsayan değişken fontları kullan. Dosyalar yoksa önceki sistem yazı tipi seçimi sürer. v1.6'dan beri iki font pakette gelir (SIL Open Font License 1.1, lisans metinleri `templates/fonts/` içinde).
+
+## v1.6 · Tek komut, kırılma anı ve 3D tekrar
+
+- **`mac_videosu.py`:** yukarıdaki "En kısa yol". Maç dosyasını, tahtayı, veri kartlarını, kırılma anı bulucusunu, o golün 3D tekrarını ve sesi sırayla çalıştırır. Yapay zekâ kullanmaz.
+- **`kirilma_ani.py`:** maç dosyasından kırılma anı için 2-3 aday çıkarır, her nedeni dosyadaki alanıyla yazar. Ayrıntı [references/kirilma_ani.md](futbol-taktik-masasi/references/kirilma_ani.md).
+- **`tekrar3d.py`:** bir golü 11 saniyelik 3D yayın tekrarına çevirir. Ayrıntı [references/tekrar3d.md](futbol-taktik-masasi/references/tekrar3d.md).
+  - Figürler koddan yapılmış mankenlerdir. Maç yayını görüntüsü, kulüp logosu ve oyuncu fotoğrafı yoktur.
+  - three.js 0.187.0 `templates/tekrar3d/` içinde gelir (MIT, `three_LICENSE.txt`).

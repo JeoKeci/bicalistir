@@ -6,10 +6,12 @@ description: >-
   izometrik saha) üretir. Oyuncuları söylendikçe tek tek sahaya dizer, dizilişler
   arası akıcı geçiş yapar (4-3-3 -> 3-5-2), koşu/kaçış okunu çizip oyuncuyu ok üstünde
   koşturur, boşalan alanları canlı tarayıp rakipleri dışa çeker, maç istatistiklerini
-  veri kartlarıyla (istatistik kıyası, şut haritası, oyuncu kartı, büyük sayı) gösterir
-  ve hem etkileşimli HTML önizleme hem HyperFrames MP4 video çıktısı verir. Kullanıcı
-  konuşmaya göre taktik tahtası, maç analizi animasyonu, maç istatistiği kartları veya
-  futbol analiz videosu istediğinde kullan.
+  veri kartlarıyla (istatistik kıyası, şut haritası, oyuncu kartı, büyük sayı) gösterir,
+  maç dosyasından kırılma anı adaylarını kaynaklı nedenleriyle bulur, seçilen golü 3D yayın
+  tekrarına çevirir ve hem etkileşimli HTML önizleme hem HyperFrames MP4 video çıktısı verir. Maç
+  dosyasından tek komutla, yapay zekâ gerektirmeden maç analiz videosu da yapar. Kullanıcı
+  konuşmaya göre taktik tahtası, maç analizi animasyonu, maç istatistiği kartları, maçın
+  kırılma anı veya futbol analiz videosu istediğinde kullan.
 ---
 
 # Futbol Taktik Masası
@@ -20,6 +22,36 @@ Analistin konuşmasını (ses/video) ya da yazılı analizini, söylenen her şe
 - *"Mehmet bu alana kaçmalı"* denince ok çizilir, Mehmet okun üstünde koşar.
 - *"Burada boşluk oluşur"* denince alan taranır, içindeki rakipler dışarı açılır.
 - *"Topla oynama yüzde 58"* denince istatistik kartı açılır, sayılar sayarak dolar.
+
+## En kısa yol: tek komutla maç videosu
+
+Kullanıcı yalnız "şu maçın videosunu yap" diyorsa bu yolu kullan. Senaryo yazma, kod yazma. Aşağıdaki komutları sırayla çalıştır ve çıktıyı kullanıcıya aynen göster. Komut yapay zekâ kullanmaz; maç dosyasından tahtayı, veri kartlarını kurar, kırılma anını bulur, o golün 3D tekrarını kurar ve tek MP4 verir. Komutları `requirements.txt` kurulu sanal ortamın Python'uyla çalıştır.
+
+0. **Kurulumu doğrula.** Eksik varsa paketin kökündeki `README.md` adımlarıyla tamamla. Whisper modeli bu yol için gerekmez.
+   ```bash
+   python <skill>/scripts/ayarlar.py --kontrol
+   ```
+1. **Maçı bul.** Ücretsiz BSD anahtarı gerekir. Anahtar yoksa kullanıcıdan https://sports.bzzoiro.com/ adresinden almasını iste. Anahtarı kullanıcı kendisi `BZZOIRO_API_KEY` ortam değişkenine ya da `ayarlar.json` dosyasına (`"bzzoiro_api_key"`) yazsın. Sohbete yapıştırmasını isteme, anahtarı ekrana basma.
+   ```bash
+   python <skill>/scripts/mac_videosu.py --ara "Fenerbahçe" --lig 11
+   ```
+   Listeden maçın kimliğini (ID) kullanıcıya seçtir.
+2. **Videoyu yap.** 19 Aralık denemesinde 65 saniyelik video 2 dakika 15 saniyede çıktı. Süre bilgisayara göre değişir.
+   ```bash
+   python <skill>/scripts/mac_videosu.py --mac <ID> -o <proje>
+   # anahtar yoksa, elle doldurulmuş dosyayla (şablon: examples/mac_verisi_sablon.json)
+   python <skill>/scripts/mac_videosu.py --dosya <mac_verisi.json> -o <proje>
+   ```
+   - Çıktı `<proje>/mac_videosu.mp4`, sessiz. Önizleme `<proje>/tahta/onizleme.html`.
+   - Komut "zorunlu eksik" diye durursa eksikleri kullanıcıya sor, `mac_verisi_dogrula.py <dosya> --doldur alan=değer --kaynak "..."` ile yaz ve 2. adımı tekrarla. Sayı uydurma.
+   - 3D tekrar varsayılan olarak maçın kırılma anındaki golü kurar: `kirilma_ani.py` adayları kuralla puanlar, golü olan ilk adayın tekrar önerisi kullanılır ve ekranda "KIRILMA ANI" yazar. Adaylar ve kaynaklı nedenleri `<proje>/kirilma_adaylari.json` dosyasına yazılır, nedenler terminalde de görünür; kullanıcı anlatırken bunları okuyabilir. Hiçbir adayda şut kaydı olan gol yoksa tahtanın vurguladığı gol kurulur. Başka gol için `--tekrar <dakika>`, tekrarsız için `--tekrar yok`.
+3. **Sesi ekle.** Kullanıcı videoyu izlerken maçı kendi sesiyle anlatıp kaydeder (telefon ya da mikrofon, wav/mp3/m4a). Sonra:
+   ```bash
+   python <skill>/scripts/mac_videosu.py -o <proje> --ses <kayıt>
+   ```
+   Çıktı `<proje>/mac_videosu_sesli.mp4`. Ses videodan uzunsa son kare bekler.
+
+Bu yolda ekrana giren her sayı maç dosyasından gelir. Oyuncu yerleri ve paslar temsilidir, ekranda yazar.
 
 ## Ne zaman kullanılır
 - Sesli ya da yazılı bir futbol analizi otomatik taktik masası animasyonuna çevrilecekse.
@@ -140,3 +172,25 @@ python <skill>/scripts/render_al.py <proje>/derleme --render --audio <ses> -o <p
 - Herhangi bir araç veya model eksikse önce `python <skill>/scripts/ayarlar.py --kontrol` çıktısına bak.
 - Ayrıntılı kurulum, model indirme ve ajanlara ekleme adımları paketin kökündeki `README.md` dosyasındadır.
 - Gömülü ve harici bileşenlerin lisans bilgileri `LISANSLAR.md` dosyasındadır.
+
+## v1.5 · Gerçek maçtan önizleme
+
+examples/mac_verisi_sablon.json kurgusal örnektir. Kendi maçın için kopyadaki bütün örnek değerleri değiştir. Hazır veri dosyasıyla API anahtarı gerekmez. Canlı veri için Bzzoiro hesabındaki anahtarı yalnız kendi bilgisayarında BZZOIRO_API_KEY ortam değişkenine koy. Sohbete veya projeye yazma. Sağlayıcının kullanım koşullarını kontrol et.
+
+```text
+python scripts/kaynak_bzzoiro.py --ara Fenerbahçe --lig 11
+python scripts/kaynak_bzzoiro.py --event-id MAÇ_ID -o mac_verisi.json
+python scripts/mac_verisi_dogrula.py mac_verisi.json --json
+python scripts/mac_senaryo_uret.py mac_verisi.json -o taktik_senaryo.json
+python scripts/derle.py taktik_senaryo.json -o derleme
+```
+
+Eksik alanları doğrula veya atla. Çıktı `derleme/onizleme.html`. Maç saati, durdurma, yavaş tekrar, kamera takibi, şematik çizimler ve grafikler [yayın rehberinde](references/yayin.md).
+
+## v1.6 · Kırılma anı ve 3D tekrar
+
+[Kırılma anı bulucu](references/kirilma_ani.md). `scripts/kirilma_ani.py <proje>/mac_verisi.json -o <proje>/kirilma_adaylari.json` komutu maçın kırılma anı için 2-3 aday çıkarır. Adaylar goller, oyuncu değişiklikleri, kartlar, VAR kayıtları ve momentum dönüşlerinden gelir. Her neden dosyadaki alanıyla (`events`, `momentum`, `xgflow`, `shots`) yazılır. Ortalamalar ve puan yalnız sıralama içindir, ekrana konmaz. Hangi adayın anlatılacağına kullanıcı karar verir.
+
+[3D yayın tekrarı](references/tekrar3d.md). `scripts/tekrar3d.py <proje>/mac_verisi.json --dakika <dk> -o <proje>/tekrar3d` komutu golü 11 saniyelik 3D tekrar sahnesine çevirir (`--kirilma <proje>/kirilma_adaylari.json` ile bulucunun önerdiği gol de seçilebilir). Şut noktası, kale izdüşümü, dakika, asist, xG ve kadro kaynaklıdır. Oyuncu yerleri ve koşular temsilidir; ekranda sürekli "TEMSİLİ CANLANDIRMA" yazar. three.js `templates/tekrar3d/` içinde gelir (MIT).
+
+Türkçe harfler için Inter ve JetBrains Mono `templates/fonts/` içinde gelir (SIL Open Font License 1.1, lisans metinleri aynı klasörde).

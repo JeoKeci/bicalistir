@@ -14,15 +14,18 @@ Aşağıdaki dosyalar bu proje için özgün olarak yazılmıştır:
 - `futbol-taktik-masasi/scripts/senaryo_dogrula.py`
 - `futbol-taktik-masasi/scripts/derle.py`
 - `futbol-taktik-masasi/scripts/render_al.py`
+- `futbol-taktik-masasi/scripts/kaynak_bzzoiro.py`, `mac_verisi_dogrula.py`, `mac_senaryo_uret.py`, `yayin.py`
+- `futbol-taktik-masasi/scripts/mac_videosu.py`, `kirilma_ani.py`, `tekrar3d.py`
 - `futbol-taktik-masasi/templates/pitch_engine.js`
+- `futbol-taktik-masasi/templates/broadcast.js`
+- `futbol-taktik-masasi/templates/tekrar3d/tekrar3d.js`
 - `futbol-taktik-masasi/templates/themes.css`
 - `futbol-taktik-masasi/templates/formations.json`
-- `futbol-taktik-masasi/references/dsl_semasi.md`
-- `futbol-taktik-masasi/references/turkce_taktik_sozluk.md`
+- `futbol-taktik-masasi/references/*.md`
 - `futbol-taktik-masasi/examples/*.json`
 - `README.md`, `requirements.txt`, `ayarlar.ornek.json`, `LISANSLAR.md`
 
-> **Not:** Bu dosyalar deponun kökündeki MIT lisansıyla paylaşılır ([LICENSE](../LICENSE)). `templates/gsap.min.js` bu lisansın dışındadır; koşulları aşağıda.
+> **Not:** Bu dosyalar deponun kökündeki MIT lisansıyla paylaşılır ([LICENSE](../LICENSE)). `templates/gsap.min.js`, `templates/tekrar3d/three.*.js` ve `templates/fonts/` bu lisansın dışındadır; koşulları aşağıda.
 
 ### 1.2 Gömülü üçüncü taraf dosya: `templates/gsap.min.js`
 
@@ -38,6 +41,25 @@ Aşağıdaki dosyalar bu proje için özgün olarak yazılmıştır:
 - Dosya başındaki `@license` / telif bildirimi kaldırılamaz.
 - Webflow'un görsel animasyon araçlarıyla yarışan, kodsuz görsel animasyon araçlarında kullanılamaz.
 - Dosya, telif başlığı değiştirilmeden pakette duruyor. Silinirse `derle.py` uyarır; resmi `gsap@3.15.0` paketindeki `dist/gsap.min.js` aynı konuma (`futbol-taktik-masasi/templates/gsap.min.js`) konabilir.
+
+### 1.3 Gömülü üçüncü taraf dosya: three.js (`templates/tekrar3d/`)
+
+| Alan | Değer |
+| --- | --- |
+| Bileşen | three.js `0.187.0` (`three.module.js`, `three.core.js`) |
+| Telif | Copyright © 2010-2026 three.js authors |
+| Lisans | MIT. Tam metin `templates/tekrar3d/three_LICENSE.txt` |
+| Kaynak | npm `three-0.187.0.tgz`. SHA-512 npm'nin yayımladığı değerle aynı, VirusTotal 0/62 (19 Aralık 2026) |
+| Kullanım yeri | `tekrar3d.py` ile kurulan 3D tekrar sahnesi |
+
+### 1.4 Gömülü yazı tipleri (`templates/fonts/`)
+
+| Dosya | Telif | Lisans |
+| --- | --- | --- |
+| `Inter.ttf` (sürüm 4.001) | Copyright 2016 The Inter Project Authors | SIL Open Font License 1.1, metin `OFL_Inter.txt` |
+| `JetBrainsMono.ttf` (sürüm 2.211) | Copyright 2020 The JetBrains Mono Project Authors | SIL Open Font License 1.1, metin `OFL_JetBrainsMono.txt` |
+
+Yazı tipleri değiştirilmeden dağıtılır. Derleyici bunları çıktının `hf/assets/` klasörüne kopyalar; Türkçe ve Orta Avrupa harfleri böylece doğru çizilir.
 
 ---
 
@@ -70,5 +92,6 @@ Aşağıdaki araçlar paketin içinde **bulunmaz**; kullanıcı kendi bilgisayar
 ---
 
 ## 4. Fontlar ve medya
-- `themes.css` ve `derle.py` harici CDN ya da Google Fonts bağlantısı kullanmaz; yerel sistem fontları (`Inter`, `Segoe UI`, `JetBrains Mono`, `Consolas`) ve HyperFrames'in kendi yerleşik fontları kullanılır.
+- `themes.css` ve `derle.py` harici CDN ya da Google Fonts bağlantısı kullanmaz. Pakete gömülü Inter ve JetBrains Mono kullanılır (1.4); bulunmazsa sistem fontlarına (`Segoe UI`, `Consolas`) düşülür.
+- Maç verisi pakette yoktur. `kaynak_bzzoiro.py` veriyi kullanıcının kendi BSD anahtarıyla çeker; sağlayıcının kullanım koşulları kullanıcıyı bağlar.
 - Pakette kulüp logosu, oyuncu fotoğrafı, telifli ses veya kişisel ses klonu bulunmaz.

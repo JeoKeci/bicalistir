@@ -77,6 +77,8 @@ Tüm koordinatlar **`0` ile `100` arasında normalize tek bir kanonik uzayda** y
 - `orientation` *(opsiyonel)*: Varsayılan olarak `16:9 → "horizontal"`, `9:16 → "vertical"`. İstenirse `16:9`'da da `"vertical"` zorlanabilir.
 - `chroma` *(bool)*: `true` ise dış arka plan `#00B140` yeşil ekran olur.
 - `auto_focus` *(bool, varsayılan `true`, v1.2)*: o an anlatılan oyuncu parlar, diğerleri söner. Ayrıntı 4b'de. `false` kapatır.
+- `prevent_overlap` *(bool, varsayılan `true`, v1.3)*: üst üste binen oyuncu pullarını deterministik olarak birbirinden ayırır (2D ve 2.5D ekran mesafesine göre). `false` kapatır.
+- `stadium_fx` *(bool, varsayılan `true`, v1.3)*: koyu ve 2.5D temalarda stadyum projektör ışık huzmelerini ve gol flâşını açar/kapatır. Defter temasında ve `chroma: true` modunda otomatik kapalıdır.
 
 ### `teams` Alanları
 - `name`, `short`, `color`, `stroke`, `text_color`: ad, kısa ad (rozette), pul rengi, pul konturu, numara rengi.
@@ -203,7 +205,7 @@ Her olay en az `"t"` (başlangıç saniyesi) ve `"type"` içerir.
 - `style`: `"hatched_red"` (tehlike/boşluk tarama) | `"hatched_lime"` (fırsat alanı) | `"hatched_blue"` | `"soft_glow"`.
 - **`clear_opponents: true`:** Belirtilen alanın içine (veya `clear_margin` yakınına) düşen `clear_team` (varsayılan `"away"`) oyuncuları otomatik olarak alan sınırının dışına doğru kaydırılır; böylece taranan bölgede **rakip oyuncu kalmaz**!
 
-### 3.7 `pass_ball` — Top Hareketi / Pas
+### 3.7 `pass_ball` — Top Hareketi / Pas / Yayın Şut Konisi
 ```json
 {
   "t": 26.2,
@@ -213,10 +215,18 @@ Her olay en az `"t"` (başlangıç saniyesi) ve `"type"` içerir.
   "duration": 0.85,
   "lofted": false,
   "show_trail": true,
-  "trail_until": 31.0
+  "trail_until": 31.0,
+  "cone": true,
+  "color": "#D4FF2A",
+  "is_goal": false,
+  "impact": true
 }
 ```
 - `from` ve `to` bir oyuncu `id`'si veya `[u, v]` koordinatı olabilir. `lofted: true` ise top havadan yay çizerek büyüyüp küçülür ve yere gölge bırakır.
+- **v1.3 Yayın Efektleri:**
+  - `cone: true`: topun arkasından hedefe doğru genişleyen yarı saydam yayın konisi ve parlak çekirdek izi çizer.
+  - `impact: true`: top hedefe vardığında yayılan darbe halkası çıkarır.
+  - `is_goal: true`: topun varış anında (`t + duration`) otomatik olarak bir `fx_burst` (üçlü şok dalgası + 18 kıvılcım + kamera titreşimi + stadyum flâşı + `"GOL!"` rozeti) tetikler. İsteğe bağlı `goal_label`, `burst_duration`, `shake`, `flash`, `color` ile özelleştirilir.
 
 ### 3.8 `link_players` — Üçgen / Savunma Hattı / 2v1 Bağlantısı
 ```json
@@ -321,6 +331,44 @@ Tahtanın üstüne kart açılır, arkadaki saha kararır. Altyazı ve başlık 
 
 Tam örnek: `examples/demo_veri_kartlari.json` (beş tür, desenli formalar; sayılar uydurma).
 
+### 3.14 `heatmap` — Canlı Termal Isı Haritası (v1.3)
+Gerçek maç temas noktalarını (`[[u, v], ...]` veya ağırlıklı `[[u, v, w], ...]`) perspektif uyumlu termal katman (zümrüt → sarı → turuncu → kırmızı) olarak çim üstüne ve saha çizgilerinin içine kırparak çizer.
+```json
+{
+  "t": 14.0,
+  "type": "heatmap",
+  "id": "hm_greenwood",
+  "points": [[68, 74], [72, 78], [76, 68], [84, 58]],
+  "label": "ISI HARİTASI · M. GREENWOOD",
+  "intensity": 0.88,
+  "radius": 9.0,
+  "fade_in": 0.65,
+  "until": 18.0
+}
+```
+- `points`: kanonik `[u, v]` (0–100) koordinat listesi (isteğe bağlı 3. eleman ağırlık).
+- `intensity` *(varsayılan `0.85`)*, `radius` *(varsayılan `8.5`, saha birimi)*, `fade_in` *(varsayılan `0.7` sn)*.
+- `clear_overlays` ile `id` belirtilmezse otomatik kapatılır.
+
+### 3.15 `fx_burst` — Gol / Darbe Patlaması & Kamera Titreşimi (v1.3)
+Gol anında veya kritik bir taktik darbede deterministik kamera titreşimi, üçlü şok dalgası halkası, 18 tohumlu kıvılcım çizgisi, radyal stadyum flâşı ve kinetik rozet üretir (sıfır `Math.random()`, paralel render'da kare garantili).
+```json
+{
+  "t": 11.4,
+  "type": "fx_burst",
+  "id": "gol_patlama",
+  "pos": [99.5, 50],
+  "kind": "goal",
+  "label": "51' GOL!",
+  "duration": 1.65,
+  "shake": 1.0,
+  "flash": true,
+  "color": "#D4FF2A"
+}
+```
+- `pos` (`[u, v]`) veya `anchor` (oyuncu `id`'si).
+- `kind`: `"goal"` | `"impact"` | `"pulse"`. `shake`: titreşim şiddeti (`0` kapatır, `1.0` varsayılan gol darbesi).
+
 ---
 
 ## 4. Etiket Yerleşimi (otomatik)
@@ -391,3 +439,8 @@ Elle yazmak gerekirse biçim:
 - İsteğe bağlı olarak kelime zamanlı `words: [{"w": "Kalede", "s": 0.4, "e": 0.8}, ...]` dizisi de verilebilir; varsa aktif kelime anlık olarak sarı/vurgulu hap içine alınır.
 - `words` yoksa vurgu blok süresine orantılı ilerler. Bu, konuşmayla tam örtüşmez; ses varsa `--transkript` kullan.
 - Bloklar birbirine binmemeli (doğrulayıcı uyarır).
+
+
+## v1.5
+
+İsteğe bağlı kök `broadcast` alanı ve `camera_focus.follow` için [yayın rehberi](yayin.md).

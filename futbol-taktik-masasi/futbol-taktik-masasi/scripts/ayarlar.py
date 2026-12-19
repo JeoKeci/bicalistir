@@ -494,7 +494,11 @@ def kontrol_raporu(ayar_yolu=None):
         print("SONUC: Temel kurulumda eksik var. Yukaridaki EKSIK satirlar icin README.md'ye bakin.")
         return 1
     if not fw or not mdl or not pil:
-        print("SONUC: Derleme ve render hazir; ses cozme veya kontakt sayfa icin EKSIK paket/modeli tamamlayin.")
+        print("SONUC: Tek komutlu yol (mac_videosu.py), derleme ve render hazir.")
+        if not fw or not mdl:
+            print("       Whisper yalniz ses_coz.py (konusmadan tahta) icin gerekir; mac_videosu.py icin gerekmez.")
+        if not pil:
+            print("       Pillow eksik: --snapshots / --kontrol kontakt sayfasi icin 'pip install -r requirements.txt'.")
         return 0
     print("SONUC: Tum araclar ve paketler hazir.")
     return 0

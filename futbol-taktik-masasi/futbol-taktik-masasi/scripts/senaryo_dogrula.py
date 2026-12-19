@@ -13,11 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-for _stream in (sys.stdout, sys.stderr):
-    try:
-        _stream.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
+sys.stdout.reconfigure(encoding="utf-8")
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 FORMATIONS_PATH = SKILL_DIR / "templates" / "formations.json"
@@ -33,11 +29,12 @@ ARROW_STYLES = {"curved_dashed", "solid", "dribble_wave", "press_red"}
 ZONE_STYLES = {"hatched_red", "hatched_lime", "hatched_blue", "soft_glow"}
 ZONE_SHAPES = {"polygon", "ellipse", "corridor"}
 CALLOUT_VARIANTS = {"accent", "danger", "info", "neutral"}
+BURST_KINDS = {"goal", "impact", "pulse"}
 LABEL_POS = {"bottom", "top", "center"}
 
 KIT_PATTERNS = {"solid", "stripes", "hoops", "halves", "sash"}
 CARD_KINDS = {"stat_compare", "big_number", "waffle", "shot_map", "player_card"}
-SHOT_RESULTS = {"goal", "saved", "blocked", "off"}
+SHOT_RESULTS = {"goal", "saved", "blocked", "off", "unknown"}
 # Veri karti 'data' alanlari (tur basina); sayilarin yaninda isteğe bagli prefix/suffix/decimals
 NUM_FMT_KEYS = {"prefix", "suffix", "decimals"}
 CARD_DATA_KEYS = {
@@ -51,8 +48,8 @@ CARD_ROW_KEYS = {"label", "home", "away"} | NUM_FMT_KEYS
 CARD_SHOT_KEYS = {"pos", "xg", "result", "team", "player", "minute"}
 CARD_STAT_KEYS = {"label", "value"} | NUM_FMT_KEYS
 
-ROOT_KEYS = {"version", "meta", "teams", "initial_players", "events", "captions", "caption_fixes"}
-META_KEYS = {"title", "eyebrow", "brand", "duration", "aspect", "theme", "orientation", "chroma", "auto_focus"}
+ROOT_KEYS = {"version", "meta", "teams", "initial_players", "events", "captions", "caption_fixes","broadcast"}
+META_KEYS = {"title", "eyebrow", "brand", "duration", "aspect", "theme", "orientation", "chroma", "auto_focus", "prevent_overlap", "stadium_fx"}
 TEAM_KEYS = {"name", "short", "color", "stroke", "text_color", "pattern", "color2"}
 PLAYER_KEYS = {"id", "label", "number", "team", "slot", "pos", "highlight", "duration"}
 TEAM_PLAYER_KEYS = {"id", "slot", "label", "number", "pos"}
@@ -69,10 +66,13 @@ EVENT_KEYS = {
     "highlight_zone": {"id", "shape", "points", "center", "rx", "ry", "angle", "u_range", "v_range", "style",
                        "label", "label_pos", "clear_opponents", "clear_team", "clear_margin", "clear_duration",
                        "leave_ghost", "fade_in", "until"},
-    "pass_ball": {"id", "from", "to", "duration", "lofted", "show_trail", "trail_until"},
+    "pass_ball": {"id", "from", "to", "duration", "lofted", "show_trail", "trail_until",
+                  "cone", "color", "is_goal", "goal_label", "impact", "burst_duration", "shake", "flash"},
+    "heatmap": {"id", "points", "label", "intensity", "radius", "fade_in", "until"},
+    "fx_burst": {"id", "pos", "anchor", "kind", "label", "duration", "shake", "flash", "color"},
     "link_players": {"id", "players", "closed", "fill_alpha", "color", "label", "until"},
     "callout": {"id", "anchor", "offset", "text", "variant", "until"},
-    "camera_focus": {"preset", "zoom", "center", "duration"},
+    "camera_focus": {"follow", "preset", "zoom", "center", "duration"},
     "phase_banner": {"eyebrow", "title", "duration"},
     "clear_overlays": {"keep"},
     "data_card": {"id", "kind", "duration", "title", "eyebrow", "data", "kaynak", "scrim"},
@@ -254,8 +254,9 @@ def validate(data):
             check_enum(tv.get("pattern"), KIT_PATTERNS, f"teams.{tk}", "pattern", errors)
             if tv.get("pattern") not in (None, "solid") and not tv.get("color2"):
                 warnings.append(f"teams.{tk}: pattern='{tv['pattern']}' icin 'color2' (ikinci renk) yok; pul duz renk cizilir.")
-    if "auto_focus" in meta and not isinstance(meta["auto_focus"], bool):
-        errors.append("meta.auto_focus true ya da false olmali.")
+    for bk in ("auto_focus", "prevent_overlap", "stadium_fx"):
+        if bk in meta and not isinstance(meta[bk], bool):
+            errors.append(f"meta.{bk} true ya da false olmali.")
 
     fixes = data.get("caption_fixes")
     if fixes is not None and not (isinstance(fixes, dict) and all(isinstance(v, str) for v in fixes.values())):
@@ -309,12 +310,12 @@ def validate(data):
         check_keys(ev, EVENT_KEYS[etype] | {"t", "type"}, ctx, warnings)
         if t > dur + 0.01:
             warnings.append(f"{ctx}: t={t}s toplam sureyi ({dur}s) asiyor.")
-        for k in ("duration", "run_duration_sec", "arrow_draw_sec", "fade_in", "clear_duration"):
+        for k in ("duration", "run_duration_sec", "arrow_draw_sec", "fade_in", "clear_duration", "burst_duration", "radius"):
             check_positive(ev, k, ctx, errors)
         check_enum(ev.get("team"), VALID_TEAMS, ctx, "team", errors)
 
         oid = ev.get("id")
-        if oid and etype in ("run_arrow", "highlight_zone", "pass_ball", "link_players", "callout"):
+        if oid and etype in ("run_arrow", "highlight_zone", "pass_ball", "link_players", "callout", "heatmap"):
             if oid in overlay_ids:
                 warnings.append(f"{ctx}: id '{oid}' {overlay_ids[oid]} ile ayni; clear_overlays.keep ikisini birden tutar.")
             overlay_ids[oid] = ctx
@@ -433,6 +434,34 @@ def validate(data):
                     check_pos(ref, f"{ctx}.{k}", errors, warnings)
                 else:
                     errors.append(f"{ctx}.{k}: oyuncu id veya [u,v] olmali.")
+            if "shake" in ev and not (is_num(ev["shake"]) and ev["shake"] >= 0):
+                errors.append(f"{ctx}.shake: 0 veya pozitif sayi olmali.")
+
+        elif etype == "heatmap":
+            pts = ev.get("points")
+            if not (isinstance(pts, list) and len(pts) >= 1):
+                errors.append(f"{ctx}.points: en az 1 [u, v] noktasi iceren liste olmali.")
+            else:
+                for pi, pt in enumerate(pts):
+                    if isinstance(pt, list) and len(pt) in (2, 3) and all(is_num(x) for x in pt):
+                        check_pos(pt[:2], f"{ctx}.points[{pi}]", errors, warnings)
+                    else:
+                        errors.append(f"{ctx}.points[{pi}]: [u, v] veya [u, v, agirlik] olmali (gelen={pt}).")
+            if "intensity" in ev and not (is_num(ev["intensity"]) and 0 < ev["intensity"] <= 1.5):
+                errors.append(f"{ctx}.intensity: 0 ile 1.5 arasi sayi olmali.")
+
+        elif etype == "fx_burst":
+            if "pos" in ev:
+                check_pos(ev["pos"], f"{ctx}.pos", errors, warnings)
+            elif "anchor" in ev:
+                anc = ev["anchor"]
+                if isinstance(anc, str) and anc not in known_players:
+                    errors.append(f"{ctx}.anchor: bilinmeyen oyuncu '{anc}'.")
+                elif isinstance(anc, list):
+                    check_pos(anc, f"{ctx}.anchor", errors, warnings)
+            check_enum(ev.get("kind"), BURST_KINDS, ctx, "kind", errors)
+            if "shake" in ev and not (is_num(ev["shake"]) and ev["shake"] >= 0):
+                errors.append(f"{ctx}.shake: 0 veya pozitif sayi olmali.")
 
         elif etype == "link_players":
             pls = ev.get("players") or []
@@ -460,6 +489,9 @@ def validate(data):
             check_enum(ev.get("variant"), CALLOUT_VARIANTS, ctx, "variant", errors)
 
         elif etype == "camera_focus":
+            follow=ev.get("follow")
+            if follow and follow not in known_players and follow!="ball":
+                errors.append(f"{ctx}: takip hedefi yok: {follow}")
             pr = ev.get("preset")
             if pr and pr not in VALID_PRESETS:
                 errors.append(f"{ctx}: gecersiz kamera on ayari '{pr}' (gecerli: {', '.join(sorted(VALID_PRESETS))}).")
@@ -536,6 +568,9 @@ def validate(data):
                 warnings.append(f"{cctx}: '{w.get('w')}' kelimesi ({w.get('s')}) altyazi araliginin disinda.")
                 break
 
+    if "broadcast" in data:
+        from yayin import check_feed
+        check_feed(data["broadcast"],dur,known_players,events,errors,warnings)
     return errors, warnings
 
 

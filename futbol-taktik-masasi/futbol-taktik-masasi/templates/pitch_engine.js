@@ -306,6 +306,14 @@
       this.duration = Number(meta.duration || 30);
       // Anlatilan oyuncu (ok, pas, baglanti, balon) parlar, digerleri soner; meta.auto_focus:false kapatir
       this.autoFocus = meta.auto_focus !== false;
+      // Ust uste binen oyuncu pullarini otomatik ayirir; meta.prevent_overlap:false kapatir
+      this.preventOverlap = meta.prevent_overlap !== false;
+      // Stadyum projektör isigi ve yayin efektleri; meta.stadium_fx:false kapatir
+      this.stadiumFx = meta.stadium_fx !== false;
+      this._posCacheT = NaN;
+      this._posCacheTheme = null;
+      this._posCacheMap = null;
+      this._hmCache = new Map();
 
       this.teams = Object.assign({
         home: { name: "EV SAHİBİ", short: "EV", color: "#D4FF2A", stroke: "#0B1114", text_color: "#0B1114" },
@@ -327,6 +335,8 @@
     setTheme(themeName, chromaFlag) {
       this.theme = themeName;
       if (chromaFlag !== undefined) this.chroma = chromaFlag;
+      this._posCacheMap = null;
+      if (this._hmCache) this._hmCache.clear();
       this._buildDOM();
       this.renderAt(this._lastT || 0);
     }
@@ -389,6 +399,8 @@
       const cameraKeys = [{ t: 0, zoom: 1.0, center: [50, 50], duration: 0.001 }];
       const formationBadges = [];
       const cards = [];
+      const heatmaps = [];
+      const bursts = [];
 
       const ensurePlayer = (spec, bornAt) => {
         const id = spec.id;
@@ -715,8 +727,55 @@
             fromId: typeof ev.from === "string" ? ev.from : null,
             toId: typeof ev.to === "string" ? ev.to : null,
             lofted: Boolean(ev.lofted),
+            cone: Boolean(ev.cone),
+            color: ev.color || null,
+            isGoal: Boolean(ev.is_goal),
+            impact: Boolean(ev.impact || ev.is_goal),
             showTrail: ev.show_trail !== false,
             trailUntil: ev.trail_until !== undefined ? Number(ev.trail_until) : (t + dur + 4.0)
+          });
+          if (ev.is_goal) {
+            bursts.push({
+              id: `burst_goal_${ei}`,
+              t: t + dur,
+              pos: toPt,
+              kind: "goal",
+              label: ev.goal_label !== undefined ? String(ev.goal_label) : "GOL!",
+              duration: Number(ev.burst_duration || 1.65),
+              shake: ev.shake !== undefined ? Number(ev.shake) : 1.0,
+              flash: ev.flash !== false,
+              color: ev.color || "#D4FF2A"
+            });
+          }
+        }
+
+        else if (ev.type === "heatmap") {
+          heatmaps.push({
+            id: ev.id || `hm_${ei}`,
+            t,
+            until: ev.until !== undefined ? Number(ev.until) : this.duration + 1,
+            points: Array.isArray(ev.points) ? ev.points : [],
+            label: ev.label || "",
+            intensity: ev.intensity !== undefined ? Number(ev.intensity) : 0.85,
+            radius: ev.radius !== undefined ? Number(ev.radius) : 8.5,
+            fadeIn: ev.fade_in !== undefined ? Number(ev.fade_in) : 0.7
+          });
+        }
+
+        else if (ev.type === "fx_burst") {
+          const bPos = Array.isArray(ev.pos)
+            ? ev.pos
+            : (typeof ev.anchor === "string" && players[ev.anchor] ? posAt(players[ev.anchor], t) : [95, 50]);
+          bursts.push({
+            id: ev.id || `burst_${ei}`,
+            t,
+            pos: bPos,
+            kind: ev.kind || "goal",
+            label: ev.label || "",
+            duration: Number(ev.duration || 1.5),
+            shake: ev.shake !== undefined ? Number(ev.shake) : (ev.kind === "goal" ? 1.0 : 0.45),
+            flash: ev.flash !== undefined ? Boolean(ev.flash) : (ev.kind === "goal"),
+            color: ev.color || (ev.kind === "goal" ? "#D4FF2A" : "#38BDF8")
           });
         }
 
@@ -750,6 +809,7 @@
           cameraKeys.push({
             t,
             zoom: ev.zoom !== undefined ? Number(ev.zoom) : preset.zoom,
+            follow: ev.follow,
             center: ev.center || preset.center,
             duration: Number(ev.duration || 1.0)
           });
@@ -787,6 +847,7 @@
           for (const c of callouts) if (!keep.has(c.id) && c.until > t) c.until = t;
           for (const g of ghosts) if (!keep.has(g.id) && g.until > t) g.until = t;
           for (const ps of passes) if (!keep.has(ps.id) && ps.trailUntil > t) ps.trailUntil = t;
+          for (const hm of heatmaps) if (!keep.has(hm.id) && hm.until > t) hm.until = t;
         }
       }
 
@@ -807,6 +868,8 @@
       this.compiled = {
         focusWins,
         cards,
+        heatmaps,
+        bursts,
         players: Object.values(players),
         playersById: players,
         arrows,
@@ -819,7 +882,8 @@
         cameraKeys,
         formationBadges,
         captions: this.scenario.captions || [],
-        posAt
+        rawPosAt: posAt,
+        posAt: (pl, t) => this._resolvedPosAt(pl, t)
       };
     }
 
@@ -896,6 +960,7 @@
 
       this.cameraG = svgEl("g", { id: "tm-camera" }, clipWrap);
       this.pitchG = svgEl("g", { id: "tm-pitch" }, this.cameraG);
+      this.heatmapG = svgEl("g", { id: "tm-heatmaps", "clip-path": "url(#tm-pitch-clip)" }, this.cameraG);
       this.zonesG = svgEl("g", { id: "tm-zones" }, this.cameraG);
       this.linksG = svgEl("g", { id: "tm-links" }, this.cameraG);
       this.ghostsG = svgEl("g", { id: "tm-ghosts" }, this.cameraG);
@@ -904,7 +969,11 @@
       this.ballG = svgEl("g", { id: "tm-ball" }, this.cameraG);
       // Yazilar (alan, baglanti, ok ve oyuncu etiketleri) pullarin ustunde: her zaman okunur
       this.labelsG = svgEl("g", { id: "tm-labels" }, this.cameraG);
+      // v1.3: gol/darbe patlamasi (fxG) oyuncu isimlerinin de ustunde (GOL! rozeti hic kapanmaz)
+      this.fxG = svgEl("g", { id: "tm-fx" }, this.cameraG);
       this.calloutsG = svgEl("g", { id: "tm-callouts" }, this.cameraG);
+      this.atmoG = svgEl("g", { id: "tm-atmo", "pointer-events": "none" }, clipWrap);
+      this.hudG = svgEl("g", { id: "tm-hud", "pointer-events": "none" }, clipWrap);
 
       this._drawPitch();
 
@@ -916,6 +985,7 @@
 
       // Veri kartlari (sahnenin ve kenar karartmanin ustunde, baslik ve altyazinin altinda)
       this._buildCards(root);
+      if (this.scenario.broadcast) this.tv = new window.MatchBroadcast(this,root,svgEl,escapeHtml);
 
       this.els = {
         formationPill: root.querySelector("#tm-formation-pill"),
@@ -991,7 +1061,17 @@
             gradientUnits: "userSpaceOnUse", cx: cx.toFixed(1), cy: cy.toFixed(1), r: (bw * 0.62).toFixed(1),
             gradientTransform: `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(1 ${k.toFixed(4)}) translate(${(-cx).toFixed(1)} ${(-cy).toFixed(1)})`
           });
+        // v1.3: stadyum projektör huzmesi ve gol flasi gradyanlari (sifir SVG filtresi)
+        const beamG = svgEl("linearGradient", { id: "tm-beam-grad", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, this.defs);
+        svgEl("stop", { offset: "0%", "stop-color": "#FFFFFF", "stop-opacity": isIso ? 0.14 : 0.1 }, beamG);
+        svgEl("stop", { offset: "65%", "stop-color": "#D4FF2A", "stop-opacity": 0.03 }, beamG);
+        svgEl("stop", { offset: "100%", "stop-color": "#FFFFFF", "stop-opacity": 0 }, beamG);
+        radial("tm-goal-flash", [[0, "#FEF08A", 0.55], [0.45, "#D4FF2A", 0.2], [1, "#D4FF2A", 0]]);
       }
+
+      // v1.3: isi haritasini saha cizgilerine kirpan clipPath
+      const pclip = svgEl("clipPath", { id: "tm-pitch-clip" }, this.defs);
+      svgEl("path", { d: this._polyPath([[0, 0], [100, 0], [100, 100], [0, 100]], true) }, pclip);
 
       // Forma desenleri (teams.<taraf>.pattern + color2); pul dolgusu url(#tm-kit-<taraf>)
       this._kitIds = {};
@@ -1263,6 +1343,15 @@
 
     _evalCamera(t) {
       const keys = this.compiled.cameraKeys;
+      const aim = k => {
+        const p = this.compiled.playersById[k.follow];
+        if (p) return this.compiled.posAt(p,t);
+        if (k.follow === "ball") {
+          const shot=this.compiled.passes.filter(s=>s.t<=t).pop();
+          if (shot) return shot.from.map((v,i)=>lerp(v,shot.to[i],easeOutCubic(clamp((t-shot.t)/(shot.tEnd-shot.t),0,1))));
+        }
+        return k.center;
+      };
       let prev = keys[0];
       for (let i = 1; i < keys.length; i++) {
         const k = keys[i];
@@ -1273,11 +1362,11 @@
           const e = easeInOutCubic((t - k.t) / Math.max(0.001, k.duration));
           return {
             zoom: lerp(prev.zoom, k.zoom, e),
-            center: [lerp(prev.center[0], k.center[0], e), lerp(prev.center[1], k.center[1], e)]
+            center: aim(prev).map((v,i)=>lerp(v,aim(k)[i],e))
           };
         }
       }
-      return { zoom: prev.zoom, center: prev.center };
+      return { zoom: prev.zoom, center: aim(prev) };
     }
 
     _zoneLabelCenter(z) {
@@ -1327,6 +1416,105 @@
       const L0 = this._layoutAtBucket(k);
       const w = smoothstep(((t - k * LABEL_BUCKET) / LABEL_BUCKET - 0.5) / 0.5);
       return w <= 0 ? L0 : blendLayouts(L0, this._layoutAtBucket(k + 1), w);
+    }
+
+    // Oyuncu pullarinin ust uste binmesini onleyen saf, deterministik ayirici (paralel render guvenli).
+    _resolvedPositions(t) {
+      const C = this.compiled;
+      if (!this.preventOverlap || C.players.length < 2) {
+        const m = {};
+        for (const pl of C.players) m[pl.id] = C.rawPosAt(pl, t);
+        return m;
+      }
+      if (this._posCacheMap && this._posCacheT === t && this._posCacheTheme === this.theme) {
+        return this._posCacheMap;
+      }
+      const isIso = this.theme === "isometric-25d";
+      const baseR = this.isVertical ? 24 : 23;
+      const nodes = [];
+      const out = {};
+      for (const pl of C.players) {
+        const raw = C.rawPosAt(pl, t);
+        const uv = [raw[0], raw[1]];
+        out[pl.id] = uv;
+        if (t >= pl.bornAt) {
+          const w = smoothstep((t - pl.bornAt) / Math.max(0.15, pl.popDur));
+          nodes.push({ pl, uv, w });
+        }
+      }
+      nodes.sort((a, b) => {
+        const ta = a.pl.team === "home" ? 0 : 1;
+        const tb = b.pl.team === "home" ? 0 : 1;
+        if (ta !== tb) return ta - tb;
+        return a.pl.id < b.pl.id ? -1 : (a.pl.id > b.pl.id ? 1 : 0);
+      });
+      const zH = isIso ? 1.4 : 0;
+      const isHoriz = this.orientation === "horizontal";
+      const baseUpx = (isHoriz ? this.pitch.w : this.pitch.h) / 100;
+      const baseVpx = (isHoriz ? this.pitch.h : this.pitch.w) / 100;
+      const isoU = isIso ? (isHoriz ? 0.88 : 0.76) : 1.0;
+      const isoV = isIso ? (isHoriz ? 0.70 : 0.88) : 1.0;
+
+      for (let iter = 0; iter < 14; iter++) {
+        let moved = false;
+        for (let i = 0; i < nodes.length; i++) {
+          const A = nodes[i];
+          const ptA = this.project(A.uv[0], A.uv[1], zH);
+          const rA = baseR * ptA.scale;
+          for (let j = i + 1; j < nodes.length; j++) {
+            const B = nodes[j];
+            const ptB = this.project(B.uv[0], B.uv[1], zH);
+            const rB = baseR * ptB.scale;
+            const minD = (rA + rB) * 1.35;
+            let dx = ptB.x - ptA.x;
+            let dy = ptB.y - ptA.y;
+            let d = Math.hypot(dx, dy);
+            if (d >= minD) continue;
+            const pairW = Math.min(A.w, B.w);
+            if (pairW <= 0.001) continue;
+            moved = true;
+            if (d < 0.5) {
+              if (A.pl.team !== B.pl.team) {
+                dx = isHoriz ? 1.0 : 0.35;
+                dy = isHoriz ? 0.35 : -1.0;
+              } else {
+                const ang = ((i * 7 + j * 13) % 12) * (Math.PI / 6);
+                dx = Math.cos(ang);
+                dy = Math.sin(ang);
+              }
+              d = Math.hypot(dx, dy) || 1;
+            }
+            const pushPx = (minD - d) * 0.54 * pairW;
+            const sx = (dx / d) * pushPx;
+            const sy = (dy / d) * pushPx;
+            const avgScale = 0.5 * (ptA.scale + ptB.scale);
+            const pxPerU = Math.max(2, baseUpx * isoU * avgScale);
+            const pxPerV = Math.max(2, baseVpx * isoV * avgScale);
+            let du, dv;
+            if (isHoriz) {
+              du = sx / pxPerU;
+              dv = sy / pxPerV;
+            } else {
+              dv = sx / pxPerV;
+              du = -sy / pxPerU;
+            }
+            A.uv[0] = clamp(A.uv[0] - du, 3.5, 96.5);
+            A.uv[1] = clamp(A.uv[1] - dv, 5.0, 95.0);
+            B.uv[0] = clamp(B.uv[0] + du, 3.5, 96.5);
+            B.uv[1] = clamp(B.uv[1] + dv, 5.0, 95.0);
+          }
+        }
+        if (!moved) break;
+      }
+      this._posCacheT = t;
+      this._posCacheTheme = this.theme;
+      this._posCacheMap = out;
+      return out;
+    }
+
+    _resolvedPosAt(pl, t) {
+      const m = this._resolvedPositions(t);
+      return m[pl.id] || this.compiled.rawPosAt(pl, t);
     }
 
     _layoutAtBucket(k) {
@@ -1544,7 +1732,9 @@
 
     renderAt(t) {
       t = clamp(Number(t || 0), 0, this.duration + 0.5);
-      this._lastT = t;
+      const screenTime = t;
+      if (this.tv) t=this.tv.seek(t);
+      this._lastT = screenTime;
       const C = this.compiled;
       const isNb = this.theme === "tactical-notebook";
       const isIso = this.theme === "isometric-25d";
@@ -1592,15 +1782,20 @@
         this.els.banner.style.opacity = "0";
       }
 
-      // 4. Kamera Zoom & Pan
+      // 4. Kamera Zoom & Pan (+ v1.3 darbe/gol kamera titresimi)
       const cam = this._evalCamera(t);
+      const shake = this._evalCameraShake(t);
+      let camTx = shake.dx, camTy = shake.dy, camZoom = 1.0;
       if (Math.abs(cam.zoom - 1.0) > 0.002) {
         const tgt = this.project(cam.center[0], cam.center[1], 0);
         const midX = this.pitch.x + this.pitch.w * 0.5;
         const midY = this.pitch.y + this.pitch.h * 0.5;
-        const tx = midX - tgt.x * cam.zoom;
-        const ty = midY - tgt.y * cam.zoom;
-        this.cameraG.setAttribute("transform", `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${cam.zoom.toFixed(4)})`);
+        camTx = midX - tgt.x * cam.zoom + shake.dx;
+        camTy = midY - tgt.y * cam.zoom + shake.dy;
+        camZoom = cam.zoom;
+        this.cameraG.setAttribute("transform", `translate(${camTx.toFixed(2)}, ${camTy.toFixed(2)}) scale(${camZoom.toFixed(4)})`);
+      } else if (Math.abs(shake.dx) > 0.05 || Math.abs(shake.dy) > 0.05) {
+        this.cameraG.setAttribute("transform", `translate(${shake.dx.toFixed(2)}, ${shake.dy.toFixed(2)})`);
       } else {
         this.cameraG.removeAttribute("transform");
       }
@@ -1608,9 +1803,10 @@
       // Etiket yerlesimi (cakisma onleme; bu karede kullanilan konumlar)
       const layout = this._labelLayout(t);
 
-      // 5. Taranan Bolgeler (highlight_zone)
+      // 5. Taranan Bolgeler (highlight_zone) + v1.3 Canli Isi Haritasi (heatmap)
       this.zonesG.innerHTML = "";
       this.labelsG.innerHTML = "";
+      this._renderHeatmaps(t);
       for (const z of C.zones) {
         if (t < z.t || t > z.until + 0.4) continue;
         const fin = easeOutCubic((t - z.t) / Math.max(0.05, z.fadeIn));
@@ -1943,7 +2139,7 @@
 
       // Pas izleri (v1.2: yuksek pasta havada yay + yerde golge izi; koyu temalarda arkasi silik, topa yakini parlak)
       for (const ps of C.passes) {
-        if (!ps.showTrail || t < ps.t || t > ps.trailUntil + 0.4) continue;
+        if ((!ps.showTrail && !ps.cone && !ps.impact) || t < ps.t || t > ps.trailUntil + 0.4) continue;
         const pFrac = clamp((t - ps.t) / Math.max(0.05, ps.tEnd - ps.t), 0, 1);
         const fout = t > ps.trailUntil ? 1 - easeOutCubic((t - ps.trailUntil) / 0.4) : 1;
         if (fout <= 0.01) continue;
@@ -1960,26 +2156,54 @@
         }
         const toD = (arr) => "M " + arr.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" L ");
         const pg = svgEl("g", { opacity: fout.toFixed(3) }, this.arrowsG);
-        if (ps.lofted) {
+        // v1.3: yayin sut/pas konisi (cone: true) + hedef etki halkasi (impact: true)
+        if (ps.cone) {
+          this._renderPassCone(ps, t, pFrac, fout, gradN++);
+        }
+        if (ps.impact && t >= ps.tEnd && t <= ps.tEnd + 0.9) {
+          const impP = clamp((t - ps.tEnd) / 0.9, 0, 1);
+          const impPt = this.project(ps.to[0], ps.to[1], 0);
+          const impCol = ps.color || (ps.isGoal ? (isNb ? "#DC2626" : "#D4FF2A") : (isNb ? "#2563EB" : "#38BDF8"));
+          const ir = (10 + easeOutCubic(impP) * 38) * impPt.scale;
+          if (isIso) {
+            svgEl("ellipse", {
+              cx: impPt.x.toFixed(1), cy: impPt.y.toFixed(1),
+              rx: ir.toFixed(1), ry: (ir * 0.62).toFixed(1),
+              fill: "none", stroke: impCol,
+              "stroke-width": (3.6 * (1 - impP) + 0.6).toFixed(2),
+              "stroke-opacity": ((1 - impP) * 0.85).toFixed(3)
+            }, pg);
+          } else {
+            svgEl("circle", {
+              cx: impPt.x.toFixed(1), cy: impPt.y.toFixed(1), r: ir.toFixed(1),
+              fill: "none", stroke: impCol,
+              "stroke-width": (3.6 * (1 - impP) + 0.6).toFixed(2),
+              "stroke-opacity": ((1 - impP) * 0.85).toFixed(3)
+            }, pg);
+          }
+        }
+        if (ps.showTrail) {
+          if (ps.lofted) {
+            svgEl("path", {
+              d: toD(ground), fill: "none", stroke: isNb ? "rgba(30,41,59,0.35)" : "rgba(0,0,0,0.45)",
+              "stroke-width": 2.4, "stroke-dasharray": "3 7", "stroke-linecap": "round"
+            }, pg);
+          }
+          const trailCol = isNb ? "#1E293B" : "#FFFFFF";
+          const paint = isNb ? trailCol : fadeStroke(air[0], air[air.length - 1], trailCol, 0.05, 0.9);
+          const ad = toD(air);
+          if (!isNb) {
+            svgEl("path", {
+              d: ad, fill: "none", stroke: paint, "stroke-width": 9, "stroke-opacity": 0.14,
+              "stroke-linecap": "round", "stroke-linejoin": "round"
+            }, pg);
+          }
           svgEl("path", {
-            d: toD(ground), fill: "none", stroke: isNb ? "rgba(30,41,59,0.35)" : "rgba(0,0,0,0.45)",
-            "stroke-width": 2.4, "stroke-dasharray": "3 7", "stroke-linecap": "round"
+            d: ad, fill: "none", stroke: paint, "stroke-width": 3, "stroke-dasharray": "7 6",
+            "stroke-linecap": "round", "stroke-linejoin": "round",
+            opacity: isNb ? 0.72 : 1
           }, pg);
         }
-        const trailCol = isNb ? "#1E293B" : "#FFFFFF";
-        const paint = isNb ? trailCol : fadeStroke(air[0], air[air.length - 1], trailCol, 0.05, 0.9);
-        const ad = toD(air);
-        if (!isNb) {
-          svgEl("path", {
-            d: ad, fill: "none", stroke: paint, "stroke-width": 9, "stroke-opacity": 0.14,
-            "stroke-linecap": "round", "stroke-linejoin": "round"
-          }, pg);
-        }
-        svgEl("path", {
-          d: ad, fill: "none", stroke: paint, "stroke-width": 3, "stroke-dasharray": "7 6",
-          "stroke-linecap": "round", "stroke-linejoin": "round",
-          opacity: isNb ? 0.72 : 1
-        }, pg);
       }
 
       // 9. Oyuncular (2.5D'de uzak->yakin derinlik siralamasi!)
@@ -1990,7 +2214,7 @@
         const pos = C.posAt(pl, t);
         const pt = this.project(pos[0], pos[1], isIso ? 1.4 : 0);
         const groundPt = this.project(pos[0], pos[1], 0);
-        activePlayers.push({ pl, pos, pt, groundPt });
+        if(!this.tv || !this.tv.sentOff.has(pl.id)) activePlayers.push({ pl, pos, pt, groundPt });
       }
       activePlayers.sort((a, b) => a.groundPt.y - b.groundPt.y);
 
@@ -2011,8 +2235,9 @@
         const strokeCol = isNb ? "#1A222C" : (team.stroke || "#0B1114");
         const txtCol = isNb ? "#1A222C" : (team.text_color || "#0B1114");
         // Otomatik odak: anlatilan oyuncu tam parlak + hale, digerleri soner
-        const fw = focus.halo[pl.id] || 0;
-        item.dim = this._dimOf(focus, pl.id);
+        const named=this.tv?.cue.names?.includes(pl.id);
+        const fw = named ? 1 : focus.halo[pl.id] || 0;
+        item.dim = named ? 1 : this._dimOf(focus, pl.id);
 
         // Defterde sonen pul solar (kagitta kursun kalem gibi); koyu temalarda saydamlasmaz, kararir (asagida)
         const grp = svgEl("g", { opacity: (op * (isNb ? item.dim : 1)).toFixed(3) }, this.playersG);
@@ -2117,7 +2342,7 @@
       // 9b. Isim etiketleri: butun pullarin ustunde, cakismayan konumda (layout.players)
       for (const item of activePlayers) {
         const { pl, pt } = item;
-        if (!pl.label) continue;
+        if (!pl.label || (this.tv && !this.tv.nameVisible(pl,focus))) continue;
         const fontSize = (this.isVertical ? 15.5 : 15) * pt.scale;
         const tw = this._nameW(pl.label, fontSize);
         const bh = fontSize + 9;
@@ -2218,7 +2443,10 @@
         if (!isNb) svgEl("circle", { cx: bp.x, cy: bp.y, r: br, fill: "url(#tm-ball-shade)" }, this.ballG);
       }
 
-      // 11. Vurgu Balonlari (callout)
+      // 11. Vurgu Balonlari (callout) + v1.3 Gol/Darbe Patlamasi (fx_burst) + Stadyum Atmosferi
+      this._renderFxBursts(t);
+      this._renderAtmosphere(t, camTx, camTy, camZoom);
+
       this.calloutsG.innerHTML = "";
       for (const cl of C.callouts) {
         if (t < cl.t || t > cl.until + 0.35) continue;
@@ -2267,10 +2495,416 @@
       }
 
       // 12. Karaoke Altyazi
-      this._renderCaption(t);
+      this._renderCaption(screenTime);
 
       // 13. Veri kartlari
-      this._renderCards(t);
+      this._renderCards(screenTime);
+      if(this.tv) this.tv.draw(screenTime,t);
+    }
+
+    // ---- v1.3 Yayin / Broadcast Efekt Paketi (100% deterministik, sifir SVG filtresi) ----
+    _evalCameraShake(t) {
+      let dx = 0, dy = 0;
+      const bursts = this.compiled.bursts || [];
+      for (const b of bursts) {
+        if (!b.shake || b.shake <= 0) continue;
+        const age = t - b.t;
+        if (age < 0 || age > 0.58) continue;
+        const decay = Math.exp(-age * 7.4);
+        const amp = 9.5 * clamp(b.shake, 0, 2) * decay;
+        dx += Math.sin(age * 68 + 0.4) * amp;
+        dy += Math.cos(age * 54 + 1.1) * amp * 0.72;
+      }
+      return { dx, dy };
+    }
+
+    _heatmapImage(hm) {
+      const key = `${hm.id}|${this.theme}|${this.orientation}|${hm.radius}`;
+      if (this._hmCache.has(key)) return this._hmCache.get(key);
+
+      const isIso = this.theme === "isometric-25d";
+      const isNb = this.theme === "tactical-notebook";
+      const corners = [[0, 0], [100, 0], [100, 100], [0, 100]].map(c => this.project(c[0], c[1], 0));
+      const xs = corners.map(c => c.x), ys = corners.map(c => c.y);
+      const bx = Math.min(...xs), by = Math.min(...ys);
+      const bw = Math.max(1, Math.max(...xs) - bx), bh = Math.max(1, Math.max(...ys) - by);
+
+      const cw = this.isVertical ? 220 : 300;
+      const ch = Math.max(140, Math.round(cw * (bh / bw)));
+      const grid = new Float32Array(cw * ch);
+
+      const baseR = (clamp(hm.radius || 8.5, 3, 24) / 100) * (this.isVertical ? ch : cw);
+      const sySquash = isIso ? 0.74 : 1.0;
+
+      let maxVal = 0;
+      for (const raw of hm.points) {
+        if (!Array.isArray(raw) || raw.length < 2) continue;
+        const u = clamp(Number(raw[0]) || 0, 0, 100);
+        const v = clamp(Number(raw[1]) || 0, 0, 100);
+        const w = raw.length >= 3 ? clamp(Number(raw[2]) || 1, 0.1, 5) : 1.0;
+        const pt = this.project(u, v, 0);
+        const cx = ((pt.x - bx) / bw) * cw;
+        const cy = ((pt.y - by) / bh) * ch;
+        const rx = Math.max(4, baseR * pt.scale);
+        const ry = Math.max(3, rx * sySquash);
+        const radX = Math.ceil(rx * 1.45);
+        const radY = Math.ceil(ry * 1.45);
+        const x0 = Math.max(0, Math.floor(cx - radX));
+        const x1 = Math.min(cw - 1, Math.ceil(cx + radX));
+        const y0 = Math.max(0, Math.floor(cy - radY));
+        const y1 = Math.min(ch - 1, Math.ceil(cy + radY));
+        const invRx2 = 1 / (rx * rx);
+        const invRy2 = 1 / (ry * ry);
+
+        for (let y = y0; y <= y1; y++) {
+          const dy = y - cy;
+          const dy2 = dy * dy * invRy2;
+          const rowOff = y * cw;
+          for (let x = x0; x <= x1; x++) {
+            const dx = x - cx;
+            const d2 = dx * dx * invRx2 + dy2;
+            if (d2 >= 2.15) continue;
+            const gVal = w * Math.exp(-d2 * 2.25);
+            const nv = grid[rowOff + x] + gVal;
+            grid[rowOff + x] = nv;
+            if (nv > maxVal) maxVal = nv;
+          }
+        }
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = cw;
+      canvas.height = ch;
+      const ctx = canvas.getContext("2d");
+      const img = ctx.createImageData(cw, ch);
+      const data = img.data;
+      const normDenom = Math.max(maxVal * 0.92, 1.35);
+      const maxAlpha = isNb ? 0.64 : 0.84;
+
+      // 5 durakli termal renk haritasi: zumrut -> limon-sari -> turuncu -> kirmizi -> kor cekirdek
+      const stops = [
+        [0.00, 16, 185, 129],
+        [0.24, 163, 230, 53],
+        [0.48, 250, 204, 21],
+        [0.72, 249, 115, 22],
+        [0.90, 239, 68, 68],
+        [1.00, 255, 237, 213]
+      ];
+      for (let i = 0; i < grid.length; i++) {
+        const raw = grid[i];
+        if (raw <= 0.04) continue;
+        const val = clamp(raw / normDenom, 0, 1);
+        const alpha = smoothstep((val - 0.05) / 0.22) * (0.24 + (maxAlpha - 0.24) * Math.pow(val, 0.72));
+        if (alpha <= 0.01) continue;
+
+        let s0 = stops[0], s1 = stops[stops.length - 1];
+        for (let k = 0; k < stops.length - 1; k++) {
+          if (val >= stops[k][0] && val <= stops[k + 1][0]) {
+            s0 = stops[k]; s1 = stops[k + 1]; break;
+          }
+        }
+        const f = s1[0] > s0[0] ? (val - s0[0]) / (s1[0] - s0[0]) : 0;
+        const off = i * 4;
+        data[off]     = Math.round(lerp(s0[1], s1[1], f));
+        data[off + 1] = Math.round(lerp(s0[2], s1[2], f));
+        data[off + 2] = Math.round(lerp(s0[3], s1[3], f));
+        data[off + 3] = Math.round(clamp(alpha, 0, 1) * 255);
+      }
+      ctx.putImageData(img, 0, 0);
+      const res = { url: canvas.toDataURL("image/png"), x: bx, y: by, w: bw, h: bh };
+      this._hmCache.set(key, res);
+      return res;
+    }
+
+    _renderHeatmaps(t) {
+      if (!this.heatmapG) return;
+      this.heatmapG.innerHTML = "";
+      if (this.hudG) this.hudG.innerHTML = "";
+      const heatmaps = this.compiled.heatmaps || [];
+      if (!heatmaps.length) return;
+      const isNb = this.theme === "tactical-notebook";
+      let hudRow = 0;
+
+      for (const hm of heatmaps) {
+        if (t < hm.t || t > hm.until + 0.45 || !hm.points || !hm.points.length) continue;
+        const fin = easeOutCubic((t - hm.t) / Math.max(0.1, hm.fadeIn));
+        const fout = t > hm.until ? 1 - easeOutCubic((t - hm.until) / 0.45) : 1;
+        const op = fin * fout * clamp(hm.intensity, 0.1, 1.0);
+        if (op <= 0.01) continue;
+
+        const img = this._heatmapImage(hm);
+        svgEl("image", {
+          href: img.url,
+          x: img.x.toFixed(1),
+          y: img.y.toFixed(1),
+          width: img.w.toFixed(1),
+          height: img.h.toFixed(1),
+          preserveAspectRatio: "none",
+          opacity: op.toFixed(3)
+        }, this.heatmapG);
+
+        if (hm.label && this.hudG) {
+          // Saha ust kenar boslugunda (oyuncularla asla cakismayan) kompakt termal HUD etiketi
+          const cr = this._clipRect;
+          const lbl = String(hm.label);
+          const barW = 54;
+          const tw = Math.max(170, lbl.length * 9.2 + barW + 38);
+          const bh = 28;
+          const hx = cr.x + 16;
+          const hy = cr.y + 4 + hudRow * (bh + 6);
+          hudRow++;
+          const lg = svgEl("g", { opacity: (fin * fout).toFixed(3) }, this.hudG);
+          svgEl("rect", {
+            x: hx.toFixed(1), y: hy.toFixed(1),
+            width: tw.toFixed(1), height: bh, rx: isNb ? 5 : 8,
+            fill: isNb ? "rgba(255,253,248,0.95)" : "rgba(11,17,20,0.92)",
+            stroke: isNb ? "#1A222C" : "rgba(250,204,21,0.55)", "stroke-width": 1.6
+          }, lg);
+          const gradId = `tm-hm-leg-${hm.id}`;
+          const lgr = svgEl("linearGradient", { id: gradId, x1: "0%", y1: "0%", x2: "100%", y2: "0%" }, lg);
+          svgEl("stop", { offset: "0%", "stop-color": "#10B981" }, lgr);
+          svgEl("stop", { offset: "48%", "stop-color": "#FACC15" }, lgr);
+          svgEl("stop", { offset: "100%", "stop-color": "#EF4444" }, lgr);
+          svgEl("rect", {
+            x: (hx + 11).toFixed(1), y: (hy + bh / 2 - 4.5).toFixed(1),
+            width: barW, height: 9, rx: 4.5, fill: `url(#${gradId})`
+          }, lg);
+          const txt = svgEl("text", {
+            x: (hx + 11 + barW + 10).toFixed(1), y: (hy + bh / 2 + 4.5).toFixed(1),
+            fill: isNb ? "#1A222C" : "#FFFFFF",
+            "font-family": "JetBrains Mono, Consolas, monospace",
+            "font-size": 13, "font-weight": 800, "text-anchor": "start", "letter-spacing": "0.04em"
+          }, lg);
+          txt.textContent = lbl;
+        }
+      }
+    }
+
+    _renderPassCone(ps, t, pFrac, fout, idx) {
+      const isNb = this.theme === "tactical-notebook";
+      const e = easeOutCubic(pFrac);
+      const fromPt = this.project(ps.from[0], ps.from[1], 0);
+      const tipU = lerp(ps.from[0], ps.to[0], e);
+      const tipV = lerp(ps.from[1], ps.to[1], e);
+      const tipPt = this.project(tipU, tipV, 0);
+      const dx = tipPt.x - fromPt.x, dy = tipPt.y - fromPt.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 8) return;
+
+      const nx = -dy / dist, ny = dx / dist;
+      const w0 = 5.5 * fromPt.scale;
+      const w1 = (ps.isGoal ? 26 : 19) * tipPt.scale * (0.45 + 0.55 * e);
+      const col = ps.color || (ps.isGoal ? (isNb ? "#DC2626" : "#D4FF2A") : (isNb ? "#2563EB" : "#38BDF8"));
+
+      const id = `tm-cone-${idx}`;
+      const cg = svgEl("g", { opacity: fout.toFixed(3) }, this.arrowsG);
+      const lgr = svgEl("linearGradient", {
+        id, gradientUnits: "userSpaceOnUse",
+        x1: fromPt.x.toFixed(1), y1: fromPt.y.toFixed(1),
+        x2: tipPt.x.toFixed(1), y2: tipPt.y.toFixed(1)
+      }, cg);
+      svgEl("stop", { offset: 0, "stop-color": col, "stop-opacity": isNb ? 0.04 : 0.05 }, lgr);
+      svgEl("stop", { offset: 0.55, "stop-color": col, "stop-opacity": isNb ? 0.14 : 0.22 }, lgr);
+      svgEl("stop", { offset: 1, "stop-color": col, "stop-opacity": isNb ? 0.26 : 0.44 }, lgr);
+
+      const p1 = `${(fromPt.x + nx * w0).toFixed(1)},${(fromPt.y + ny * w0).toFixed(1)}`;
+      const p2 = `${(tipPt.x + nx * w1).toFixed(1)},${(tipPt.y + ny * w1).toFixed(1)}`;
+      const p3 = `${(tipPt.x - nx * w1).toFixed(1)},${(tipPt.y - ny * w1).toFixed(1)}`;
+      const p4 = `${(fromPt.x - nx * w0).toFixed(1)},${(fromPt.y - ny * w0).toFixed(1)}`;
+
+      svgEl("polygon", { points: `${p1} ${p2} ${p3} ${p4}`, fill: `url(#${id})` }, cg);
+      svgEl("line", {
+        x1: (fromPt.x + nx * w0).toFixed(1), y1: (fromPt.y + ny * w0).toFixed(1),
+        x2: (tipPt.x + nx * w1).toFixed(1), y2: (tipPt.y + ny * w1).toFixed(1),
+        stroke: col, "stroke-width": 1.6, "stroke-opacity": isNb ? 0.38 : 0.48
+      }, cg);
+      svgEl("line", {
+        x1: (fromPt.x - nx * w0).toFixed(1), y1: (fromPt.y - ny * w0).toFixed(1),
+        x2: (tipPt.x - nx * w1).toFixed(1), y2: (tipPt.y - ny * w1).toFixed(1),
+        stroke: col, "stroke-width": 1.6, "stroke-opacity": isNb ? 0.38 : 0.48
+      }, cg);
+      // Parlak cekirdek izi
+      svgEl("line", {
+        x1: fromPt.x.toFixed(1), y1: fromPt.y.toFixed(1),
+        x2: tipPt.x.toFixed(1), y2: tipPt.y.toFixed(1),
+        stroke: isNb ? col : "#FFFFFF", "stroke-width": ps.isGoal ? 3.2 : 2.2,
+        "stroke-opacity": isNb ? 0.5 : 0.72, "stroke-linecap": "round"
+      }, cg);
+    }
+
+    _renderFxBursts(t) {
+      if (!this.fxG) return;
+      this.fxG.innerHTML = "";
+      const bursts = this.compiled.bursts || [];
+      if (!bursts.length) return;
+      const isNb = this.theme === "tactical-notebook";
+      const isIso = this.theme === "isometric-25d";
+
+      for (const b of bursts) {
+        const age = t - b.t;
+        if (age < 0 || age > b.duration) continue;
+        const p = clamp(age / b.duration, 0, 1);
+        const pt = this.project(b.pos[0], b.pos[1], isIso ? 3.5 : 0);
+        const col = isNb
+          ? (b.kind === "goal" ? "#DC2626" : "#1D4ED8")
+          : (b.color || (b.kind === "goal" ? "#D4FF2A" : "#38BDF8"));
+
+        // 1. Uclu sok dalgasi halkalari
+        for (let k = 0; k < 3; k++) {
+          const rp = clamp((age - k * 0.11) / 0.78, 0, 1);
+          if (rp <= 0 || rp >= 1) continue;
+          const er = easeOutCubic(rp);
+          const rad = (14 + er * (114 - k * 18)) * pt.scale;
+          const sw = (6.4 - k * 1.3) * (1 - rp) + 0.8;
+          const op = (1 - rp) * (0.92 - k * 0.16);
+          if (isIso && k > 0) {
+            svgEl("ellipse", {
+              cx: pt.x.toFixed(1), cy: pt.y.toFixed(1),
+              rx: rad.toFixed(1), ry: (rad * 0.62).toFixed(1),
+              fill: "none", stroke: k === 1 ? "#FFFFFF" : col,
+              "stroke-width": sw.toFixed(2), "stroke-opacity": op.toFixed(3)
+            }, this.fxG);
+          } else {
+            svgEl("circle", {
+              cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: rad.toFixed(1),
+              fill: "none", stroke: k === 1 && !isNb ? "#FFFFFF" : col,
+              "stroke-width": sw.toFixed(2), "stroke-opacity": op.toFixed(3)
+            }, this.fxG);
+          }
+        }
+
+        // 2. 18 adet deterministik (tohumlu) kivilcim cizgisi
+        const sp = clamp(age / 0.74, 0, 1);
+        if (sp < 1) {
+          const er = easeOutCubic(sp);
+          const spCount = 18;
+          for (let i = 0; i < spCount; i++) {
+            const ang = (i / spCount) * Math.PI * 2 + (detHash(i * 19 + 7) - 0.5) * 0.24;
+            const speed = (64 + detHash(i * 31 + 3) * 86) * pt.scale;
+            const r1 = 10 * pt.scale + er * speed;
+            const tail = (18 + detHash(i * 13 + 11) * 20) * (1 - sp * 0.72) * pt.scale;
+            const r0 = Math.max(4, r1 - tail);
+            const sx0 = pt.x + Math.cos(ang) * r0;
+            const sy0 = pt.y + Math.sin(ang) * r0;
+            const sx1 = pt.x + Math.cos(ang) * r1;
+            const sy1 = pt.y + Math.sin(ang) * r1;
+            const sc = (i % 3 === 0) ? (isNb ? "#F59E0B" : "#FFFFFF") : col;
+            svgEl("line", {
+              x1: sx0.toFixed(1), y1: sy0.toFixed(1),
+              x2: sx1.toFixed(1), y2: sy1.toFixed(1),
+              stroke: sc,
+              "stroke-width": ((3.6 - (i % 2) * 1.1) * (1 - sp * 0.45)).toFixed(2),
+              "stroke-opacity": ((1 - sp) * (0.95 - (i % 3) * 0.12)).toFixed(3),
+              "stroke-linecap": "round"
+            }, this.fxG);
+          }
+        }
+
+        // 3. Cekirdek darbe parlamasi (ilk 0,38 sn)
+        const fp = clamp(age / 0.38, 0, 1);
+        if (fp < 1) {
+          const fade = 1 - easeOutCubic(fp);
+          svgEl("circle", {
+            cx: pt.x.toFixed(1), cy: pt.y.toFixed(1),
+            r: (32 * pt.scale * (0.45 + 0.55 * fp)).toFixed(1),
+            fill: col, opacity: (0.42 * fade).toFixed(3)
+          }, this.fxG);
+          svgEl("circle", {
+            cx: pt.x.toFixed(1), cy: pt.y.toFixed(1),
+            r: (14 * pt.scale * fade).toFixed(1),
+            fill: "#FFFFFF", opacity: (0.95 * fade).toFixed(3)
+          }, this.fxG);
+        }
+
+        // 4. Kinetik "GOL!" (veya ozel etiket) yayin rozeti
+        if (b.label) {
+          const fin = easeOutBack(age / 0.28);
+          const fout = easeOutCubic((b.duration - age) / 0.34);
+          const op = Math.min(1, age / 0.12) * fout;
+          if (op > 0.01) {
+            const lbl = String(b.label);
+            const tw = Math.max(106, lbl.length * 18 + 38);
+            const bh = 44;
+            const cr = this._clipRect;
+            const rawX = pt.x + (b.pos[0] > 86 && !this.isVertical ? -68 : 0);
+            const rawY = pt.y - 84 * pt.scale + lerp(12, -10, easeOutCubic(p));
+            const bx = clamp(rawX, cr.x + tw / 2 + 16, cr.x + cr.w - tw / 2 - 16);
+            const by = clamp(rawY, cr.y + bh / 2 + 16, cr.y + cr.h - bh / 2 - 16);
+            const bg = svgEl("g", {
+              opacity: op.toFixed(3),
+              transform: `translate(${bx.toFixed(1)}, ${by.toFixed(1)}) scale(${fin.toFixed(3)})`
+            }, this.fxG);
+            svgEl("rect", {
+              x: (-tw / 2 + (isNb ? 3 : 0)).toFixed(1), y: (-bh / 2 + (isNb ? 4 : 7)).toFixed(1),
+              width: tw.toFixed(1), height: bh, rx: 11,
+              fill: isNb ? "rgba(26,34,44,0.22)" : "rgba(0,0,0,0.45)"
+            }, bg);
+            svgEl("rect", {
+              x: (-tw / 2).toFixed(1), y: (-bh / 2).toFixed(1),
+              width: tw.toFixed(1), height: bh, rx: 11,
+              fill: isNb ? "#DC2626" : "#0B1114",
+              stroke: isNb ? "#1A222C" : col, "stroke-width": 2.8
+            }, bg);
+            const txt = svgEl("text", {
+              x: 0, y: 9, fill: isNb ? "#FFFFFF" : col,
+              "font-family": "JetBrains Mono, Consolas, monospace",
+              "font-size": 25, "font-weight": 900, "text-anchor": "middle", "letter-spacing": "0.08em"
+            }, bg);
+            txt.textContent = lbl;
+          }
+        }
+      }
+    }
+
+    _renderAtmosphere(t, camTx, camTy, camZoom) {
+      if (!this.atmoG) return;
+      this.atmoG.innerHTML = "";
+      if (this.chroma || this.theme === "tactical-notebook") return;
+      const isIso = this.theme === "isometric-25d";
+      const cr = this._clipRect;
+
+      // 1. Stadyum projektor isik huzmeleri (deterministik yavas salinim)
+      if (this.stadiumFx) {
+        const baseOp = isIso ? 0.42 : 0.28;
+        const leftShift = Math.sin(t * 0.42) * cr.w * 0.06;
+        const rightShift = Math.cos(t * 0.36 + 0.8) * cr.w * 0.06;
+        const topY = cr.y - 24;
+        const botY = cr.y + cr.h * 0.88;
+
+        const lx0 = cr.x + cr.w * 0.07;
+        svgEl("polygon", {
+          points: `${(lx0 - 26).toFixed(1)},${topY} ${(lx0 + 26).toFixed(1)},${topY} ${(lx0 + cr.w * 0.36 + leftShift).toFixed(1)},${botY.toFixed(1)} ${(lx0 + cr.w * 0.06 + leftShift).toFixed(1)},${botY.toFixed(1)}`,
+          fill: "url(#tm-beam-grad)",
+          opacity: (baseOp * (0.88 + 0.12 * Math.sin(t * 0.7))).toFixed(3)
+        }, this.atmoG);
+
+        const rx0 = cr.x + cr.w * 0.93;
+        svgEl("polygon", {
+          points: `${(rx0 - 26).toFixed(1)},${topY} ${(rx0 + 26).toFixed(1)},${topY} ${(rx0 - cr.w * 0.06 + rightShift).toFixed(1)},${botY.toFixed(1)} ${(rx0 - cr.w * 0.36 + rightShift).toFixed(1)},${botY.toFixed(1)}`,
+          fill: "url(#tm-beam-grad)",
+          opacity: (baseOp * (0.88 + 0.12 * Math.cos(t * 0.65))).toFixed(3)
+        }, this.atmoG);
+      }
+
+      // 2. Gol aninda yumusak radyal stadyum flasi
+      const bursts = this.compiled.bursts || [];
+      for (const b of bursts) {
+        if (!b.flash) continue;
+        const age = t - b.t;
+        if (age < 0 || age > 0.56) continue;
+        const fp = age / 0.56;
+        const env = Math.min(1, age / 0.05) * Math.exp(-fp * 4.2);
+        const op = env * 0.55;
+        if (op <= 0.01) continue;
+        const pt = this.project(b.pos[0], b.pos[1], 0);
+        const fx = pt.x * camZoom + camTx;
+        const fy = pt.y * camZoom + camTy;
+        const r = Math.max(this.width, this.height) * 0.52;
+        svgEl("circle", {
+          cx: fx.toFixed(1), cy: fy.toFixed(1), r: r.toFixed(1),
+          fill: "url(#tm-goal-flash)", opacity: op.toFixed(3)
+        }, this.atmoG);
+      }
     }
 
     // ---- v1.2 veri kartlari: DOM bir kez kurulur, her karede yalniz gorunurluk, sayac, cubuk ve nokta guncellenir ----
@@ -2293,10 +2927,11 @@
       for (const c of cards) {
         const el = document.createElement("div");
         el.className = `tm-card tm-card--${c.kind}`;
-        el.innerHTML = this._cardHtml(c);
+        el.innerHTML = this._cardHtml(c) + `<div class="tm-card-sheen"></div>`;
         el.style.display = "none";
         layer.appendChild(el);
         c._el = el;
+        c._sheen = el.querySelector(".tm-card-sheen");
         c._nums = Array.from(el.querySelectorAll("[data-num]")).map(ne => {
           ne._v = Number(ne.getAttribute("data-num")) || 0;
           ne._dec = Number(ne.getAttribute("data-dec")) || 0;
@@ -2319,6 +2954,14 @@
         const shots = el.querySelectorAll("[data-shot]");
         if (shots.length) {
           c._shots = Array.from(shots).map(s => { s._r = Number(s.getAttribute("data-r")) || 6; return s; });
+        }
+        const rings = el.querySelectorAll("[data-shot-ring]");
+        if (rings.length) {
+          c._shotRings = Array.from(rings).map(sr => {
+            sr._r = Number(sr.getAttribute("data-r")) || 10;
+            sr._idx = Number(sr.getAttribute("data-shot-ring")) || 0;
+            return sr;
+          });
         }
       }
     }
@@ -2402,7 +3045,7 @@
         shots.forEach((s, i) => {
           const pos = Array.isArray(s.pos) ? s.pos : [88, 50];
           const xg = Math.max(0, Number(s.xg) || 0);
-          const r = 6 + Math.sqrt(xg) * 24;
+          const r = s.xg == null ? 10 : 6 + Math.sqrt(xg) * 24;
           const res = s.result || "off";
           const scol = s.team ? this._teamCol(s.team) : col;
           // Defterde kontur murekkep renginde (krem kagitta sari kontur okunmaz)
@@ -2412,6 +3055,13 @@
             : (res === "saved"
               ? `fill="${scol}" fill-opacity="${isNb ? 0.4 : 0.22}" stroke="${ink}" stroke-width="${isNb ? 2.4 : 3}"`
               : `fill="${scol}" fill-opacity="${isNb ? 0.18 : 0.1}" stroke="${ink}" stroke-width="2" stroke-dasharray="3 3" stroke-opacity="${isNb ? 0.7 : 0.8}"`);
+          if (s.xg == null || res==="unknown") {
+            svg += `<rect x="${X(pos[1])-9}" y="${Y(pos[0])-9}" width="18" height="18" fill="${res==="goal"?scol:"none"}" stroke="${ink}" stroke-width="3"/>`;
+            return;
+          }
+          if (res === "goal") {
+            svg += `<circle data-shot-ring="${i}" data-r="${r.toFixed(2)}" cx="${X(pos[1]).toFixed(1)}" cy="${Y(pos[0]).toFixed(1)}" r="0" fill="none" stroke="${isNb ? "#DC2626" : "#FFFFFF"}" stroke-width="2.4" opacity="0"/>`;
+          }
           svg += `<circle data-shot="${i}" data-r="${r.toFixed(2)}" cx="${X(pos[1]).toFixed(1)}" cy="${Y(pos[0]).toFixed(1)}" r="0" ${attrs}/>`;
         });
         svg += `</svg>`;
@@ -2419,8 +3069,8 @@
           `${d.summary ? `<div class="tm-sm-summary">${E(d.summary)}</div>` : ""}` +
           `<div class="tm-sm-key"><span class="tm-sm-dot is-goal" style="background:${E(col)}"></span>Gol</div>` +
           `<div class="tm-sm-key"><span class="tm-sm-dot is-saved" style="border-color:${E(isNb ? "#1A222C" : col)}${isNb ? `;background:${E(col)}66` : ""}"></span>İsabetli</div>` +
-          `<div class="tm-sm-key"><span class="tm-sm-dot is-off" style="border-color:${E(isNb ? "#1A222C" : col)}"></span>İsabetsiz</div>` +
-          `<div class="tm-sm-note">Daire büyüklüğü = xG</div></div>`;
+          `<div class="tm-sm-key"><span class="tm-sm-dot is-off" style="border-color:${E(isNb ? "#1A222C" : col)}"></span>İsabetsiz / blok</div>` +
+          `<div class="tm-sm-note">Daire büyüklüğü = xG${shots.some(s=>s.xg==null||s.result==="unknown")?" · Kare = eksik veri":""}</div></div>`;
         body = `<div class="tm-sm">${svg}${legend}</div>`;
       }
 
@@ -2483,6 +3133,28 @@
             const k = easeOutBack((age - k0 - i * 0.07) / 0.4);
             s.setAttribute("r", Math.max(0, s._r * k).toFixed(2));
           });
+        }
+        if (c._shotRings) {
+          for (const sr of c._shotRings) {
+            const start = k0 + sr._idx * 0.07 + 0.25;
+            if (age > start) {
+              const ph = ((age - start) % 1.35) / 1.35;
+              sr.setAttribute("r", (sr._r + easeOutCubic(ph) * 22).toFixed(2));
+              sr.setAttribute("opacity", ((1 - ph) * 0.82).toFixed(3));
+            } else {
+              sr.setAttribute("opacity", "0");
+            }
+          }
+        }
+        if (c._sheen && this.theme !== "tactical-notebook") {
+          const sp = clamp((age - 0.22) / 0.92, 0, 1);
+          if (sp > 0 && sp < 1) {
+            const sx = lerp(-120, 260, easeInOutCubic(sp));
+            c._sheen.style.opacity = (Math.sin(Math.PI * sp) * 0.85).toFixed(3);
+            c._sheen.style.transform = `translateX(${sx.toFixed(1)}%) skewX(-22deg)`;
+          } else {
+            c._sheen.style.opacity = "0";
+          }
         }
       }
       this._cardScrim.style.opacity = scrim.toFixed(3);

@@ -1,0 +1,106 @@
+{
+  "version": "1.0",
+  "_not": "Manuel veya kaynak bağımsız maç verisi şablonu. Gerçek maç için alanları birincil kaynağınızdan doldurun, bilmediğiniz alanları null bırakın (skill size sorar veya o kartı atlar).",
+  "match": {
+    "id": "ornek_sablon_001",
+    "competition": "Örnek Lig",
+    "season": "2026/27",
+    "round": "1. Hafta",
+    "date": "2026-12-17",
+    "venue": "Örnek Stadyum",
+    "referee": null,
+    "score": {
+      "home": 2,
+      "away": 1,
+      "ht_home": 1,
+      "ht_away": 0
+    }
+  },
+  "source": {
+    "provider": "Örnek Şablon",
+    "fetched_at": "2026-12-17",
+    "url": null,
+    "citation": "Örnek veri · gerçek maç değil",
+    "license_note": "Gerçek maçta buraya birincil kaynağınızı yazın (ör. Bzzoiro Sports Data, API-Football, TFF Maç Detayı)."
+  },
+  "teams": {
+    "home": {
+      "name": "Ev Sahibi",
+      "short": "EV",
+      "formation": "4-2-3-1",
+      "color": "#FACC15",
+      "color2": "#1E3A8A",
+      "pattern": "stripes",
+      "stroke": "#0B1114",
+      "text_color": "#0B1114",
+      "coach": null
+    },
+    "away": {
+      "name": "Deplasman",
+      "short": "DEP",
+      "formation": "4-3-3",
+      "color": "#F8FAFC",
+      "color2": "#DC2626",
+      "pattern": "halves",
+      "stroke": "#0B1114",
+      "text_color": "#0B1114",
+      "coach": null
+    }
+  },
+  "lineups": {
+    "home": [
+      { "id": "ev_gk",   "name": "Ahmet",  "number": 1,  "slot": "GK",   "position": "Kaleci",      "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "ev_lb",   "name": "Emre",   "number": 3,  "slot": "LB",   "position": "Sol Bek",     "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "ev_lcb",  "name": "Yusuf",  "number": 5,  "slot": "LCB",  "position": "Stoper",      "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "ev_rcb",  "name": "Mehmet", "number": 4,  "slot": "RCB",  "position": "Stoper",      "starter": true, "captain": true,  "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "ev_rb",   "name": "Kerem",  "number": 2,  "slot": "RB",   "position": "Sağ Bek",     "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "ev_lcdm", "name": "Can",    "number": 6,  "slot": "LCDM", "position": "Ön Libero",   "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "ev_rcdm", "name": "Burak",  "number": 8,  "slot": "RCDM", "position": "Orta Saha",   "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "ev_lw",   "name": "Ali",    "number": 11, "slot": "LW",   "position": "Sol Kanat",   "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "ev_cam",  "name": "Mert",   "number": 10, "slot": "CAM",  "position": "On Numara",   "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90, "assists": 1 } },
+      { "id": "ev_rw",   "name": "Arda",   "number": 7,  "slot": "RW",   "position": "Sağ Kanat",   "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90, "goals": 1, "shots": 4, "xg": 0.61 } },
+      { "id": "ev_st",   "name": "Demir",  "number": 9,  "slot": "ST",   "position": "Santrfor",    "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90, "goals": 1, "shots": 5, "xg": 0.94, "pass_accuracy": 81 } }
+    ],
+    "away": [
+      { "id": "dep_gk",  "name": "Kaleci",  "number": 1,  "slot": "GK",  "position": "Kaleci",     "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "dep_lb",  "name": "Sol Bek", "number": 3,  "slot": "LB",  "position": "Sol Bek",    "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "dep_lcb", "name": "Stoper 1","number": 5,  "slot": "LCB", "position": "Stoper",     "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "dep_rcb", "name": "Stoper 2","number": 4,  "slot": "RCB", "position": "Stoper",     "starter": true, "captain": true,  "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "dep_rb",  "name": "Sağ Bek", "number": 2,  "slot": "RB",  "position": "Sağ Bek",    "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "dep_cdm", "name": "Libero",  "number": 6,  "slot": "CDM", "position": "Ön Libero",  "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "dep_lcm", "name": "Sol İç",  "number": 8,  "slot": "LCM", "position": "Orta Saha",  "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "dep_rcm", "name": "Sağ İç",  "number": 10, "slot": "RCM", "position": "Orta Saha",  "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "dep_lw",  "name": "Sol Knt", "number": 11, "slot": "LW",  "position": "Sol Kanat",  "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } },
+      { "id": "dep_st",  "name": "Forvet",  "number": 9,  "slot": "ST",  "position": "Santrfor",   "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90, "goals": 1 } },
+      { "id": "dep_rw",  "name": "Sağ Knt", "number": 7,  "slot": "RW",  "position": "Sağ Kanat",  "starter": true, "captain": false, "avg_pos": null, "stats": { "minutes": 90 } }
+    ]
+  },
+  "team_stats": {
+    "possession":      { "home": 58,   "away": 42,   "label": "Topla oynama", "prefix": "%" },
+    "shots":           { "home": 14,   "away": 6,    "label": "Şut" },
+    "shots_on_target": { "home": 6,    "away": 2,    "label": "İsabetli şut" },
+    "xg":              { "home": 1.15, "away": 0.39, "label": "xG", "decimals": 2 },
+    "big_chances":     { "home": 3,    "away": 1,    "label": "Büyük şans" },
+    "corners":         { "home": 6,    "away": 3,    "label": "Korner" },
+    "pass_accuracy":   { "home": null, "away": null, "label": "Pas isabeti", "prefix": "%" },
+    "fouls":           { "home": null, "away": null, "label": "Faul" }
+  },
+  "shots": [
+    { "minute": 18, "added": null, "team": "home", "player": "Demir", "pos": [93.0, 46.0], "xg": 0.52, "xgot": 0.85, "result": "goal",    "situation": "Assisted", "body_part": "Right foot" },
+    { "minute": 31, "added": null, "team": "home", "player": "Arda",  "pos": [88.0, 58.0], "xg": 0.21, "xgot": 0.44, "result": "saved",   "situation": "Assisted", "body_part": "Left foot" },
+    { "minute": 49, "added": null, "team": "home", "player": "Arda",  "pos": [91.0, 62.0], "xg": 0.34, "xgot": 0.78, "result": "goal",    "situation": "Assisted", "body_part": "Left foot" },
+    { "minute": 64, "added": null, "team": "home", "player": "Mert",  "pos": [80.0, 50.0], "xg": 0.08, "xgot": null, "result": "blocked", "situation": "Assisted", "body_part": "Right foot" },
+    { "minute": 72, "added": null, "team": "away", "player": "Forvet","pos": [90.0, 44.0], "xg": 0.39, "xgot": 0.71, "result": "goal",    "situation": "Assisted", "body_part": "Right foot" }
+  ],
+  "events": [
+    { "minute": 18, "added": null, "type": "goal", "team": "home", "player": "Demir",  "assist": "Mert", "detail": null },
+    { "minute": 49, "added": null, "type": "goal", "team": "home", "player": "Arda",   "assist": "Kerem","detail": null },
+    { "minute": 72, "added": null, "type": "goal", "team": "away", "player": "Forvet", "assist": null,   "detail": null }
+  ],
+  "highlights": {
+    "featured_player": null,
+    "waffle_stat": null,
+    "big_number_stat": null
+  },
+  "eksik_alanlar": []
+}

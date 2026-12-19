@@ -140,6 +140,29 @@ def harf_blogu(scenario):
     )
 
 
+def yerel_fontlar(assets):
+    """Yerel tam Türkçe glifler. HF'nin dinamik metinden font alt kümesi çıkarmasına güvenme."""
+    paths = [TPL_DIR / "fonts"] + [root / "fonts" for root in SKILL_DIR.parents if (root / "Recut").is_dir()]
+    directory = next((folder for folder in paths if all((folder / name).is_file()
+                      for name in ("Inter.ttf","JetBrainsMono.ttf"))), None)
+    if not directory:
+        return
+    css_path = assets / "themes.css"
+    js_path = assets / "pitch_engine.js"
+    css = css_path.read_text(encoding="utf-8")
+    js = js_path.read_text(encoding="utf-8")
+    for name, family, alias, top in (("Inter.ttf","Inter","TaktikSans",900),
+                                      ("JetBrainsMono.ttf","JetBrains Mono","TaktikMono",800)):
+        shutil.copy2(directory / name, assets / name)
+        css = css.replace('"'+family+'"','"'+alias+'"')
+        js = js.replace('"'+family+',','"'+alias+',')
+        css = ("@font-face{font-family:'%s';src:url('%s') format('truetype');"
+               "font-weight:100 %d;font-style:normal;font-display:block;}\n" % (alias,name,top)) + css
+    css_path.write_text(css,encoding="utf-8")
+    js_path.write_text(js,encoding="utf-8")
+    print("Yerel yazı tipleri: Inter + JetBrains Mono (tam glif seti)")
+
+
 def build_hf_html(scenario, formations, width, height, duration):
     scen_json = script_json(scenario)
     form_json = script_json(formations)
@@ -465,6 +488,12 @@ def main():
             ek = " (GSAP 3.15.0 edinme adimlari icin LISANSLAR.md ve README.md'ye bakin.)" if name == "gsap.min.js" else ""
             sys.exit(f"HATA: Gerekli sablon dosyasi bulunamadi: {src_asset}{ek}")
         shutil.copy2(src_asset, assets_dir / name)
+
+    # Tek JS dosyası çevrimdışı önizleme ve HF için aynı sırada yüklenir.
+    if scenario.get("broadcast"):
+        with (assets_dir / "pitch_engine.js").open("a",encoding="utf-8") as js:
+            js.write("\n"+(TPL_DIR/"broadcast.js").read_text(encoding="utf-8"))
+    yerel_fontlar(assets_dir)
 
     # Ses varsa kopyala (onizleme icin)
     audio_rel = None
