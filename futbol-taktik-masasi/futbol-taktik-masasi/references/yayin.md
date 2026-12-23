@@ -1,4 +1,4 @@
-# v1.5 · Maç saatini videoya bağlama
+# Maç saatini videoya bağlama
 
 Maç dosyasından otomatik senaryo üretmek için `mac_senaryo_uret.py` kullanılır. Eski elle yazılmış senaryolar `broadcast` olmadan da çalışır. `derle.py`, yayın kullanılan projelerde `templates/broadcast.js` kodunu derleme sırasında motora ekler. Yalnız motor dosyasını kopyalamak yetmez.
 
@@ -6,7 +6,7 @@ Maç dosyasından otomatik senaryo üretmek için `mac_senaryo_uret.py` kullanı
 
 - Gerçek maçın skoru ve kaynak satırı zorunlu. Eksik tarih ve numara gösterilmez. Mevki ve diziliş güvenilir biçimde belirlenemiyorsa tahtayı atla. Eksik formasyon veya kadro düzenlendikten sonra her oyuncunun benzersiz ve geçerli bir `slot` değeri olduğuna bak.
 - `shots[].pos` hücum sağa doğru olacak şekilde normalize edilir. `goal_y` kale çizgisindeki yatay hedefi aynı 0–100 saha sisteminde verir. Hedef yoksa yalnız nokta gösterilir. Hedefi bilinen gol veya kurtarış için şematik vuruş ve tekrar eklenir. Kayıtsız şut xG’si kare ile işaretlenir, kısmi toplam takım toplamı sayılmaz.
-- `momentum` doğrudan kaynaktan gelen `[{"m":1,"v":11}, ...]` biçimindeki seridir. Pozitif ev sahibi, negatif deplasman. `xgflow` alanında her takım için artan dakika ve azalmayan kümülatif xG çiftleri gerekir. Örnek biçim `{"home":[[0,0],[8,0.05]],"away":[[0,0]]}`. Eksikse grafik atlanır. Kaynakta yayımlanmayan toplam hesaplanıp sunulmaz.
+- `momentum` doğrudan kaynaktan gelen `[{"m":1,"v":11}, ...]` biçimindeki seridir. Pozitif ev sahibi, negatif deplasman. `xgflow` alanında her takım için artan dakika ve azalmayan kümülatif xG çiftleri gerekir. Örnek biçim `{"home":[[0,0],[8,0.05]],"away":[[0,0]]}`. Eksikse grafik atlanır. Kaynakta yayımlanmayan toplam hesaplanıp sunulmaz. xG grafiğinin altında `team_stats.xg` yazar, yani kartlardaki sayının aynısı; o alan boşsa akışın son değeri yazar.
 - Olaylarda `minute` ve varsa `added` ayrı tam sayılar. Golün takımı skoru alan taraftır. `substitution` için `out` çıkanın kadrodaki tam adı, `player` girenin adı, `number` girenin numarası. Aynı sahne kimliği değişiklikten sonra yeni oyuncuyu izler. `card` için `detail` alanı `yellow` veya `red`. VAR ve kaçan penaltı işaretleri `var` ve `penalty_missed`. Liste eksikse ara skor gizlenir.
 - Gerçek takip verisi bulunmadığında koşular, pas yolları, savunma çizgisi ve pul konumları temsilidir. Bunları açıkça etiketle. Isı haritası ortalaması tüm oyuncuların şut anındaki konumunu göstermez.
 
@@ -32,6 +32,6 @@ Maç dosyasından otomatik senaryo üretmek için `mac_senaryo_uret.py` kullanı
 
 ## Görünürlük ve Türkçe yazılar
 
-Gol, şut ve tekrar boyunca oyuncuları sahada tut. Anlatılan oyuncuları `names` dizisinde vurgula. `hidePlayers` yalnız tam ekran veri kartı veya grafik gibi bilinçli geçişlerde kullanılmalı. Şutörün temsili pulunu topun başlangıç noktasının hemen arkasına al.
+Gol, şut ve tekrar boyunca oyuncuları sahada tut. Anlatılan oyuncuları `names` dizisinde vurgula. `hidePlayers` yalnız tam ekran veri kartı veya grafik gibi bilinçli geçişlerde kullanılmalı. Şutörün temsili pulunu topun başlangıç noktasının hemen arkasına al; oyuna sonradan giren golcüde de böyledir. Olaylarda `until` her zaman `t` değerinden büyük olur, küçükse olay hiç görünmez (doğrulayıcı uyarır).
 
 Proje derlemesinde yerel Inter ve JetBrains Mono dosyaları `hf/assets` içine kopyalanır. Taşınabilir kopyada aynı dosyalar `templates/fonts` altında bulunabilir. Türkçe ve yabancı oyuncu adlarını dinamik metinlerle birlikte render öncesi provada denetle.

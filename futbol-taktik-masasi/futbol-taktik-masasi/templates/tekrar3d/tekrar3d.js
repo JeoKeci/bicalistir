@@ -1,4 +1,4 @@
-// Futbol Taktik Masası v1.6 · 3D yayın tekrarı motoru (tek sahne).
+// Futbol Taktik Masası v1.7 · 3D yayın tekrarı motoru (tek sahne).
 // Sahne bilgisi sayfadaki <script type="application/json" id="tekrar3d-veri"> içinden gelir; onu
 // scripts/tekrar3d.py maç dosyasından yazar. Bu dosya yalnız çizer: koreografiye dokunmaz.
 // HyperFrames sözleşmesi: kurulum bitince window.__tekrar3dHazir() çağrılır, kareler hf-seek ile çizilir.
@@ -20,10 +20,11 @@ try {
   };
   const io = EASE.io;
 
-  // Oyun zamanı: pas anında oyun durur (oynat, dur, anlat), sonra şut oynar, kesmeden sonra yavaş tekrar.
+  // Oyun zamanı: şut anında oyun durur (oynat, dur, anlat), sonra şut oynar, kesmeden sonra yavaş tekrar.
+  // orta: pasın çıkışı, alim: golcünün topu alması (gelişine vuruşta varis ile aynı), varis: şut.
   const Z = VERI.zaman;
-  const T_ORTA = Z.orta, T_VARIS = Z.varis, T_DEVAM = Z.devam, T_SUT_SURE = Z.sut_sure, T_KESME = Z.kesme;
-  const T_TEKRAR_BAS = T_VARIS - 0.5;
+  const T_ORTA = Z.orta, T_ALIM = Z.alim, T_VARIS = Z.varis, T_DEVAM = Z.devam, T_SUT_SURE = Z.sut_sure, T_KESME = Z.kesme;
+  const T_TEKRAR_BAS = T_VARIS - Z.tekrar_on;
   const TEKRAR_HIZ = Z.tekrar_hiz;
   const oyunZamani = (t) =>
     t < T_VARIS ? t
@@ -135,9 +136,11 @@ try {
   const tribunMat = new THREE.MeshStandardMaterial({ color: "#141d24", roughness: 0.9 });
   const seyirciMat = new THREE.MeshStandardMaterial({ map: seyirciDokusu(), roughness: 0.95 });
   const tribunMatler = [tribunMat, tribunMat, tribunMat, tribunMat, seyirciMat, seyirciMat];
+  // Ana kamera +z tarafındadır: o taraftaki tribün ve ışıklar sahanın önünü kapatmasın, yalnız ters açıda çizilir
+  const yakinTaraf = new THREE.Group(); scene.add(yakinTaraf);
   const tribun = (w, d, x, z, ry) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, 16, d), tribunMatler);
-    m.position.set(x, 6, z); m.rotation.y = ry; scene.add(m);
+    m.position.set(x, 6, z); m.rotation.y = ry; (z > 0 ? yakinTaraf : scene).add(m);
   };
   tribun(160, 14, 0, -58, 0); tribun(160, 14, 0, 58, 0); tribun(110, 14, -76, 0, Math.PI / 2); tribun(110, 14, 76, 0, Math.PI / 2);
   const ledMat = new THREE.MeshStandardMaterial({ color: "#10303b", emissive: "#1d6f86", emissiveIntensity: 0.55, roughness: 0.5 });
@@ -147,7 +150,7 @@ try {
   const lambaMat = new THREE.MeshBasicMaterial({ color: "#fff6e0" });
   for (const [x, z] of [[-60, -64], [-20, -64], [20, -64], [60, -64], [-60, 64], [-20, 64], [20, 64], [60, 64]]) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(6, 1.2, 0.6), lambaMat);
-    m.position.set(x, 26, z); scene.add(m);
+    m.position.set(x, 26, z); (z > 0 ? yakinTaraf : scene).add(m);
   }
 
   // ---------- Kaleler ----------
@@ -177,6 +180,21 @@ try {
     fileler.push(mat);
   }
   kale(1); kale(-1);
+
+  // Köşe bayrakları
+  {
+    const direk = new THREE.MeshStandardMaterial({ color: "#f2f5f7", roughness: 0.5 });
+    const bez = new THREE.MeshStandardMaterial({ color: VERI.vurgu, emissive: VERI.vurgu, emissiveIntensity: 0.25, roughness: 0.7, side: THREE.DoubleSide });
+    const ucgen = new THREE.BufferGeometry();
+    ucgen.setAttribute("position", new THREE.Float32BufferAttribute([0, 1.7, 0, 0, 1.28, 0, 0.62, 1.49, 0], 3));
+    ucgen.computeVertexNormals();
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.7, 8), direk);
+      m.position.set(52.4 * sx, 0.85, 33.9 * sz); scene.add(m);
+      const b = new THREE.Mesh(ucgen, bez);
+      b.position.set(52.4 * sx, 0, 33.9 * sz); b.rotation.y = sx > 0 ? Math.PI * 0.9 : Math.PI * 0.1; scene.add(b);
+    }
+  }
 
   // ---------- Formalar ----------
   const TAKIM = VERI.takimlar;
@@ -310,11 +328,10 @@ try {
   const byId = Object.fromEntries(oyuncular.map((o) => [o.id, o]));
   const GOLCU = byId[VERI.golcu];
   const ASISTCI = VERI.asistci ? byId[VERI.asistci] : null;
-  const PASCI = ASISTCI || GOLCU;     // asist yoksa topu golcü taşır
 
-  function hiz(o, g) {
-    const a = yolKonum(o.seg, g - 0.04), b = yolKonum(o.seg, g + 0.04);
-    return { vx: (b.x - a.x) / 0.08, vz: (b.z - a.z) / 0.08 };
+  function hiz(o, g, d = 0.04) {
+    const a = yolKonum(o.seg, g - d), b = yolKonum(o.seg, g + d);
+    return { vx: (b.x - a.x) / (2 * d), vz: (b.z - a.z) / (2 * d) };
   }
 
   // ---------- Top ----------
@@ -325,14 +342,20 @@ try {
   scene.add(topGolge);
 
   function ayakOnu(o, g, uzak) {
-    const p = yolKonum(o.seg, g), v = hiz(o, g);
-    const n = Math.hypot(v.vx, v.vz) || 1;
+    const p = yolKonum(o.seg, g), v = hiz(o, g, 0.15);
+    const n = Math.max(Math.hypot(v.vx, v.vz), 1.5);          // oyuncu dönerken top ayağının öbür yanına sıçramasın
     return new THREE.Vector3(p.x + (v.vx / n) * uzak, 0.14, p.z + (v.vz / n) * uzak);
   }
-  const ORTA_SON = KAFA ? new THREE.Vector3(SUT.x, 1.95 * S, SUT.z) : ayakOnu(GOLCU, T_VARIS, 0.3);
+  // Topun iki sabit noktası: vuruş (SUT_BAS) ve pasın ulaştığı yer (ORTA_SON). Golcü topu alıp sürüyorsa
+  // ikisi ayrıdır; gelişine vuruyorsa aynıdır. Duran topta top, vuruşa kadar noktasında bekler.
+  const DURAN = !!VERI.top.duran, SURER = T_ALIM < T_VARIS - 0.01, UZAK = 0.8 * S;
+  const DURAN_SUT = DURAN && !ASISTCI;                        // penaltı, direkt serbest vuruş
+  const SUT_BAS = KAFA ? new THREE.Vector3(SUT.x, 1.95 * S, SUT.z)
+    : DURAN_SUT ? new THREE.Vector3(SUT.x, 0.14, SUT.z) : ayakOnu(GOLCU, T_VARIS, 0.3);
+  const ORTA_SON = SURER ? ayakOnu(GOLCU, T_ALIM, UZAK) : SUT_BAS;
+  const ORTA_BAS = ASISTCI ? new THREE.Vector3(U2X(VERI.top.bas[0]), 0.14, V2Z(VERI.top.bas[1])) : null;
   let ortaEgri = null;
   if (ASISTCI) {
-    const ORTA_BAS = ayakOnu(ASISTCI, T_ORTA, 0.8 * S);
     const yon = ORTA_SON.clone().sub(ORTA_BAS).setY(0).normalize();
     let dik = new THREE.Vector3(-yon.z, 0, yon.x);
     if (dik.x > 0) dik.multiplyScalar(-1);                    // kavis kaleden uzağa
@@ -341,17 +364,36 @@ try {
     ORTA_KONTROL.y = VERI.pas.yukseklik;
     ortaEgri = new THREE.QuadraticBezierCurve3(ORTA_BAS, ORTA_KONTROL, ORTA_SON);
   }
-  const SUT_SON = new THREE.Vector3(HEDEF.x + 0.9, HEDEF.y + 0.05, HEDEF.z - 0.1);
+  // Şut: top kale çizgisini kaynaktaki izdüşüm noktasında (CIZGI) geçer, sonra aynı yönde filenin içine girer
+  const CIZGI = new THREE.Vector3(HEDEF.x, HEDEF.y, HEDEF.z);
+  const yana = clamp((CIZGI.z - SUT_BAS.z) / Math.max(CIZGI.x - SUT_BAS.x, 0.5) * 0.9, -1.2, 1.2);
+  const SUT_SON = new THREE.Vector3(HEDEF.x + 0.9, Math.min(HEDEF.y, 2), clamp(HEDEF.z + yana, -3.4, 3.4));
+  const CIZGI_ORAN = SUT_BAS.distanceTo(CIZGI) / (SUT_BAS.distanceTo(CIZGI) + CIZGI.distanceTo(SUT_SON));
+  let sutEgri = null;
+  if (VERI.top.yay) {                                         // serbest vuruş: barajın üstünden
+    const orta = SUT_BAS.clone().lerp(CIZGI, 0.5);
+    orta.y = VERI.top.yay.yukseklik; orta.z += VERI.top.yay.kavis;
+    sutEgri = new THREE.QuadraticBezierCurve3(SUT_BAS, orta, CIZGI);
+  }
+  function sutKonum(x) {
+    const f = x * (1.3 - 0.3 * x);                            // vuruşta hızlı, kaleye varırken biraz yavaş
+    if (f > CIZGI_ORAN) return CIZGI.clone().lerp(SUT_SON, (f - CIZGI_ORAN) / (1 - CIZGI_ORAN));
+    return sutEgri ? sutEgri.getPoint(f / CIZGI_ORAN) : SUT_BAS.clone().lerp(CIZGI, f / CIZGI_ORAN);
+  }
 
+  // Top [bas, son] arasında oyuncunun ayağında; sonda vuruş noktasına (hedef) oturur, vuruşta sıçrama olmaz
+  function ayakta(o, g, bas, son, hedef) {
+    const p = ayakOnu(o, g, UZAK), w = Math.min(0.35, son - bas);
+    p.y = 0.14 + Math.abs(Math.sin((yolKonum(o.seg, g).d / 2.6) * Math.PI)) * 0.05;
+    return p.lerp(hedef, io((g - (son - w)) / w));
+  }
   function topKonum(g) {
-    if (ASISTCI && g >= T_ORTA && g < T_VARIS) return ortaEgri.getPoint(EASE.lin((g - T_ORTA) / (T_VARIS - T_ORTA)));
     if (g < T_VARIS) {
-      const p = ayakOnu(PASCI, g, 0.8 * S);
-      const d = yolKonum(PASCI.seg, g).d;
-      p.y = 0.14 + Math.abs(Math.sin((d / 2.6) * Math.PI)) * 0.05;
-      return p;
+      if (ASISTCI && g < T_ORTA) return DURAN ? ORTA_BAS.clone() : ayakta(ASISTCI, g, 0, T_ORTA, ORTA_BAS);
+      if (ASISTCI && g < T_ALIM) return ortaEgri.getPoint(EASE.lin((g - T_ORTA) / (T_ALIM - T_ORTA)));
+      return DURAN_SUT ? SUT_BAS.clone() : ayakta(GOLCU, g, ASISTCI ? T_ALIM : 0, T_VARIS, SUT_BAS);
     }
-    if (g < T_VARIS + T_SUT_SURE) return ORTA_SON.clone().lerp(SUT_SON, EASE.out((g - T_VARIS) / T_SUT_SURE));
+    if (g < T_VARIS + T_SUT_SURE) return sutKonum((g - T_VARIS) / T_SUT_SURE);
     const f = EASE.out((g - T_VARIS - T_SUT_SURE) / 0.6);
     return new THREE.Vector3(lerp(SUT_SON.x, HEDEF.x + 1.4, f), lerp(SUT_SON.y, 0.14, f), SUT_SON.z);
   }
@@ -365,7 +407,7 @@ try {
     ortaSerit = new THREE.Mesh(ortaGeo, ortaMat);
     scene.add(ortaSerit);
   }
-  const sutBas = new THREE.Vector3(ORTA_SON.x, KAFA ? ORTA_SON.y : 0.3, ORTA_SON.z);
+  const sutBas = new THREE.Vector3(SUT_BAS.x, KAFA ? SUT_BAS.y : 0.3, SUT_BAS.z);
   const sutHedef = new THREE.Vector3(HEDEF.x, Math.max(0.9, HEDEF.y), HEDEF.z);
   const sutL = sutHedef.clone().sub(sutBas).length();
   const huniMat = new THREE.MeshBasicMaterial({ color: VERI.vurgu, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -407,9 +449,13 @@ try {
   function etiket(el, o, g, alfa) {
     const p = yolKonum(o.seg, g);
     const v = new THREE.Vector3(p.x, 1.95 * S, p.z).project(camera);
-    el.style.left = ((v.x + 1) / 2 * W).toFixed(1) + "px";
-    el.style.top = ((1 - v.y) / 2 * H).toFixed(1) + "px";
-    el.style.opacity = (v.z < 1 ? alfa : 0).toFixed(3);
+    const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H;
+    // Kadraj kenarında etiket içeride kalır, oku oyuncuyu gösterir; oyuncu kadrajdan çıkınca söner
+    const yari = (el.offsetWidth || 220) / 2, xi = clamp(x, yari + 24, W - yari - 24);
+    el.style.left = xi.toFixed(1) + "px";
+    el.style.top = y.toFixed(1) + "px";
+    el.querySelector("i").style.transform = `translateX(${clamp(x - xi, 16 - yari, yari - 16).toFixed(1)}px)`;
+    el.style.opacity = (v.z < 1 ? alfa * clamp(Math.min(x, W - x, H - y) / 40, 0, 1) : 0).toFixed(3);
   }
 
   // ---------- Bir kare ----------
@@ -454,13 +500,13 @@ try {
       F.kollar[0].rotation.x = F.kollar[1].rotation.x = -0.9;
     };
     if (ASISTCI) vurus(ASISTCI.f, VERI.ayak.asistci, T_ORTA);
-    if (KAFA) kafaVurus(GOLCU.f, T_VARIS); else vurus(GOLCU.f, VERI.ayak.golcu, T_VARIS);
+    if (KAFA) kafaVurus(GOLCU.f, T_VARIS); else if (VERI.vurus) vurus(GOLCU.f, VERI.ayak.golcu, T_VARIS);
     top.position.copy(topP);
     topGolge.position.set(topP.x + 0.12, 0.012, topP.z + 0.1);
 
     // Pas şeridi: top ilerledikçe çizilir, şuttan sonra söner
     if (ortaSerit) {
-      const of = clamp((g - T_ORTA) / (T_VARIS - T_ORTA), 0, 1);
+      const of = clamp((g - T_ORTA) / (T_ALIM - T_ORTA), 0, 1);
       ortaGeo.setDrawRange(0, Math.floor(of * ORTA_SEG) * RAD * 6);
       ortaMat.opacity = 0.9 * (1 - clamp((t - (T_DEVAM + 0.15)) / 0.4, 0, 1));
       ortaSerit.visible = of > 0 && ortaMat.opacity > 0.001;
@@ -487,10 +533,11 @@ try {
     fileler[0].color.set(gol > 0.02 ? "#fff3c4" : "#e8eef2");
 
     kamera(t);
+    yakinTaraf.visible = t >= T_KESME;
     renderer.render(scene, camera);
 
     if (lblAsist && ASISTCI) etiket(lblAsist, ASISTCI, g, pencere(t, T_ORTA - 0.45, T_DEVAM + 0.05, 0.3));
-    etiket(lblGolcu, GOLCU, g, Math.max(pencere(t, T_ORTA + 0.15, T_KESME - 0.1, 0.3), pencere(t, T_KESME + 0.3, VERI.sure + 0.6, 0.3)));
+    etiket(lblGolcu, GOLCU, g, Math.max(pencere(t, ASISTCI ? T_ORTA + 0.15 : 0.7, T_KESME - 0.1, 0.3), pencere(t, T_KESME + 0.3, VERI.sure + 0.6, 0.3)));
     tekrarCip.style.opacity = pencere(t, T_KESME + 0.15, VERI.sure + 0.6, 0.3).toFixed(3);
     const skorF = t >= T_KESME ? 1 : 0;
     skorOnce.style.opacity = String(1 - skorF);

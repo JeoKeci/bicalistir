@@ -78,7 +78,7 @@ def hf_lint(hf_ayar, hf_dir, env):
     }
 
 
-def hf_snapshot(hf_ayar, hf_dir, times, snap_dir, env):
+def hf_snapshot(hf_ayar, hf_dir, times, snap_dir, env, sure=None):
     """Belirtilen saniyelerde PNG kontrol kareleri alir; zaman sirali Path listesi doner."""
     snap_dir = Path(snap_dir).resolve()
     snap_dir.mkdir(parents=True, exist_ok=True)
@@ -89,6 +89,8 @@ def hf_snapshot(hf_ayar, hf_dir, times, snap_dir, env):
     else:
         cmd = [*hf_ayar["komut"], "snapshot", ".", "--at", at, "--no-end", "-o", str(snap_dir), "--json"]
         cwd = hf_dir
+    if sure:
+        cmd += ["--timeout", str(sure)]
     r = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True)
     out = r.stdout.decode("utf-8", "replace")
     data = _json_cikar(out) or {}
@@ -259,6 +261,28 @@ def make_contact_sheet(pngs, times, out_jpg):
     print(f"Kontakt sayfa: {out_jpg}")
 
 
+def render_ayari(derleme):
+    """3D projeler (tekrar3d.py, sahne3d.py) <derleme_dir>/render_ayar.json yazar: {"isci": 2, "hazir_ms": 240000}.
+    Sahne ekran kartinda kuruldugu icin az isci ve uzun hazirlik suresi ister. Dosya yoksa varsayilanlar kalir."""
+    p = Path(derleme) / "render_ayar.json"
+    if not p.is_file():
+        return []
+    a = json.loads(p.read_text(encoding="utf-8"))
+    ek = []
+    if a.get("isci"):
+        ek += ["-w", str(int(a["isci"]))]
+    if a.get("hazir_ms"):
+        ek += ["--player-ready-timeout", str(int(a["hazir_ms"]))]
+    return ek
+
+
+def kare_suresi(derleme):
+    """Kontrol karesinde sahnenin kurulmasi icin beklenecek sure (ms, HyperFrames ust siniri 170 sn); 3D proje degilse None."""
+    p = Path(derleme) / "render_ayar.json"
+    ms = json.loads(p.read_text(encoding="utf-8")).get("hazir_ms") if p.is_file() else None
+    return min(int(ms), 170000) if ms else None
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     extra = []
@@ -316,7 +340,7 @@ def main(argv=None):
             times = [float(x.strip()) for x in args.snapshots.split(",") if x.strip()]
         snap_dir = derleme / "work" / "snap"
         try:
-            pngs = hf_snapshot(hf_ayar, hf_dir, times, snap_dir, env)
+            pngs = hf_snapshot(hf_ayar, hf_dir, times, snap_dir, env, kare_suresi(derleme))
         except RuntimeError as exc:
             sys.exit(f"HATA: {exc}")
         print(f"Snapshot alindi: {len(pngs)} kare -> {snap_dir}")
@@ -331,7 +355,7 @@ def main(argv=None):
             hf_ayar, hf_dir, silent_mp4,
             draft=args.draft, strict=True,
             log_path=derleme / "work" / "render.txt",
-            env=env, extra=extra,
+            env=env, extra=[*render_ayari(derleme), *extra],
         )
         if rc != 0:
             print(f"HATA: HyperFrames render basarisiz (exit={rc})", file=sys.stderr)

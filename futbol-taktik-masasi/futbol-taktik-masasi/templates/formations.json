@@ -53,6 +53,32 @@
       {"slot": "RW",   "pos": [65, 84], "role_group": "att", "num": 7},
       {"slot": "ST",   "pos": [82, 50], "role_group": "att", "num": 9}
     ],
+    "3-4-1-2": [
+      {"slot": "GK",  "pos": [6, 50],  "role_group": "gk",  "num": 1},
+      {"slot": "LCB", "pos": [23, 27], "role_group": "def", "num": 5},
+      {"slot": "CB",  "pos": [20, 50], "role_group": "def", "num": 4},
+      {"slot": "RCB", "pos": [23, 73], "role_group": "def", "num": 2},
+      {"slot": "LWB", "pos": [47, 11], "role_group": "def", "num": 3},
+      {"slot": "LCM", "pos": [44, 38], "role_group": "mid", "num": 6},
+      {"slot": "RCM", "pos": [44, 62], "role_group": "mid", "num": 8},
+      {"slot": "RWB", "pos": [47, 89], "role_group": "mid", "num": 12},
+      {"slot": "CAM", "pos": [63, 50], "role_group": "mid", "num": 10},
+      {"slot": "LST", "pos": [80, 36], "role_group": "att", "num": 11},
+      {"slot": "RST", "pos": [80, 64], "role_group": "att", "num": 9}
+    ],
+    "4-4-1-1": [
+      {"slot": "GK",  "pos": [6, 50],  "role_group": "gk",  "num": 1},
+      {"slot": "LB",  "pos": [26, 14], "role_group": "def", "num": 3},
+      {"slot": "LCB", "pos": [22, 37], "role_group": "def", "num": 5},
+      {"slot": "RCB", "pos": [22, 63], "role_group": "def", "num": 4},
+      {"slot": "RB",  "pos": [26, 86], "role_group": "def", "num": 2},
+      {"slot": "LM",  "pos": [50, 14], "role_group": "mid", "num": 11},
+      {"slot": "LCM", "pos": [46, 38], "role_group": "mid", "num": 6},
+      {"slot": "RCM", "pos": [46, 62], "role_group": "mid", "num": 8},
+      {"slot": "RM",  "pos": [50, 86], "role_group": "mid", "num": 7},
+      {"slot": "SS",  "pos": [68, 50], "role_group": "att", "num": 10},
+      {"slot": "ST",  "pos": [83, 50], "role_group": "att", "num": 9}
+    ],
     "3-5-2": [
       {"slot": "GK",  "pos": [6, 50],  "role_group": "gk",  "num": 1},
       {"slot": "LCB", "pos": [23, 27], "role_group": "def", "num": 5},

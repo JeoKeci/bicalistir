@@ -49,6 +49,39 @@ def is_num(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool)
 
 
+def kendi_kalesine(ev):
+    """Gol olayi kendi kalesine mi? BSD "owngoal" gelir; elle doldurulan dosyada "kendi kalesine" de olur."""
+    d = re.sub(r"[^a-z]", "", str(ev.get("detail") or "").lower())
+    return ev.get("type") == "goal" and d in ("owngoal", "own", "kendikalesine")
+
+
+def golun_sutu(data, ev):
+    """Gol olayinin sut kaydi ya da None. Kaynagin olay listesi ile sut haritasi dakikayi bir farkli
+    yazabiliyor (79 / 80): ayni oyuncunun en yakin golu alinir. Ad tutmuyorsa yalniz o dakikada takimin tek
+    golu varsa eslenir. Olay golu bir oyuncuya, sut haritasi kendi kalesine yazdiysa kayitlar celisir: None."""
+    if not is_num(ev.get("minute")):
+        return None
+    aday = [s for s in data.get("shots") or [] if isinstance(s, dict) and s.get("result") == "goal"
+            and s.get("team") == ev.get("team") and is_num(s.get("minute")) and abs(s["minute"] - ev["minute"]) <= 1
+            and (kendi_kalesine(ev) or not s.get("own_goal"))]
+    ayni = [s for s in aday if s.get("player") == ev.get("player")]
+    if ayni:
+        return min(ayni, key=lambda s: abs(s["minute"] - ev["minute"]))
+    tam = [s for s in aday if s["minute"] == ev["minute"]]
+    return tam[0] if len(tam) == 1 else None
+
+
+def kendi_kalesine_sut(data, s):
+    """Sut kaydi kendi kalesine gol mu? (own_goal isareti ya da eslesen gol olayi; eski dosyada isaret yoktur)"""
+    return bool(s.get("own_goal")) or s.get("result") == "goal" and any(
+        isinstance(e, dict) and kendi_kalesine(e) and golun_sutu(data, e) is s for e in data.get("events") or [])
+
+
+def takim_sutlari(data):
+    """Kendi kalesine goller disindaki sutlar. Kaynak o golleri takimin sut ve xG toplamina saymaz."""
+    return [s for s in data.get("shots") or [] if isinstance(s, dict) and not kendi_kalesine_sut(data, s)]
+
+
 def check_pos(pt, ctx, errors, warnings, attacking_half_only=False):
     if not (isinstance(pt, list) and len(pt) == 2 and all(is_num(v) for v in pt)):
         errors.append(f"{ctx}: koordinat [u, v] iki sayi olmali (gelen={pt})")
@@ -324,7 +357,7 @@ def validate_match_data(data):
             if xg is not None:
                 if not is_num(xg) or xg < 0 or xg > 1:
                     errors.append(f"{ctx}: xg 0-1 arasinda olmali (gelen={xg}).")
-                elif tm in VALID_TEAMS:
+                elif tm in VALID_TEAMS and not kendi_kalesine_sut(data, s):
                     xg_sum[tm] += float(xg)
                     xg_cnt[tm] += 1
         xg_stat = tstats.get("xg") if isinstance(tstats, dict) else None
@@ -332,10 +365,10 @@ def validate_match_data(data):
             for side in ("home", "away"):
                 if xg_cnt[side] > 0 and is_num(xg_stat.get(side)):
                     diff = abs(xg_sum[side] - float(xg_stat[side]))
-                    if diff > 0.005:
+                    if diff > 0.005 * (xg_cnt[side] + 1) + 1e-9:    # her sut iki haneye yuvarli
                         warnings.append(
-                            f"xG tutarlilik uyarisi ({side}): team_stats.xg={xg_stat[side]} ama "
-                            f"sutlarin toplami={xg_sum[side]:.2f} (fark {diff:.2f})."
+                            f"xG tutarlilik uyarisi ({side}): kaynagin takim toplami {xg_stat[side]}, sutlarin toplami "
+                            f"{xg_sum[side]:.2f} (fark {diff:.2f}). Videoda kaynagin takim toplami yazar."
                         )
 
     events = data.get("events") or []
@@ -351,11 +384,19 @@ def validate_match_data(data):
                 warnings.append(f"{ctx}: type='{ev.get('type')}' standart disi.")
             if ev.get("team") not in VALID_TEAMS and ev.get("type") not in {"period"}:
                 warnings.append(f"{ctx}: team='{ev.get('team')}' gecersiz.")
+            zincir = ev.get("sequence")
+            if zincir is not None and not (isinstance(zincir, list) and all(isinstance(z, dict) for z in zincir)):
+                errors.append(f"{ctx}.sequence: nesnelerden olusan liste olmali.")
+            else:
+                for zi, z in enumerate(zincir or []):
+                    for k in ("from", "to", "keeper"):
+                        if z.get(k) is not None:
+                            check_pos(z[k], f"{ctx}.sequence[{zi}].{k}", errors, warnings)
 
     if not errors:
         for side in ("home","away"):
             n = (tstats.get("shots") or {}).get(side)
-            plotted = sum(1 for r in shots if r.get("team")==side and r.get("pos") and r["pos"][0]>=50)
+            plotted = sum(1 for r in takim_sutlari(data) if r.get("team")==side and r.get("pos") and r["pos"][0]>=50)
             if n is not None and n!=plotted:
                 warnings.append(f"{side}: koordinatlı şut {plotted}, kaynak toplamı {n}.")
             starters = [p for p in (lineups.get(side) or []) if p.get("starter",True)]

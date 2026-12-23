@@ -7,6 +7,12 @@
     "season": "2026/27",
     "round": "1. Hafta",
     "date": "2026-12-17",
+    "kickoff_utc": "2026-12-17T14:00:00Z",
+    "second_half_utc": null,
+    "weather": {
+      "description": "partly cloudy",
+      "temperature_c": 11
+    },
     "venue": "Örnek Stadyum",
     "referee": null,
     "score": {

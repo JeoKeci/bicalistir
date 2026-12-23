@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+import time
 import unicodedata
 import urllib.error
 import urllib.parse
@@ -37,7 +38,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 import mac_verisi_dogrula as mv_val  # noqa: E402
 
 BASE_URL = "https://sports.bzzoiro.com/api/v2"
-USER_AGENT = "futbol-taktik-masasi/1.3 (BiCalistir)"
+USER_AGENT = "futbol-taktik-masasi/1.7"
 
 # Bilinen Turk kulupleri icin renk/desen yedegi (API /metadata/ bos donerse)
 KNOWN_KITS = {
@@ -114,24 +115,30 @@ def short_code(name):
     return "".join(w[0] for w in words[:3]).upper()
 
 
+def ayar(*anahtarlar):
+    """ayarlar.json'daki ilk dolu deger. ayarlar.py ile ayni arama sirasi: TAKTIK_AYARLAR ile gosterilen dosya,
+    calisma klasoru, skill klasoru, paket koku, ev klasoru. Bulunan deger ekrana basilmaz (anahtar da buradan okunur)."""
+    ortam = os.environ.get("TAKTIK_AYARLAR", "").strip()
+    for cand in (*([Path(ortam).expanduser()] if ortam else []), Path.cwd() / "ayarlar.json", SKILL_DIR / "ayarlar.json", SKILL_DIR.parent / "ayarlar.json",
+                 Path.home() / ".futbol-taktik-masasi" / "ayarlar.json"):
+        if cand.is_file():
+            try:
+                cfg = json.loads(cand.read_text(encoding="utf-8"))
+                deger = next((cfg[a] for a in anahtarlar if cfg.get(a)), None)
+                if deger:
+                    return str(deger).strip()
+            except Exception:
+                pass
+    return None
+
+
 def load_token(cli_token=None):
     if cli_token:
         return cli_token.strip()
     env_tok = os.environ.get("BZZOIRO_API_KEY") or os.environ.get("BSD_API_KEY")
     if env_tok:
         return env_tok.strip()
-    # ayarlar.py ile ayni arama sirasi: calisma klasoru, skill klasoru, paket koku, ev klasoru
-    for cand in (Path.cwd() / "ayarlar.json", SKILL_DIR / "ayarlar.json", SKILL_DIR.parent / "ayarlar.json",
-                 Path.home() / ".futbol-taktik-masasi" / "ayarlar.json"):
-        if cand.is_file():
-            try:
-                cfg = json.loads(cand.read_text(encoding="utf-8"))
-                tok = cfg.get("bzzoiro_api_key") or cfg.get("bsd_api_key")
-                if tok:
-                    return str(tok).strip()
-            except Exception:
-                pass
-    return None
+    return ayar("bzzoiro_api_key", "bsd_api_key")
 
 
 def api_get(path, token, params=None):
@@ -148,18 +155,24 @@ def api_get(path, token, params=None):
             "User-Agent": USER_AGENT,
         },
     )
-    try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return json.loads(r.read().decode("utf-8", "ignore"))
-    except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", "ignore")[:300]
-        if e.code == 404:
-            return None
-        if e.code == 401:
-            raise RuntimeError("Bzzoiro API 401: API token gecersiz veya eksik. BZZOIRO_API_KEY ayarlayin.")
-        if e.code == 429:
-            raise RuntimeError(f"Bzzoiro API 429 (limit asildi): {body}")
-        raise RuntimeError(f"Bzzoiro API HTTP {e.code} ({url}): {body}")
+    for deneme in range(3):        # gecici sunucu (5xx) ve baglanti hatalarinda iki kez daha denenir
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read().decode("utf-8", "ignore"))
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "ignore")[:300]
+            if e.code == 404:
+                return None
+            if e.code == 401:
+                raise RuntimeError("Bzzoiro API 401: API token gecersiz veya eksik. BZZOIRO_API_KEY ayarlayin.")
+            if e.code == 429:
+                raise RuntimeError(f"Bzzoiro API 429 (limit asildi): {body}")
+            if e.code < 500 or deneme == 2:
+                raise RuntimeError(f"Bzzoiro API HTTP {e.code} ({url}): {body}")
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if deneme == 2:
+                raise RuntimeError(f"Bzzoiro API'ye ulasilamadi ({url}): {e}")
+        time.sleep(2 + 3 * deneme)
 
 
 # BSD lig kimlikleri (--lig yardim metniyle ayni). Bilinmeyen lig adsiz kalir.
@@ -326,7 +339,7 @@ def extract_team_stats(stats_raw):
         "possession":      ("possession", "ball_possession", "ball possession", "possessionpct"),
         "shots":           ("total_shots", "shots", "total shots", "shots_total"),
         "shots_on_target": ("shots_on_target", "shots on target", "on_target"),
-        # xg.actual = sut haritasindaki xG toplami (xG akisiyla ayni); expected_goals ozet tablosu farkli olabilir
+        # xg.actual: kaynagin takim toplami. Sut haritasindaki xG'lerin toplamindan ve expected_goals'tan farkli olabilir
         "xg":              ("xg", "expected_goals", "expected goals", "expected goals (xg)"),
         "big_chances":     ("big_chances", "big chances"),
         "corners":         ("corner_kicks", "corners", "corner kicks"),
@@ -446,7 +459,7 @@ def extract_shots(stats_raw, flip_x=True, adlar=None):
         gm = s.get("gm") if isinstance(s.get("gm"), dict) else {}
         gy = s.get("gy", gm.get("y"))
         gz = s.get("gz", gm.get("z"))
-        pname = s.get("pl") or person(s,"player") or adlar.get(str(s.get("player_id"))) or "Oyuncu"
+        pname = adlar.get(str(s.get("player_id"))) or s.get("pl") or person(s,"player") or "Oyuncu"
         shots_out.append({
             "minute": s.get("min", s.get("minute")),
             "added": s.get("added", s.get("added_time")),
@@ -460,6 +473,7 @@ def extract_shots(stats_raw, flip_x=True, adlar=None):
             "result": map_shot_result(s.get("type") or s.get("shot_type") or s.get("tl")),
             "situation": s.get("sl") or s.get("situation") or s.get("sit"),
             "body_part": s.get("bl") or s.get("body_part") or s.get("body"),
+            **({"own_goal": True} if str(s.get("gtype") or "").lower() in ("own", "owngoal") else {}),
         })
     shots_out.sort(key=lambda r: (r["minute"] or 0, r["added"] or 0))
     return shots_out
@@ -590,18 +604,57 @@ def olay_ayrinti(itype, inc):
     return inc.get("detail") if itype == "other" else None
 
 
-def xg_akisi(shots):
-    """Sut haritasindan birikimli xG akisi: her sutta [dakika, toplam], 0'dan baslar, 90'da biter."""
-    if not any(mv_val.is_num(s.get("xg")) for s in shots):
+def gol_zinciri(inc, side, adlar=None):
+    """Golun kaynaktaki pas zinciri ("sequence: the build-up positions leading to the goal").
+
+    Konumlar golu yazdiran takimin yonune cevrilir (u=100 hedef kale, sut haritasiyla ayni eksen): kaynak
+    zinciri ev sahibi soldan saga hucum eder gibi ve v ekseni ters verir. Zincirin son halkasi golun kendisidir.
+    """
+    def uv(p):
+        if not (isinstance(p, dict) and mv_val.is_num(p.get("x")) and mv_val.is_num(p.get("y"))):
+            return None
+        x, y = float(p["x"]), float(p["y"])
+        u, v = (x, 100.0 - y) if side == "home" else (100.0 - x, y)
+        return [round(max(0.0, min(100.0, u)), 1), round(max(0.0, min(100.0, v)), 1)]
+
+    out = []
+    for h in inc.get("sequence") or []:
+        if not isinstance(h, dict):
+            continue
+        rec = {"event": h.get("event"), "player": (adlar or {}).get(str(h.get("pid"))) or h.get("player"),
+               "from": uv(h.get("pos")), "to": uv(h.get("end"))}
+        kaleci = uv(h.get("gk"))
+        if kaleci and h.get("event") == "goal":
+            # Kendi kalesine golde kaynak kaleciyi obur yonden yazar (penaltida kale cizgisi: u ~99,5).
+            rec["keeper"] = kaleci if kaleci[0] >= 50 else [round(100 - kaleci[0], 1), round(100 - kaleci[1], 1)]
+        if h.get("assist"):
+            rec["assist"] = True
+        out.append({k: v for k, v in rec.items() if v is not None})
+    return out
+
+
+def xg_akisi(shots, dakikalar=None):
+    """Birikimli xG akisi: takim basina [dakika, toplam] ciftleri, 0'dan baslar, 90'da biter.
+
+    dakikalar: kaynagin kendi listesi (stats.xg_per_minute: m, cum_home, cum_away). Yoksa sutlarin xG'si toplanir.
+    Kendi kalesine gollerin payi cikarilir: kaynak onlari bu listeye katar ama takim toplamina (xg.actual) katmaz."""
+    sutlar = [s for s in shots if mv_val.is_num(s.get("xg")) and mv_val.is_num(s.get("minute"))]
+    satirlar = [r for r in dakikalar or [] if isinstance(r, dict) and all(mv_val.is_num(r.get(k)) for k in ("m", "cum_home", "cum_away"))]
+    if not satirlar and not any(not s.get("own_goal") for s in sutlar):
         return {}
     out = {}
     for side in ("home", "away"):
+        def pay(dk, kendi):
+            return sum(float(s["xg"]) for s in sutlar if s["team"] == side and bool(s.get("own_goal")) == kendi and s["minute"] <= dk)
+
+        noktalar = [(r["m"], r["cum_" + side] - pay(r["m"], True)) for r in satirlar] or \
+                   [(m, pay(m, False)) for m in sorted({s["minute"] for s in sutlar})]
         toplam, seri = 0.0, [[0, 0]]
-        for s in shots:
-            if s.get("team") == side and mv_val.is_num(s.get("xg")) and mv_val.is_num(s.get("minute")):
-                toplam += float(s["xg"])
-                seri.append([int(s["minute"]), round(toplam, 2)])
-        seri.append([max(90, seri[-1][0]), round(toplam, 2)])
+        for m, deger in noktalar:
+            if round(deger, 2) > toplam:
+                toplam = round(deger, 2)
+                seri.append([int(m), toplam])
+        seri.append([max(90, seri[-1][0]), toplam])
         out[side] = seri
         out["total_" + side] = round(toplam, 2)
     out["max"] = max(out["total_home"], out["total_away"])
@@ -633,6 +686,12 @@ def convert_bzzoiro_to_mac_verisi(bundle):
 
     kickoff = str(ev.get("event_date") or ev.get("kickoff") or ev.get("date") or "")
     match_date = kickoff[:10] if len(kickoff) >= 10 else ""
+    # 3D tekrarın ışığı için: başlama saati (UTC), ikinci yarının başlaması, hava (hava.py okur). Kaynakta yoksa null kalır.
+    kickoff_utc = kickoff.replace("+00:00", "Z") if len(kickoff) >= 16 else None
+    ikinci_yari = str(ev.get("period_started_at") or "") or None
+    if str(ev.get("period") or "").upper() not in ("FT", "2H", "2ND_HALF"):  # uzatma ya da penaltı saati ikinci yarı sanılmasın
+        ikinci_yari = None
+    hava = ev.get("weather") if isinstance(ev.get("weather"), dict) and ev["weather"].get("code") else None
     tr_date = f"{match_date[8:10]}.{match_date[5:7]}.{match_date[0:4]}" if len(match_date) == 10 else match_date
 
     league_obj = ev.get("league") if isinstance(ev.get("league"), dict) else {"name": ev.get("league") or LIG_ADLARI.get(ev.get("league_id"))}
@@ -666,6 +725,18 @@ def convert_bzzoiro_to_mac_verisi(bundle):
 
     pstats_map = build_player_stats_map(pstats_raw)
 
+    # Oyuncu kimligi -> tahtadaki ad (kisa ad) ve forma numarasi. Ayni takimda iki oyuncunun kisa adi ayniysa
+    # tam adlari yazilir: olaylar, sutlar ve pullar adla eslesir, ikisi karismasin.
+    adlar, numaralar = {}, {}
+    for side in ("home", "away"):
+        side_raw = (lineups_raw.get(side) or {}) if isinstance(lineups_raw, dict) else {}
+        kadro = [p for p in (side_raw.get("players") or []) + (side_raw.get("substitutes") or [])
+                 if isinstance(p, dict) and p.get("id") is not None]
+        kisa = [p.get("short_name") or p.get("name") for p in kadro]
+        for p, ad in zip(kadro, kisa):
+            adlar[str(p["id"])] = (p.get("name") or ad) if kisa.count(ad) > 1 else ad
+            numaralar[str(p["id"])] = p.get("jersey_number")
+
     # Kadrolar
     lineups_out = {"home": [], "away": []}
     for side, fm_name in (("home", h_fm), ("away", a_fm)):
@@ -681,8 +752,8 @@ def convert_bzzoiro_to_mac_verisi(bundle):
             is_sub = p.get("substitute") is True or p.get("starter") is False
             p_inner = p.get("player") if isinstance(p.get("player"), dict) else p
             # olaylar (incidents) kisa adla gelir; kadro da kisa adla yazilir ki eslessin
-            pname = p_inner.get("short_name") or p_inner.get("name") or p.get("name") or f"Oyuncu {idx + 1}"
             raw_pid = p_inner.get("id") or p.get("player_id")
+            pname = adlar.get(str(raw_pid)) or p_inner.get("short_name") or p_inner.get("name") or p.get("name") or f"Oyuncu {idx + 1}"
             jersey = p.get("shirt_number", p.get("jersey_number", p.get("jersey", p.get("number"))))
             if is_sub and pstats_map and not (pstats_map.get(str(raw_pid)) or pstats_map.get(slugify(pname))):
                 continue
@@ -715,18 +786,31 @@ def convert_bzzoiro_to_mac_verisi(bundle):
 
     # Takim istatistikleri ve sutlar
     team_stats = extract_team_stats(stats_raw)
-    adlar, numaralar = {}, {}
-    for side in ("home", "away"):
-        side_raw = (lineups_raw.get(side) or {}) if isinstance(lineups_raw, dict) else {}
-        for p in (side_raw.get("players") or []) + (side_raw.get("substitutes") or []):
-            if isinstance(p, dict) and p.get("id") is not None:
-                adlar[str(p["id"])] = p.get("short_name") or p.get("name")
-                numaralar[str(p["id"])] = p.get("jersey_number")
     shots_out = extract_shots(stats_raw, flip_x=True, adlar=adlar)
 
     # Olaylar (/incidents/)
     events_out = []
     inc_list = incidents_raw if isinstance(incidents_raw, list) else incidents_raw.get("results") or incidents_raw.get("incidents") or []
+    # BSD olaylari sondan basa verir. Bastan sona cevrilir: ayni dakikadakiler (gol, ardindan sevinc karti;
+    # degisiklik, ardindan gol) gercek sirasinda kalsin.
+    dakikalar = [i["minute"] for i in inc_list if isinstance(i, dict) and mv_val.is_num(i.get("minute"))]
+    if dakikalar and dakikalar[0] > dakikalar[-1]:
+        inc_list = inc_list[::-1]
+    # Kaynak ayni oyuncuyu olaylarda baska adla yazabiliyor (kadroda "Ruan", golde "R. Pereira Duarte").
+    # Kimligi kadrodaysa kadrodaki ad kullanilir; yoksa gol, degisiklik ve kadro eslesmez. Asistte kimlik
+    # gelmedigi icin obur kayitlardan cikarilan ad karsiligi kullanilir.
+    takma = {}
+    for inc in inc_list:
+        if isinstance(inc, dict):
+            for ad, pid in [(person(inc, f), inc.get(f + "_id")) for f in ("player", "player_in", "player_out")] + \
+                           [(h.get("player"), h.get("pid")) for h in inc.get("sequence") or [] if isinstance(h, dict)]:
+                if ad and str(pid) in adlar and ad not in adlar.values():
+                    takma[ad] = adlar[str(pid)]
+
+    def kisi(inc, field):
+        ad = person(inc, field)
+        return adlar.get(str(inc.get(field + "_id"))) or takma.get(ad, ad)
+
     for inc in inc_list:
         if not isinstance(inc, dict):
             continue
@@ -744,14 +828,15 @@ def convert_bzzoiro_to_mac_verisi(bundle):
             "added": inc.get("added_time", inc.get("added")),
             "type": itype,
             "team": side,
-            "player": person(inc,"player") or person(inc,"player_in"),
-            "out": person(inc,"player_out") or person(inc,"out"),
+            "player": kisi(inc,"player") or kisi(inc,"player_in"),
+            "out": kisi(inc,"player_out") or kisi(inc,"out"),
             "number": inc.get("number") or (numaralar.get(str(inc.get("player_in_id"))) if itype == "substitution" else None),
-            "assist": person(inc,"assist"),
+            "assist": kisi(inc,"assist"),
             "detail": olay_ayrinti(itype, inc),
+            **({"sequence": gol_zinciri(inc, side, adlar)} if itype == "goal" and inc.get("sequence") else {}),
         })
 
-    # BSD olaylari sondan basa verir; ayni dakikadakilerin kaynak sirasi korunarak dakikaya gore dizilir
+    # Dakikaya gore dizilir; ayni dakikadakiler yukaridaki sirasinda kalir
     events_out.sort(key=lambda e: (e["minute"] if mv_val.is_num(e["minute"]) else 999,
                                    e["added"] if mv_val.is_num(e["added"]) else 0))
 
@@ -774,6 +859,9 @@ def convert_bzzoiro_to_mac_verisi(bundle):
             "season": season_obj.get("name"),
             "round": str(ev.get("round_number") or ev.get("round") or "") or None,
             "date": match_date,
+            "kickoff_utc": kickoff_utc,
+            "second_half_utc": ikinci_yari,
+            "weather": {"description": hava.get("description"), "temperature_c": hava.get("temperature_c")} if hava else None,
             "venue": venue_obj.get("name"),
             "referee": ref_obj.get("name"),
             "score": {
@@ -819,7 +907,7 @@ def convert_bzzoiro_to_mac_verisi(bundle):
         "shots": shots_out,
         "events": events_out,
         "momentum": stats_raw.get("momentum") or [],
-        "xgflow": stats_raw.get("xgflow") or xg_akisi(shots_out),
+        "xgflow": stats_raw.get("xgflow") or xg_akisi(shots_out, stats_raw.get("xg_per_minute")),
         "highlights": {
             "featured_player": None,
             "waffle_stat": None,

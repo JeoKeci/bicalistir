@@ -3,13 +3,15 @@
 # sabitli surumlerin 3.11-3.14 icin Windows, macOS (arm64) ve Linux tekerleri PyPI'da var.
 #
 # Notlar:
-# - faster-whisper yalniz ses_coz.py (ses -> kelime zamanli transkript) icin gerekir.
-# - Pillow yalniz render_al.py --snapshots kontakt sayfa olusturma icin gerekir.
+# - faster-whisper yalniz ses_coz.py (ses -> kelime zamanli transkript) ve canli odada mikrofon icin gerekir.
+# - Pillow ve numpy: macin karesinden 3D (kare3d.py, sahne3d.py), 3D tekrar, saha sesi, canli oda, kontrol gorselleri.
+#   numpy 2.5.5 ile denendi; aralik, Python 3.11'e de kurulabilsin diye genis birakildi.
 # - Sessiz / yazili senaryo dogrulama ve derleme (senaryo_dogrula.py, derle.py)
 #   yalniz Python standart kutuphanesiyle calisir.
 
 faster-whisper==1.2.1
 Pillow==13.0.0
+numpy>=2.0,<3
 
 # faster-whisper'in denenen temel alt bagimliliklari
 ctranslate2==4.9.1

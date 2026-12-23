@@ -29,6 +29,9 @@
     "season": "2026/27",
     "round": "15. Hafta",
     "date": "2026-12-13",
+    "kickoff_utc": "2026-12-13T16:00:00Z",
+    "second_half_utc": "2026-12-13T17:03:10Z",
+    "weather": { "description": "cloudy", "temperature_c": 12 },
     "venue": "Stadyum Adı",
     "referee": null,
     "score": { "home": 2, "away": 1, "ht_home": 1, "ht_away": 0 }
@@ -140,6 +143,13 @@
 
 ## 3. Alan Kuralları
 
+### 3.0 `match`: saat ve hava (isteğe bağlı)
+3D gol tekrarı ışığını bu üç alandan alır (`hava.py`). Güneş, ev sahibinin şehrine göre hesaplanır; şehir takım adından ya da ligden bulunur. Saat ya da şehir bilinmiyorsa gece maçı kurulur.
+- `kickoff_utc`: başlama saati, UTC (`2026-12-13T16:00:00Z`). Golün dakikası buna eklenir, güneşin yüksekliği hesaplanır.
+- `second_half_utc`: ikinci yarının başlama saati. Yoksa başlamadan 62 dakika sonrası alınır.
+- `weather`: `description` İngilizce tek söz (`clear`, `partly cloudy`, `cloudy`, `rain` …), `temperature_c` derece. Bilinmiyorsa `null`.
+- `--isik` ve `--hava` seçenekleri bu alanların yerine geçer.
+
 ### 3.1 `source` ve Alan Bazlı `kaynak`
 - `source.citation` zorunludur; ekrandaki her veri kartının altındaki `Kaynak: ...` satırını besler.
 - Kullanıcı eksik bir alanı başka bir kaynaktan elle doldurduysa, o nesnenin içine ayrı `"kaynak": "..."` yazılabilir (ör. `"team_stats.possession.kaynak": "TFF / Yayıncı özeti, 13.12.2026"`). Kart üreticisi önce alanın kendi `kaynak` değerini, yoksa `source.citation` değerini yazar.
@@ -147,7 +157,7 @@
 
 ### 3.2 `teams` ve Forma Deseni
 - Kulüp logosu ve oyuncu fotoğrafı kullanılmaz; `color`, `color2` ve `pattern` (`solid`, `stripes`, `hoops`, `halves`, `sash`) yeterlidir.
-- `formation` `templates/formations.json` içindeki 12 hazır dizilişten biri olmalıdır (`4-3-3`, `4-2-3-1`, `3-5-2`, `3-4-3`, `3-2-5`, `4-4-2`, `4-1-4-1`, `5-4-1`, `5-3-2`, `4-2-4`, `4-3-2-1`, `3-4-2-1`).
+- `formation` `templates/formations.json` içindeki 14 hazır dizilişten biri olmalıdır (`4-3-3`, `4-2-3-1`, `3-5-2`, `3-4-3`, `3-2-5`, `4-4-2`, `4-1-4-1`, `5-4-1`, `5-3-2`, `4-2-4`, `4-3-2-1`, `3-4-2-1`, `3-4-1-2`, `4-4-1-1`).
 - *Bzzoiro dönüşümü:* Renkler o maçta giyilen formadan gelir (`/metadata/` → `jerseys.<taraf>.player`: `base`, `stripes`). Zemin rengi koyu temada görünmeyecek kadar koyuysa (bordo, lacivert) ve şerit rengi belirgin açıksa ikisi yer değiştirir, çünkü `color` çubuklarda ve yazılarda kullanılır. Forma bilgisi yoksa takım adına göre hazır palet kullanılır.
 
 ### 3.3 `lineups` ve `avg_pos`
@@ -164,6 +174,8 @@
 - `result`: `"goal"` | `"saved"` | `"blocked"` | `"off"` (DSL `shot_map` ile birebir aynı).
 - `xg`: `0.0`–`1.0` arası sayı (yoksa `null`).
 - `pos`: `[u, v]`, `u` değeri `50–100` (şutu atan takım sağa hücum eder).
+- `own_goal`: yalnız kendi kalesine golde `true` (bkz. §3.7).
+- `situation`: atağın türü. 3D tekrar dizilişi buna göre kurar: `penalty`, `corner`, `free-kick`, `set-piece`, `throw-in-set-piece`; öbür değerler akan oyundur.
 
 ### 3.5 `highlights` (İsteğe Bağlı Otomatik Kart Seçimi)
 Boş (`null`) bırakılırsa `mac_senaryo_uret.py` mevcut veriden en anlamlı kartı kendisi seçer:
@@ -187,6 +199,27 @@ Adaptör veya doğrulayıcı boş/eksik kalan her alanı şu biçimde listeler:
 - `onem`: `"zorunlu"` (takım adları, skor, kaynak satırı gibi; olmadan video kurulamaz) veya `"istege_bagli"` (xG, şut haritası, ortalama pozisyon, pas isabeti gibi; kullanıcı isterse elle girer, isterse geçer).
 - **Ajan kuralı (`SKILL.md`):** `eksik_alanlar` boş değilse ajan kullanıcıya tek kısa listede sorar, asla sayı uydurmaz.
 - **Terminal kuralı:** `python scripts/mac_verisi_dogrula.py <dosya> --tamamla` eksik alanları terminalde sırayla sorup JSON'a yazar.
+
+### 3.7 `events`: goller ve pas zinciri
+- **Golün takımı** skoru alan taraftır.
+- **Kendi kalesine gol:** `detail: "own goal"` (BSD `owngoal` yazar, ikisi de okunur). `team` golün yazıldığı takım, `player` topu kendi kalesine gönderen oyuncudur. Şut kaydı varsa `own_goal: true` taşır. Bu goller takımın şut ve xG toplamına girmez, şut haritasında çizilmez; kaynak da böyle sayar.
+- **Aynı dakikadaki olaylar** oluş sırasıyla yazılır: önce gol, sonra golcünün sevinç kartı. 3D tekrar, golle aynı dakikadaki değişikliğin ya da kırmızı kartın golden önce mi olduğunu bu sıradan anlar. Bzzoiro listesi sondan başa gelir; adaptör onu çevirir.
+- **Dakika farkı:** kaynağın olay listesi ile şut haritası aynı golü bir dakika farkla yazabiliyor (79 ve 80). Betikler bir dakikalık farkı aynı gol sayar ve ekrana olay listesindeki dakikayı yazar.
+- **Pas zinciri (`sequence`, isteğe bağlı):** golden önceki top temasları, sırayla. 3D tekrar atağı buradan başlatır.
+
+  ```json
+  "sequence": [
+    { "event": "pass", "player": "Mert", "from": [61.0, 40.0], "to": [78.5, 18.0] },
+    { "event": "cross", "player": "Kerem", "from": [90.0, 12.0], "to": [93.0, 46.0], "assist": true },
+    { "event": "goal", "player": "Demir", "from": [93.0, 46.0], "keeper": [98.6, 49.0] }
+  ]
+  ```
+  - Konumlar golü yazdıran takımın yönündedir (`u = 100` hedef kale), şut haritasıyla aynı.
+  - `event`: `pass`, `cross`, `throw-in`, `ball-movement`, `ball-touch`, `save`, `miss`, `post`, `tackle`, `interception`, `clearance`, `goal`. Son halka golün kendisidir.
+  - `to`: topun vardığı yer. `keeper`: şut anında savunan kalecinin yeri, yalnız `goal` halkasında.
+  - `player`, `lineups` içindeki adla aynı yazılır.
+  - *Bzzoiro dönüşümü:* `incidents[].sequence` alanından gelir. Kaynak her golü ev sahibi soldan sağa hücum eder gibi yazar; adaptör golü yazdıran takımın yönüne çevirir.
+  - Bilinmeyen halka ya da konum yazılmaz. Alan hiç yoksa topun geldiği yer temsilidir.
 
 
 ## v1.5

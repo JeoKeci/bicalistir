@@ -1,4 +1,4 @@
-# v1.6 · Kırılma anı bulucu
+# Kırılma anı bulucu
 
 `scripts/kirilma_ani.py`, maç dosyasından (`mac_verisi.json`) maçın kırılma anı için 2-3 aday çıkarır. Her adayın nedenleri dosyadaki alanlardan gelir. Son kararı kullanıcı verir.
 
@@ -13,7 +13,7 @@ Bulucu yalnız dört alanı okur:
 - `events`: goller ve asistler, kartlar, oyuncu değişiklikleri, VAR, kaçan penaltı. Zorunludur; yoksa bulucu durur.
 - `momentum`: dakika dakika seri. Pozitif değer ev sahibi, negatif değer deplasman lehine.
 - `xgflow`: iki takımın birikimli xG akışı.
-- `shots`: golün şutu (xG, konum, kale izdüşümü).
+- `shots`: golün şutu (xG, konum, kale izdüşümü). Olay listesiyle bir dakikalık fark kabul edilir.
 
 `momentum` ya da `xgflow` eksikse o ölçü atlanır ve `uyarilar` listesinde yazar.
 
@@ -32,6 +32,8 @@ Sıralama puanı üç parçadan oluşur:
 - **xG:** iki takım arasındaki xG farkının pencereden pencereye değişimi.
 
 Puan ve ortalamalar hesaplanmış sayılardır. Yalnız sıralamada kullanılır, ekrana konmaz.
+
+**Kendi kalesine gol** skoru değiştirdiği için aday olur ve "kendi kalesine gol (oyuncu)" diye yazılır. Şutunun xG'si neden olarak yazılmaz; kaynak bu golü takımın xG'sine katmaz.
 
 ## Çıktı (`kirilma_adaylari.json`)
 
@@ -56,5 +58,5 @@ Puan ve ortalamalar hesaplanmış sayılardır. Yalnız sıralamada kullanılır
 | Birikimli xG akışının değerleri (`xgflow`) | |
 
 - Momentum nedeni ekrana sayı olarak konmaz. Yerine kaynağın dakika dakika momentum grafiği gösterilebilir (`yayin.md`, `chart: "momentum"`).
-- xG satırları, birikimli akışın o dakikadaki değeridir. Kaynaktaki `[dakika, değer]` çiftleri nedenin `degerler` alanında durur, kontrol için oradan bakılır.
+- xG satırları, birikimli akışın o dakikadaki değeridir. Maç dosyasındaki `[dakika, değer]` çiftleri nedenin `degerler` alanında durur, kontrol için oradan bakılır.
 - Dosyada olmayan bir şey neden olarak yazılmaz: taktik değişikliği, sakatlık, VAR incelemesinin sonucu gibi.

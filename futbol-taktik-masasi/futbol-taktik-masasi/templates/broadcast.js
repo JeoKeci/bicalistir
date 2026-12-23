@@ -101,7 +101,7 @@ window.MatchBroadcast = class {
       g+='<path d="M'+x+' 25V350" stroke="'+col+'" opacity=".7" stroke-dasharray="5 6"/><circle cx="'+x+'" cy="'+(a.team==="home"?20:342)+'" r="9" fill="'+col+'"/>';
     }
     this.graph.innerHTML='<small>MAÇ AKIŞI　 /　 '+(isX?"ŞUT VERİSİ":"BASKI")+'</small><h2>'+(isX?"Birikimli gol beklentisi":"Hücum momentumu")+'</h2><svg viewBox="0 0 1200 410">'+g+'</g></svg><footer>'+
-      ["home","away"].map((side,i)=>'<strong style="color:'+colors[i]+'">'+this.esc(this.e.teams[side].name)+(isX&&p===1?"　"+flow[side].at(-1)[1].toFixed(2).replace(".",","):"")+'</strong>').join("")+'</footer>';
+      ["home","away"].map((side,i)=>'<strong style="color:'+colors[i]+'">'+this.esc(this.e.teams[side].name)+(isX&&p===1?"　"+(f.xg_toplam?f.xg_toplam[side]:flow[side].at(-1)[1]).toFixed(2).replace(".",","):"")+'</strong>').join("")+'</footer>';
   }
   annotate(a,t,time) {
     const e=this.e,C=e.compiled,col=a.color||"#d4ff2a";

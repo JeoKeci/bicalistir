@@ -323,8 +323,8 @@ def whisper_model_klasoru(baglam=None, secim=None, zorunlu=True):
             "HATA: Yerel faster-whisper modeli bulunamadi (klasorde model.bin yok).\n"
             f"  Denenen konumlar:\n    - {denenen}\n"
             "  Cozum:\n"
-            "    1. README.md'deki adimla faster-whisper-large-v3-turbo (onerilen) veya "
-            "faster-whisper-small modelini indirin,\n"
+            "    1. README.md, Adim 4'teki komutla faster-whisper-small modelini indirin (484 MB; "
+            "konusmadan tahta icin faster-whisper-large-v3-turbo daha dogru yazar),\n"
             "    2. ayarlar.json icinde \"whisper_model\" veya \"modeller_klasoru\" alanini gosterin,\n"
             "    3. Veya TAKTIK_WHISPER_MODEL ortam degiskeni ya da --model <klasor> kullanin."
         )
@@ -460,8 +460,10 @@ def kontrol_raporu(ayar_yolu=None):
 
     fw = _paket_surumu("faster-whisper")
     pil = _paket_surumu("Pillow")
-    print(f"faster-whisper: {('TAMAM (' + fw + ')') if fw else 'EKSIK (ses_coz.py icin: pip install -r requirements.txt)'}")
-    print(f"Pillow (PIL) : {('TAMAM (' + pil + ')') if pil else 'EKSIK (kontrol sayfasi icin: pip install -r requirements.txt)'}")
+    npy = _paket_surumu("numpy")
+    print(f"faster-whisper: {('TAMAM (' + fw + ')') if fw else 'EKSIK (canli odada mikrofon ve ses_coz.py icin: pip install -r requirements.txt)'}")
+    print(f"Pillow (PIL) : {('TAMAM (' + pil + ')') if pil else 'EKSIK (fotograftan 3D ve kontrol sayfasi icin: pip install -r requirements.txt)'}")
+    print(f"numpy        : {('TAMAM (' + npy + ')') if npy else 'EKSIK (fotograftan 3D ve canli oda icin: pip install -r requirements.txt)'}")
 
     ff = ffmpeg_yolu(baglam, zorunlu=False)
     fp = ffprobe_yolu(baglam, zorunlu=False)
@@ -474,8 +476,10 @@ def kontrol_raporu(ayar_yolu=None):
     if mdl:
         mb = (mdl / "model.bin").stat().st_size / (1024 * 1024)
         print(f"Whisper model: {mdl} ({mb:.0f} MB)")
+        if not whisper_model_klasoru(baglam, secim="small", zorunlu=False):
+            print("               Not: small modeli yok; canli oda bu modelle calisir ama gec cevap verir (README, Adim 4).")
     else:
-        print("Whisper model: EKSIK (ses_coz.py icin gerekli; yazili/sessiz senaryo icin sart degil)")
+        print("Whisper model: EKSIK (canli odada mikrofon ve ses_coz.py icin gerekli: README, Adim 4, small 484 MB)")
 
     hf = hyperframes_ayari(baglam, zorunlu=False)
     if hf:
@@ -493,22 +497,55 @@ def kontrol_raporu(ayar_yolu=None):
     if eksik_temel:
         print("SONUC: Temel kurulumda eksik var. Yukaridaki EKSIK satirlar icin README.md'ye bakin.")
         return 1
-    if not fw or not mdl or not pil:
-        print("SONUC: Tek komutlu yol (mac_videosu.py), derleme ve render hazir.")
-        if not fw or not mdl:
-            print("       Whisper yalniz ses_coz.py (konusmadan tahta) icin gerekir; mac_videosu.py icin gerekmez.")
-        if not pil:
-            print("       Pillow eksik: --snapshots / --kontrol kontakt sayfasi icin 'pip install -r requirements.txt'.")
+    if not fw or not mdl or not pil or not npy:
+        print("SONUC: KURULUM TAMAMLANMADI. Yukaridaki EKSIK satirlar:")
+        if not fw or not pil or not npy:
+            print("       Python paketi eksik: 'pip install -r requirements.txt' calistirin (README, Adim 1).")
+        if not mdl:
+            print("       Konusma modeli eksik: canli odada mikrofon calismaz, komutlar yalniz yazilir. README, Adim 4'teki small modelini indirin.")
+        print("       Yalniz mac videosu (mac_videosu.py) yapacaksaniz konusma modeli gerekmez.")
         return 0
     print("SONUC: Tum araclar ve paketler hazir.")
     return 0
+
+
+def kaydet(ayar_yolu=None):
+    """Kurulumun son adimi: bulunan yollari ~/.futbol-taktik-masasi/ icine tam yol olarak yazar.
+
+    Skill baska bir klasore kopyalaninca da Python, ffmpeg ve konusma modeli buradan bulunur.
+    Orada duran ayarlar (veri anahtari, marka, komut) korunur; hicbir ayarin degeri ekrana basilmaz.
+    """
+    baglam = yukle(ayar_yolu)
+    ev = Path.home() / ".futbol-taktik-masasi"
+    dosya = ev / "ayarlar.json"
+    dolu = lambda d: {k: v for k, v in d.items() if v not in ("", None, [])}  # noqa: E731
+    veri = {**dolu(baglam["veri"]), **dolu(yukle(dosya)["veri"] if dosya.is_file() else {})}
+    veri["python"] = Path(sys.executable).as_posix()
+    for ad, yol in (("ffmpeg", ffmpeg_yolu(baglam, zorunlu=False)), ("ffprobe", ffprobe_yolu(baglam, zorunlu=False))):
+        if yol:
+            veri[ad] = Path(yol).as_posix()
+    model = whisper_model_klasoru(baglam, secim="small", zorunlu=False) or whisper_model_klasoru(baglam, zorunlu=False)
+    if model:
+        veri["modeller_klasoru"] = model.parent.as_posix()
+    elif str(veri.get("modeller_klasoru", "")).startswith("."):
+        veri["modeller_klasoru"] = _yol_coz(veri["modeller_klasoru"], baglam["baz_dir"]).as_posix()
+    ev.mkdir(parents=True, exist_ok=True)
+    dosya.write_text(json.dumps(veri, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (ev / "python.txt").write_text(veri["python"] + "\n", encoding="utf-8")
+    print(f"Yollar kaydedildi: {dosya}")
+    if sys.prefix == sys.base_prefix:
+        print("UYARI: Bu Python sanal ortam degil. Komutu .venv icindeki Python ile calistirin (README, Adim 1).")
+    return str(dosya)
 
 
 def main():
     ap = argparse.ArgumentParser(description="Futbol Taktik Masasi ayar ve kurulum kontrol araci")
     ap.add_argument("--ayar", default=None, help="ayarlar.json dosya yolu")
     ap.add_argument("--kontrol", action="store_true", help="Tum arac ve paketlerin durumunu yazdir")
+    ap.add_argument("--kaydet", action="store_true", help="Bulunan yollari ~/.futbol-taktik-masasi/ icine yaz, sonra durumu yazdir")
     args = ap.parse_args()
+    if args.kaydet:
+        args.ayar = kaydet(args.ayar)
     sys.exit(kontrol_raporu(args.ayar))
 
 

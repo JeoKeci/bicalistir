@@ -1,4 +1,5 @@
 """Maç saati, yayın akışı ve kareden bağımsız tekrar için ortak model."""
+import re
 from math import isfinite
 
 SIDES = ("home","away")
@@ -7,8 +8,34 @@ KINDS = {"line":2, "offside":1, "lane":2, "shadow":2, "vision":2,
 def num(x):
     return type(x) in (int,float) and isfinite(x)
 
+# Olaylarda mutlak saniye tutan alanlar: araya süre girince hepsi birlikte kayar
+ZAMAN_ALANLARI = ("t","until","keep_arrow_until","ghost_until","trail_until")
+
 def clock(row):
     return row.get("minute") or 0, row.get("added") or 0
+
+def puller(data,side,kadar=None):
+    """{oyuncu adı: tahtadaki pulun id'si}, maçın sonunda ya da `kadar` (dakika, uzatma) anında.
+    broadcast.js ile aynı kural: giren oyuncu çıkanın pulunu alır, kırmızı kart görenin pulu kalkar."""
+    pul={p["name"]:p["id"] for p in (data.get("lineups") or {}).get(side) or []
+         if isinstance(p,dict) and p.get("starter",True) and p.get("name") and p.get("id")}
+    for e in sorted((e for e in data.get("events") or [] if isinstance(e,dict) and e.get("team")==side),key=clock):
+        if kadar is not None and clock(e)>kadar: break
+        if e.get("type")=="substitution" and e.get("player") and e.get("out") in pul:
+            pul[e["player"]]=pul.pop(e["out"])
+        elif e.get("type")=="card" and re.search("red|kırmızı",str(e.get("detail")),re.I):
+            pul.pop(e.get("player"),None)
+    return pul
+
+def kaydir(row,bas,sure):
+    for k in ZAMAN_ALANLARI:
+        if num(row.get(k)) and row[k]>=bas: row[k]=round(row[k]+sure,2)
+
+def takim_xg(data):
+    """Grafiğin altına yazılan takım toplamı: kartlardaki sayının aynısı. Kaynağın toplamı ile şut akışının sonu
+    farklı olabiliyor; ikisi birden yazılırsa aynı videoda iki ayrı xG görünür. Alan yoksa akışın sonu yazılır."""
+    xg=(data.get("team_stats") or {}).get("xg")
+    return {s:xg[s] for s in SIDES} if isinstance(xg,dict) and all(num(xg.get(s)) for s in SIDES) else None
 
 def make_feed(data):
     score=data["match"]["score"]
@@ -28,7 +55,7 @@ def make_feed(data):
             if sub: e["number"]=sub.get("number")
     return {"source":data["source"]["citation"],"items":rows,"score":score,
             "complete":valid,"momentum":data.get("momentum") or [],
-            "xgflow":data.get("xgflow") or {},"cues":[],"clips":[],"tools":[]}
+            "xgflow":data.get("xgflow") or {},"xg_toplam":takim_xg(data),"cues":[],"clips":[],"tools":[]}
 
 def integrate(scene,data):
     feed=scene["broadcast"]=make_feed(data)
@@ -51,29 +78,33 @@ def integrate(scene,data):
     for e in scene["events"]:
         if e["type"]=="data_card":
             feed["cues"].append({"t":e["t"],"final":True,"hidePlayers":True,"hideBall":True})
+        # Isı haritası ve balon sahada anlatılır: kartlarda gizlenen oyuncular geri gelir
+        elif e["type"] in ("heatmap","callout") and feed["cues"][-1]["t"]<e["t"]:
+            feed["cues"].append({"t":e["t"],"final":True,"hideBall":True})
     # Vuruşun ardından tahtayı aynı kaynak karelerinden tekrar oynat.
     shot=next((r for r in scene["events"] if r.get("id")=="sut_vurus"),None)
     if shot and markers and markers[0].get("_minute") is not None:
         zone=markers[0]
         # Vuruş ve tekrarda şutör sahada ve vuruş konumunun hemen gerisinde kalır.
         side="home" if shot["to"][0]>50 else "away"
-        chosen=next((s for s in data.get("shots",[]) if s.get("team")==side and s.get("minute")==zone["_minute"]
-                     and s.get("added")==zone.get("_added") and s.get("pos") and
-                     abs((s["pos"][0] if side=="home" else 100-s["pos"][0])-shot["from"][0])<.11),None)
-        player=next((p for e in teams if e.get("team")==side for p in e["players"]
-                     if chosen and p["label"]==chosen.get("player")),None)
-        if player:
+        # Sonradan giren golcü, yerine girdiği oyuncunun pulundadır; o dakikada pulda onun adı yazar
+        ids={p["id"] for e in teams if e.get("team")==side for p in e.get("players") or []}
+        pid=puller(data,side,(zone["_minute"],zone.get("_added") or 0)).get(zone.get("_player"))
+        pid=pid if pid in ids else None
+        start=round(shot["t"]+2.18,2)
+        if pid:
             center=shot["from"]
+            yer=next((r["to"] for r in reversed(scene["events"]) if r["type"]=="move_player" and r["player"]==pid),None)
             scene["events"].append({"type":"move_player","t":round(shot["t"]-.55,2),
-                                    "player":player["id"],"duration":.48,
+                                    "player":pid,"duration":.48,
                                     "to":[center[0]+(-2.7 if side=="home" else 2.7),center[1]]})
+            # Vuruştan sonra, kart açıkken ortalama konumuna döner; ısı haritasında yanlış yerde durmasın
+            if yer: scene["events"].append({"type":"move_player","t":round(start+1,2),"player":pid,"duration":.4,"to":yer})
             scene["events"].sort(key=lambda r:r["t"])
             for r in feed["cues"]:
-                if r.get("minute")==zone["_minute"] and r.get("compact"): r["names"]=[player["id"]]
-        start=round(shot["t"]+2.18,2)
+                if r.get("minute")==zone["_minute"] and r.get("compact"): r["names"]=[pid]
         delay=3.4
-        for r in scene["events"]:
-            if r["t"]>=start: r["t"]=round(r["t"]+delay,2)
+        for r in scene["events"]: kaydir(r,start,delay)
         for r in feed["cues"]:
             if r["t"]>=start or (r.get("final") and r["t"]>shot["t"]):
                 r["t"]=round(r["t"]+delay,2)
@@ -83,7 +114,7 @@ def integrate(scene,data):
           {"t":start+1.2,"until":start+delay,"at":shot["t"]+.09,"rate":.5}]
         for off,tag in ((0,"DURDUR · ŞUT AÇISI"),(1.2,"TEKRAR · AĞIR ÇEKİM")):
             feed["cues"].append({"t":start+off,"minute":zone["_minute"],"added":zone.get("_added"),
-                                 "tag":tag,"text":"Temsili yerleşim","compact":True,"names":[player["id"]] if player else []})
+                                 "tag":tag,"text":"Temsili yerleşim","compact":True,"names":[pid] if pid else []})
         feed["tools"].append({"kind":"vision","t":start,"until":start+1.2,"refs":[shot["from"],shot["to"]],"width":4})
         dur+=delay
     t=round(dur-1.8,2)

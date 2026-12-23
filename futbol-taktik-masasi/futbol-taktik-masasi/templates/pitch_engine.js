@@ -1382,6 +1382,19 @@
       return this.project(lu, lv, 0);
     }
 
+    // "GOL!" rozetinin yeri (p: 0-1 ilerleme). Cizim ve ad yerlesimi ayni kutuyu kullanir; ad rozetin altinda kalmaz.
+    _burstBadge(b, p) {
+      const pt = this.project(b.pos[0], b.pos[1], this.theme === "isometric-25d" ? 3.5 : 0);
+      const cr = this._clipRect, tw = Math.max(106, String(b.label).length * 18 + 38), bh = 44;
+      const rawX = pt.x + (b.pos[0] > 86 && !this.isVertical ? -68 : 0);
+      const rawY = pt.y - 84 * pt.scale + lerp(12, -10, easeOutCubic(p));
+      return {
+        tw, bh,
+        x: clamp(rawX, cr.x + tw / 2 + 16, cr.x + cr.w - tw / 2 - 16),
+        y: clamp(rawY, cr.y + bh / 2 + 16, cr.y + cr.h - bh / 2 - 16)
+      };
+    }
+
     // Vurgu balonu geometrisi; off verilirse (yerlesimden gelen) yazarin offset'i yerine o kullanilir
     _calloutGeom(cl, t, off) {
       const C = this.compiled;
@@ -1564,6 +1577,11 @@
         const e = easeOutCubic((tb - ball.t) / Math.max(0.05, ball.tEnd - ball.t));
         const bp = this.project(lerp(ball.from[0], ball.to[0], e), lerp(ball.from[1], ball.to[1], e), 0);
         boxes.push(rectAround(bp.x, bp.y, 22 * bp.scale, 22 * bp.scale));
+      }
+      for (const b of C.bursts || []) {
+        if (!b.label || tb < b.t - LABEL_BUCKET || tb > b.t + b.duration) continue;
+        const r = this._burstBadge(b, 0.2);
+        boxes.push(rectAround(r.x, r.y, r.tw + 6, r.bh + 24));
       }
 
       // discW: pul ortmenin agirligi. Balon ve ok/baglanti yazilari opak ve buyuk oldugu icin bir oyuncuyu
@@ -2823,13 +2841,7 @@
           const op = Math.min(1, age / 0.12) * fout;
           if (op > 0.01) {
             const lbl = String(b.label);
-            const tw = Math.max(106, lbl.length * 18 + 38);
-            const bh = 44;
-            const cr = this._clipRect;
-            const rawX = pt.x + (b.pos[0] > 86 && !this.isVertical ? -68 : 0);
-            const rawY = pt.y - 84 * pt.scale + lerp(12, -10, easeOutCubic(p));
-            const bx = clamp(rawX, cr.x + tw / 2 + 16, cr.x + cr.w - tw / 2 - 16);
-            const by = clamp(rawY, cr.y + bh / 2 + 16, cr.y + cr.h - bh / 2 - 16);
+            const { x: bx, y: by, tw, bh } = this._burstBadge(b, p);
             const bg = svgEl("g", {
               opacity: op.toFixed(3),
               transform: `translate(${bx.toFixed(1)}, ${by.toFixed(1)}) scale(${fin.toFixed(3)})`

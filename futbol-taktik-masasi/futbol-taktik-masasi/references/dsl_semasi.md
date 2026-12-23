@@ -34,7 +34,7 @@ Tüm koordinatlar **`0` ile `100` arasında normalize tek bir kanonik uzayda** y
   "meta": {
     "title": "Fenerbahçe – Trabzonspor: Sağ Koridor Şifresi",
     "eyebrow": "TAKTİK MASASI · CANLI ANALİZ",
-    "brand": "Bi' Çalıştır",
+    "brand": "Taktik Masası",
     "duration": 38.0,
     "aspect": "16:9",
     "theme": "dark-cockpit",
@@ -383,7 +383,7 @@ Etiketlerin yeri senaryoda verilmez. Motor her 0,4 sn'de yeniden yerleştirir. S
 - Seçilen yer kadraj kenarından taşıyorsa etiket içeri itilir; yazı kenarda kesilmez.
 
 **Yerleşim sırası:**
-1. Alan etiketleri sabittir.
+1. Alan etiketleri ve gol rozeti (`goal_label`, `fx_burst` yazısı) sabittir; öbür yazılar onlardan kaçar.
 2. Vurgu balonları yazarın `offset`'inde durur; bir oyuncuyu örtecekse kayar.
 3. Ok etiketleri okun 5 noktası × iki yan arasından seçilir. Koşan oyuncunun son konumu sayılır, böylece etiket koşu sırasında oyuncudan kaçmaz.
 4. Bağlantı (üçgen) etiketleri ağırlık merkezi ya da çevresine konur.

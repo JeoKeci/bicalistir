@@ -26,6 +26,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
 from mac_senaryo_uret import fmt_tr  # noqa: E402
+from mac_verisi_dogrula import golun_sutu, kendi_kalesine  # noqa: E402
 
 GOL_KUME_DK = 3        # aradaki fark en cok bu kadar olan art arda goller tek aday
 DEGISIKLIK_KUME_DK = 5  # oyuncu degisiklikleri icin ayni kural
@@ -42,9 +43,8 @@ def is_num(x):
 
 
 def an(ev):
-    """Olayin dakika eksenindeki yeri. Uzatma dakikasi bir sonraki tam dakikadan once kalir (45+2 -> 45,5)."""
-    m = float(ev.get("minute") or 0)
-    return m + 0.5 if ev.get("added") else m
+    """Olayin dakika eksenindeki yeri. Uzatma dakikasi bir sonraki tam dakikadan once kalir (45+2 -> 45,02)."""
+    return float(ev.get("minute") or 0) + min(ev.get("added") or 0, 99) / 100
 
 
 def dk_yaz(ev):
@@ -180,12 +180,14 @@ class Mac:
 
     # --- sut ---
     def golun_sutu(self, ev):
-        aday = [s for s in self.shots if s.get("result") == "goal" and s.get("team") == ev.get("team")
-                and s.get("minute") == ev.get("minute")]
-        ayni = [s for s in aday if s.get("player") == ev.get("player")]
-        if ayni:
-            return ayni[0]
-        return aday[0] if len(aday) == 1 else None
+        return golun_sutu(self.data, ev)
+
+
+def gol_adi(mac, e, asist=False):
+    """"M. Salah golü" ya da "kendi kalesine gol (M. Škriniar)"; ikincisinde oyuncu golü yiyen takımdandır."""
+    if kendi_kalesine(e):
+        return "kendi kalesine gol" + (f" ({e['player']})" if e.get("player") else "")
+    return f"{e.get('player') or mac.ad[e['team']]} golü" + (f", asist {e['assist']}" if asist and e.get("assist") else "")
 
 
 def kumele(olaylar, esik):
@@ -225,9 +227,8 @@ def olcum_ve_puan(mac, a):
     # 1) olaylar (events)
     for g in golcu_olaylar:
         e = g["olay"]
-        asist = f", asist {e['assist']}" if e.get("assist") else ""
         a["nedenler"].append(neden(
-            f"{dk_yaz(e)} {e.get('player') or mac.ad[e['team']]} golü{asist}: skor {ayrilma(g['once'])} {yonelme(g['sonra'])}.",
+            f"{dk_yaz(e)} {gol_adi(mac, e, asist=True)}: skor {ayrilma(g['once'])} {yonelme(g['sonra'])}.",
             "events", True))
         once_d, sonra_d = mac.durum(g["once"]), mac.durum(g["sonra"])
         if once_d != sonra_d:
@@ -248,7 +249,9 @@ def olcum_ve_puan(mac, a):
                 metin = f"{kaz} bu golle öne geçti."
             a["nedenler"].append(neden(metin, "events", True))
         sut = mac.golun_sutu(e)
-        if sut and is_num(sut.get("xg")):
+        if sut and kendi_kalesine(e):
+            g["sut"] = sut  # kaynak kendi kalesine golün xG'sini takıma saymaz; neden olarak yazılmaz
+        elif sut and is_num(sut.get("xg")):
             a["nedenler"].append(neden(f"{dk_yaz(e)} golünün şutu: xG {fmt_tr(sut['xg'], 2)}.", "shots", True))
             g["sut"] = sut
     if len(golcu_olaylar) > 1 and any(an(g["olay"]) <= 45.5 for g in golcu_olaylar) \
@@ -279,10 +282,10 @@ def olcum_ve_puan(mac, a):
             for g in sonraki:
                 e = g["olay"]
                 a["nedenler"].append(neden(
-                    f"Sonraki {p} dakikada {dk_yaz(e)} {e.get('player') or mac.ad[e['team']]} golü geldi "
+                    f"Sonraki {p} dakikada {dk_yaz(e)} {gol_adi(mac, e)} geldi "
                     f"({skor_yaz(g['sonra'])}).", "events", True))
         else:
-            a["nedenler"].append(neden(f"Sonraki {p} dakikada gol olmadı; skor {skor_yaz(mac.skor_an(t1 + 0.01))} kaldı.",
+            a["nedenler"].append(neden(f"Sonraki {p} dakikada gol olmadı; skor {skor_yaz(mac.skor_an(t1 + 0.005))} kaldı.",
                                        "events", True))
 
     # 2) momentum
@@ -329,7 +332,7 @@ def olcum_ve_puan(mac, a):
             "xgflow", True,
             degerler={"once": {"dakika": d0, "home": [hm0, h0], "away": [am0, a0]},
                       "sonra": {"dakika": d1 if not mac_sonu else "maç sonu", "home": [hm1, h1], "away": [am1, a1]},
-                      "not": "[dakika, değer] çiftleri kaynaktaki xgflow kayıtlarıdır."}))
+                      "not": "[dakika, değer] çiftleri maç dosyasındaki xgflow kayıtlarıdır."}))
         a["_xg_kart"] = {"d0": d0, "d1": d1, "mac_sonu": mac_sonu, "once": (h0, a0), "sonra": (h1, a1)}
 
     a["olcum"] = {
@@ -358,7 +361,8 @@ def baslik(mac, a):
         return f"{SAYI_ADI.get(len(goller), len(goller))} golle {ayrilma(goller[0]['once'])} {yonelme(goller[-1]['sonra'])}"
     if a["tur"] == "gol":
         g = goller[0]
-        return f"{g['olay'].get('player') or mac.ad[g['olay']['team']]} golü: {ayrilma(g['once'])} {yonelme(g['sonra'])}"
+        ad = gol_adi(mac, g["olay"])
+        return f"{ad[0].upper() + ad[1:]}: {ayrilma(g['once'])} {yonelme(g['sonra'])}"
     if a["tur"] == "degisiklik":
         takimlar = []
         for e in a["olaylar"]:

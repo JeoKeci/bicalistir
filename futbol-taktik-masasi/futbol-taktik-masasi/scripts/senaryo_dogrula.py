@@ -313,6 +313,9 @@ def validate(data):
         for k in ("duration", "run_duration_sec", "arrow_draw_sec", "fade_in", "clear_duration", "burst_duration", "radius"):
             check_positive(ev, k, ctx, errors)
         check_enum(ev.get("team"), VALID_TEAMS, ctx, "team", errors)
+        for k in ("until", "ghost_until", "trail_until"):
+            if is_num(ev.get(k)) and ev[k] <= t:
+                warnings.append(f"{ctx}: {k} ({ev[k]}) baslangictan ({t}) sonra olmali; bu oge ekranda hic gorunmez.")
 
         oid = ev.get("id")
         if oid and etype in ("run_arrow", "highlight_zone", "pass_ball", "link_players", "callout", "heatmap"):

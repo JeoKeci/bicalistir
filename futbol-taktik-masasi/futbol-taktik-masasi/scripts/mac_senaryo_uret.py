@@ -22,6 +22,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 import mac_verisi_dogrula as mv_val  # noqa: E402
+from kaynak_bzzoiro import ayar  # noqa: E402
+from yayin import integrate, puller  # noqa: E402
 
 
 def fmt_tr(val, decimals=0):
@@ -50,16 +52,31 @@ def merge_sources(sources, base_citation):
 
 
 def choose_focus_team(data, pref="auto"):
+    """Kazanan takim. Beraberlikte daha cok sut atan, o da esitse xG'si yuksek olan, sonra ev sahibi."""
     if pref in ("home", "away"):
         return pref
-    shots = data.get("shots") or []
-    h_sh = sum(1 for s in shots if s.get("team") == "home")
-    a_sh = sum(1 for s in shots if s.get("team") == "away")
-    if h_sh != a_sh:
-        return "home" if h_sh > a_sh else "away"
+    tstats = data.get("team_stats") or {}
+
+    def toplam(alan):
+        obj = tstats.get(alan) if isinstance(tstats.get(alan), dict) else {}
+        if mv_val.is_num(obj.get("home")) and mv_val.is_num(obj.get("away")):
+            return obj["home"], obj["away"]
+        sutlar = mv_val.takim_sutlari(data)
+        return tuple(sum(1 if alan == "shots" else (s.get("xg") or 0) for s in sutlar if s.get("team") == side)
+                     for side in ("home", "away"))
+
     score = (data.get("match") or {}).get("score") or {}
-    hs, as_ = score.get("home") or 0, score.get("away") or 0
-    return "home" if hs >= as_ else "away"
+    for h, a in ((score.get("home") or 0, score.get("away") or 0), toplam("shots"), toplam("xg")):
+        if h != a:
+            return "home" if h > a else "away"
+    return "home"
+
+
+def golun_olayi(data, s):
+    """Gol olan sutun olay kaydi. Kaynagin iki listesi dakikayi farkli yazabiliyor (90+3 / 90+2, 80 / 79);
+    ekrana olay kaydindaki dakika yazilir, cunku skor seridi ve 3D tekrar da onu kullanir."""
+    return next((e for e in data.get("events") or [] if isinstance(e, dict) and e.get("type") == "goal"
+                 and mv_val.golun_sutu(data, e) is s), None)
 
 
 def build_team_block(t_in, side):
@@ -144,8 +161,10 @@ def pick_featured_player(data, focus_team):
     best_score = -1.0
     sides = [target_team] if target_team in ("home", "away") else [focus_team, "away" if focus_team == "home" else "home"]
     for side in sides:
+        # Sonradan girenler de aday: 26 dakikada 3 gol atan yedek, 90 dakika oynayandan once gelir.
+        # Hic oynamayan yedegin istatistigi olmadigi icin asagida elenir.
         for p in lineups.get(side) or []:
-            if not isinstance(p, dict) or not p.get("starter", True):
+            if not isinstance(p, dict):
                 continue
             if target_id and p.get("id") != target_id:
                 continue
@@ -246,7 +265,8 @@ def pick_big_number_card(data, focus_team, base_citation):
         if isinstance(sh, dict) and mv_val.is_num(sh.get(focus_team)):
             sub_parts.append(f"{int(sh[focus_team])} şut")
         if mv_val.is_num(goals):
-            sub_parts.append(f"{int(goals)} gol")
+            kk = sum(isinstance(e, dict) and mv_val.kendi_kalesine(e) and e.get("team") == focus_team for e in data.get("events") or [])
+            sub_parts.append(f"{int(goals)} gol" + (f" (kendi kalesine: {kk})" if kk else ""))
         return {
             "eyebrow": "GOL BEKLENTİSİ",
             "title": tname,
@@ -277,14 +297,14 @@ def pick_big_number_card(data, focus_team, base_citation):
     return None
 
 
-def generate_scenario(data, theme="isometric-25d", aspect="16:9", focus_pref="auto", card_dur=4.6):
+def generate_scenario(data, theme="isometric-25d", aspect="16:9", focus_pref="auto", card_dur=4.6, brand=""):
     match = data["match"]
     src = data["source"]
     base_cit = src["citation"]
     teams_in = data["teams"]
     lineups_in = data.get("lineups") or {}
     tstats = data.get("team_stats") or {}
-    shots_in = data.get("shots") or []
+    shots_in = mv_val.takim_sutlari(data)
 
     focus_team = choose_focus_team(data, focus_pref)
     home_name = teams_in["home"]["name"]
@@ -434,8 +454,10 @@ def generate_scenario(data, theme="isometric-25d", aspect="16:9", focus_pref="au
         # Saha uzerinde once gol/en yuksek xG bolgesine odak + yayin sut konisi ve gol darbesi (v1.3)
         top_shot = max(focus_shots, key=lambda s: (1 if s.get("result") == "goal" else 0, float(s.get("xg") or 0)))
         has_ranking = all(mv_val.is_num(s.get("xg")) for s in focus_shots)
-        minute = str(top_shot["minute"]) if top_shot.get("minute") is not None else ""
-        if top_shot.get("added"): minute += f"+{top_shot['added']}"
+        saat = (golun_olayi(data, top_shot) if top_shot.get("result") == "goal" else None) or top_shot
+        dakika, added = saat.get("minute"), saat.get("added")
+        minute = str(dakika) if dakika is not None else ""
+        if added: minute += f"+{added}"
         if minute: minute += "' "
         is_away_focus = (focus_team == "away")
         z_u_raw, z_v_raw = float(top_shot["pos"][0]), float(top_shot["pos"][1])
@@ -452,7 +474,7 @@ def generate_scenario(data, theme="isometric-25d", aspect="16:9", focus_pref="au
             "t": round(t + 0.3, 2),
             "type": "highlight_zone",
             "id": "bolge_en_tehlikeli",
-            "_minute": top_shot.get("minute"), "_added": top_shot.get("added"),
+            "_minute": dakika, "_added": added, "_player": top_shot.get("player"),
             "shape": "ellipse",
             "center": [round(min(96.0, max(4.0, board_u)), 1), round(min(90.0, max(10.0, board_v)), 1)],
             "rx": 7.5,
@@ -513,14 +535,14 @@ def generate_scenario(data, theme="isometric-25d", aspect="16:9", focus_pref="au
             },
             "kaynak": base_cit,
         })
-        t += card_dur + 1.0
+        # Kamera tam sahaya kart acikken doner; kart kapaninca bos sahada beklenmez
         events.append({
-            "t": round(t, 2),
+            "t": round(t + 0.3, 2),
             "type": "camera_focus",
             "preset": "full",
             "duration": 0.8,
         })
-        t += 1.0
+        t += card_dur + 1.0
 
     # 6. KART 3: waffle (10x10 oran kutu grafigi)
     waffle = pick_waffle_card(data, focus_team, base_cit)
@@ -560,12 +582,15 @@ def generate_scenario(data, theme="isometric-25d", aspect="16:9", focus_pref="au
                 "fade_in": 0.65,
                 "until": round(t + 2.5, 2),
             })
-        if feat.get("id") and feat.get("team") in available:
+        # Balon, mac sonunda oyuncunun adini tasiyan pula baglanir (yedek, yerine girdigi oyuncunun pulundadir).
+        # Oyundan cikan ya da kirmizi kart goren oyuncunun pulu yoktur: balon konmaz, kart yine gelir.
+        pul = puller(data, feat["team"]).get(feat["name"]) if feat.get("team") in available else None
+        if pul:
             events.append({
                 "t": round(t, 2),
                 "type": "callout",
                 "id": "bal_one_cikan",
-                "anchor": feat["id"],
+                "anchor": pul,
                 "text": "ÖNE ÇIKAN",
                 "variant": "accent",
                 "until": round(t + (2.3 if has_hm else 1.4), 2),
@@ -627,7 +652,7 @@ def generate_scenario(data, theme="isometric-25d", aspect="16:9", focus_pref="au
         "meta": {
             "title": f"{home_name} {h_sc}-{a_sc} {away_name}",
             "eyebrow": f"{comp.upper()} · {tr_date}" if tr_date else comp.upper(),
-            "brand": "Bi' Çalıştır",
+            "brand": brand,
             "duration": total_dur,
             "aspect": aspect,
             "theme": theme,
@@ -641,7 +666,6 @@ def generate_scenario(data, theme="isometric-25d", aspect="16:9", focus_pref="au
         "events": events,
         "captions": [],
     }
-    from yayin import integrate
     return integrate(scenario,data)
 
 
@@ -651,7 +675,8 @@ def main():
     ap.add_argument("-o", "--output", default="taktik_senaryo.json", help="Cikti taktik_senaryo.json yolu")
     ap.add_argument("--theme", default="isometric-25d", choices=["dark-cockpit", "tactical-notebook", "isometric-25d"])
     ap.add_argument("--aspect", default="16:9", choices=["16:9", "9:16"])
-    ap.add_argument("--odak-takim", default="auto", choices=["auto", "home", "away"], help="Sut haritasi ve oran karti odak takimi")
+    ap.add_argument("--odak-takim", default="auto", choices=["auto", "home", "away"], help="Sut haritasi ve oran karti odak takimi (auto: kazanan)")
+    ap.add_argument("--marka", default=None, help="Sag ustteki kanal adi. Verilmezse ayarlar.json'daki \"marka\", o da yoksa bos")
     ap.add_argument("--kart-sure", type=float, default=4.6, help="Her veri kartinin ekranda kalma suresi (sn)")
     ap.add_argument("--zorla-eksiksiz", action="store_true", help="Istege bagli eksik alan varsa da dur ve uyar")
     args = ap.parse_args()
@@ -686,6 +711,7 @@ def main():
         aspect=args.aspect,
         focus_pref=args.odak_takim,
         card_dur=args.kart_sure,
+        brand=args.marka if args.marka is not None else (ayar("marka") or ""),
     )
 
     from senaryo_dogrula import validate

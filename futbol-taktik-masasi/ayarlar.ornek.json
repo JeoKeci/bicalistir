@@ -13,6 +13,7 @@
   "hyperframes_bicim": "otomatik",
   "hyperframes_workers": 4,
   "hyperframes_telemetri_kapali": true,
+  "marka": "",
   "_ornek_windows": {
     "ffmpeg": "C:/araclar/ffmpeg/bin/ffmpeg.exe",
     "ffprobe": "C:/araclar/ffmpeg/bin/ffprobe.exe",
