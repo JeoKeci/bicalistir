@@ -1,6 +1,6 @@
 # Futbol taktik masası: maç karesinden 3D, konuşarak yönetilen saha
 
-[Ana sayfa](../README.md) | Videolar: [Bölüm 1](https://youtu.be/AhmkOQq6QHA) · [Bölüm 2](https://youtu.be/nW5_Fff3hQ0) · [Bölüm 3](https://youtu.be/ZxsoQC_RTA4)
+[Ana sayfa](../README.md) | Videolar: [Maç fotoğrafının içine girdim (3D)](https://youtu.be/VUeJvOG-dwA) · [Bölüm 1](https://youtu.be/AhmkOQq6QHA) · [Bölüm 2](https://youtu.be/nW5_Fff3hQ0) · [Bölüm 3](https://youtu.be/ZxsoQC_RTA4)
 
 Bir maç karesi veriyorsun, içine giriyorsun: kamera fotoğraftan kopup sahaya iniyor, donmuş anın etrafında dönüyor, kalecinin gözünden bakıyor. "Topun arkasından göster" diyorsun, kamera oraya uçuyor; "ofsayt çizgisini çek" diyorsun, son savunmacının tam hizasına iniyor. Aynı paket konuştukça kurulan taktik tahtasını ve tek komutla maç videosunu da yapıyor. Bu klasör o skill'in herkesin kendi bilgisayarına kurabileceği hâli; Claude Code ve Antigravity gibi `SKILL.md` okuyan ajanlarla çalışır. Örnek maçlar kurgu, takımlar ve sayılar gerçek bir maça ait değil. Kod bilmiyorum; hepsini yapay zekayla (Claude ve Gemini) kurdum.
 
