@@ -15,6 +15,7 @@
 - `v` (`0 → 100`): sol taç çizgisinden (`0`) sağ taç çizgisine (`100`).
 - **Şut haritası (`shots[]`):** Her şut, **şutu atan takım soldan sağa (`u=100` kalesine) hücum ediyormuş gibi** normalize edilir (`u` tipik olarak `50–100` aralığındadır).
   - *Bzzoiro dönüşümü:* Bzzoiro `x`'i hedef kale çizgisine uzaklık verir (`x=5` kale önüdür). Adaptör bunu `u = round(100 - x, 1)` olarak çevirir.
+  - *Kale ağzı:* Bzzoiro topun kaleye girdiği yeri ayrı bir ölçekle verir (direkler 45,2 ve 54,8, üst direk 38) ve yatay ekseni terstir: 50'nin üstü şutu çekenin soludur. Adaptör ikisini de saha sistemine çevirir (`goal_y`, `goal_z`, bkz. §3.4). Başka kaynaktan veri girerken aynı çevrimi sen yaparsın. v2.0 ve öncesinin çektiği dosyalarda (`version` 1.0) iki alan kaynağın ham ölçeğindedir; araçlar bu dosyaları okurken kendiliğinden çevirir.
 
 ---
 
@@ -22,7 +23,7 @@
 
 ```json
 {
-  "version": "1.0",
+  "version": "1.1",
   "match": {
     "id": "ornek_001",
     "competition": "Trendyol Süper Lig",
@@ -174,6 +175,8 @@
 - `result`: `"goal"` | `"saved"` | `"blocked"` | `"off"` (DSL `shot_map` ile birebir aynı).
 - `xg`: `0.0`–`1.0` arası sayı (yoksa `null`).
 - `pos`: `[u, v]`, `u` değeri `50–100` (şutu atan takım sağa hücum eder).
+- `goal_y`: topun kale çizgisini geçtiği yer, `pos` ile aynı `v` ekseninde. Kale ağzı `44.6–55.4`; 50'nin altı şutu çekenin solu, kalecinin sağıdır.
+- `goal_z`: yükseklik, üst direğin yüzdesi: `0` yer, `100` üst direk (2,44 m).
 - `own_goal`: yalnız kendi kalesine golde `true` (bkz. §3.7).
 - `situation`: atağın türü. 3D tekrar dizilişi buna göre kurar: `penalty`, `corner`, `free-kick`, `set-piece`, `throw-in-set-piece`; öbür değerler akan oyundur.
 

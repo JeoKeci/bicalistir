@@ -685,7 +685,7 @@ def main():
     if not in_path.is_file():
         sys.exit(f"HATA: mac_verisi.json bulunamadi: {in_path}")
 
-    data = json.loads(in_path.read_text(encoding="utf-8"))
+    data = mv_val.mac_oku(in_path)
     errors, warnings, missing = mv_val.validate_match_data(data)
     for w in warnings: print("UYARI:",w)
     zorunlu = [m for m in missing if m.get("onem") == "zorunlu"]

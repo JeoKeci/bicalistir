@@ -347,7 +347,7 @@ def film_kur(h, isik=None, sevinc=None, kisa=None):
     kafa = sahne["kafa"]
     sol = "left" in str(sut.get("body_part") or "").lower()
     P = [round(t3.u2x(sahne["nokta"][0]), 3), KAFA_Y if kafa else TOP_R, round(t3.v2z(sahne["nokta"][1]), 3)]
-    G = [KALE_X, round(s3.sik(TOP_R + sahne["hedef"][1] / 100 * 2.44, TOP_R, 2.3), 3), round(s3.sik(t3.v2z(sahne["hedef"][0]), -3.5, 3.5), 3)]
+    G = [KALE_X, t3.kale_y(sahne["hedef"][1]), t3.kale_yan(sahne["hedef"][0])]
     zincir = [z for z in olay.get("sequence") or [] if isinstance(z, dict)]
     golcu = next(o for o in sahne["oyuncular"] if o["rol"] == "golcu")
     pasci = next((o for o in sahne["oyuncular"] if o["rol"] == "asistci"), None)

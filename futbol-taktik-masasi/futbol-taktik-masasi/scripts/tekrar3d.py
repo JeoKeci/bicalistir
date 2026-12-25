@@ -40,7 +40,7 @@ TPL_DIR = SKILL_DIR / "templates"
 sys.path.insert(0, str(SCRIPT_DIR))
 from kirilma_ani import Mac, an, dk_yaz, is_num  # noqa: E402
 from mac_senaryo_uret import fmt_tr  # noqa: E402
-from mac_verisi_dogrula import kendi_kalesine, kendi_kalesine_sut  # noqa: E402
+from mac_verisi_dogrula import kendi_kalesine, kendi_kalesine_sut, mac_oku  # noqa: E402
 from derle import HARF_SETI, script_json  # noqa: E402
 
 # varis: en erken şut anı, don: donmuş karenin süresi. Öbür saniyeleri zamanlama() mesafelerden hesaplar.
@@ -54,6 +54,16 @@ VURGU = "#FFD542"
 
 def u2x(u):
     return (u / 100 - 0.5) * 105
+
+
+def kale_y(gz):
+    """goal_z (üst direğin yüzdesi) -> top merkezinin yüksekliği, metre. Top çerçevenin içinde kalır."""
+    return round(min(max(gz / 100 * 2.44, 0.11), 2.3), 3)
+
+
+def kale_yan(gy):
+    """goal_y -> top merkezinin kale ortasına uzaklığı, metre. Top direklerin içinde kalır."""
+    return round(min(max(v2z(gy), -3.5), 3.5), 3)
 
 
 def v2z(v):
@@ -552,7 +562,7 @@ def koreografi(A, D, side_a, side_d, olay, sut, gy, gz, kendi=False):
     su, sv = nokta
     Z = zamanlama(a, nokta, gy)
     V, O, T = Z["varis"], Z["orta"], Z["alim"]
-    y_top, y_gol = (1.95 * OLCEK if kafa else 0.14), 0.11 + gz / 100 * 2.44
+    y_top, y_gol = (1.95 * OLCEK if kafa else 0.14), kale_y(gz)
 
     golcu = next((p for p in (D if kendi else A) if p["ad"] == olay.get("player")), None)
     if golcu is None:
@@ -607,7 +617,7 @@ def koreografi(A, D, side_a, side_d, olay, sut, gy, gz, kendi=False):
         top_yolu = [(lerp(O, T, f), x, z, KORIDOR_M, None) for f, x, z, h in top_egrisi(a["bas"], a["alim"], pas, y_top if T == V else 0.14)
                     if h < 2.3 and 0.05 < f < 0.97]
     if a["tur"] != "serbest vuruş":
-        top_yolu += [(V + (1 - math.sqrt(1 - f)) * Z["sut_sure"], lerp(sut_x, 52.5, f), lerp(sut_z, v2z(gy), f), uzak, takim)
+        top_yolu += [(V + (1 - math.sqrt(1 - f)) * Z["sut_sure"], lerp(sut_x, 52.5, f), lerp(sut_z, kale_yan(gy), f), uzak, takim)
                      for f in (i / 12 for i in range(1, 13)) if lerp(y_top, y_gol, f) < 2.3 for uzak, takim in ((1.5, None), (2.0, side_a))]
 
     # Kalecinin görüş çizgisi: akan oyunda şut anında topla kaleci arasında kimse durmaz (kalecinin gözünden çekim)
@@ -642,7 +652,7 @@ def koreografi(A, D, side_a, side_d, olay, sut, gy, gz, kendi=False):
         if gorus and gorus[2] > 4.2:
             kx, kz, uzak = gorus
             ex, ez = (kz - sut_z) / uzak, (sut_x - kx) / uzak                # görüş çizgisine dik birim yön
-            tx, tz = 52.5 - sut_x, v2z(gy) - sut_z                           # topun kaleye yolu; görüş çizgisiyle arasında kalan öbür yana çıkar
+            tx, tz = 52.5 - sut_x, kale_yan(gy) - sut_z                           # topun kaleye yolu; görüş çizgisiyle arasında kalan öbür yana çıkar
             egim = (tx * ex + tz * ez) / max(0.1, (tx * (kx - sut_x) + tz * (kz - sut_z)) / uzak)
             for q in genel:
                 for t in (max(0, V - 0.45), V, V + 0.3):
@@ -750,7 +760,7 @@ KALE_AGZI = [(52.5, y, z) for y in (0.0, 2.44) for z in (-3.66, 3.66)]
 def tekrar_kamerasi(sahne, fov):
     """Yavaş tekrar kale arkasındandır; golcü, kale ağzı ve filedeki top aynı kadrajda kalır. Kamera şut çizgisinin
     biraz yanında durur: kaleci ve savunmacılar golcünün önünü kapatmasın. Yakın ve golcüyü açık gören yer seçilir."""
-    Z, (su, sv), kale_z = sahne["zaman"], sahne["nokta"], v2z(sahne["hedef"][0])
+    Z, (su, sv), kale_z = sahne["zaman"], sahne["nokta"], kale_yan(sahne["hedef"][0])
     V = Z["varis"]
     son = V - Z["tekrar_on"] + (Z["sure"] - Z["kesme"]) * Z["tekrar_hiz"]
     golcu = next(o["y"] for o in sahne["oyuncular"] if o["rol"] == "golcu")
@@ -1016,7 +1026,7 @@ def main():
     ap.add_argument("--kisa", type=int, metavar="N", help="12 saniyelik biçim: atak ve gol, tek tekrar açısı (N 0 kale arkası, 1 kalecinin gözü, 2 topun arkası, sonra başa döner), sevinç")
     args = ap.parse_args()
 
-    data = json.loads(Path(args.mac_verisi).read_text(encoding="utf-8"))
+    data = mac_oku(args.mac_verisi)
     mac = Mac(data)
     g, sut = gol_sec(mac, args)
     h = gol_hazirla(data, mac, g, sut, bool(args.kirilma))
@@ -1066,7 +1076,7 @@ def gol_hazirla(data, mac, g, sut, kirilma=False):
         sys.exit("HATA: gol anındaki kadro kurulamadı (lineups eksik).")
 
     gy = sut.get("goal_y") if is_num(sut.get("goal_y")) else 50.0
-    gz = sut.get("goal_z") if is_num(sut.get("goal_z")) else 15.0
+    gz = sut.get("goal_z") if is_num(sut.get("goal_z")) else 20.0
     kendi = kendi_kalesine(olay) or kendi_kalesine_sut(data, sut)
     sahne = koreografi(A, D, side_a, side_d, olay, sut, gy, gz, kendi)
     bilgi, pasci = sahne["bilgi"], sahne["pasci"]

@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "_not": "Manuel veya kaynak bağımsız maç verisi şablonu. Gerçek maç için alanları birincil kaynağınızdan doldurun, bilmediğiniz alanları null bırakın (skill size sorar veya o kartı atlar).",
   "match": {
     "id": "ornek_sablon_001",

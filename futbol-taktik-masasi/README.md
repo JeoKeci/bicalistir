@@ -450,6 +450,7 @@ Inter ve JetBrains Mono `futbol-taktik-masasi/templates/fonts/` içinde gelir (S
 
 ## Sürümler
 
+- **v2.0.1:** topun kaleye girdiği köşe düzeltildi. Kaynak kale ağzını ayrı ölçekle ve ters eksenle veriyor; önceki sürümler golü kalenin karşı yanına ve olduğundan alçağa çiziyordu. Daha önce çekilmiş maç dosyaları okunurken kendiliğinden düzelir; tahtayı ya da 3D tekrarı yeniden kurmak yeter.
 - **v2.0:** maç karesinden 3D (`kare_videosu.py`), konuşarak yönetilen canlı oda (`canli.py`), yeni stadyum motoru (gerçek insan modelleri, tribün, çim, gündüz/akşam/gece, yağmur), kalecinin gözünden kamera, golün gerçek saatindeki ışık, hesapla üretilen stat sesi. Kurulum artık canlı odanın konuşma modelini de indirir.
 - **v1.7:** 3D tekrarda top golün kaynaktaki pas zincirinden çıkar; korner, orta, serbest vuruş, penaltı ve kendi kalesine gol kendi dizilişiyle kurulur. Kartlar kazanan takımı gösterir. `3-4-1-2` ve `4-4-1-1` eklendi.
 - **v1.6:** tek komutla maç videosu, kırılma anı bulucu, golün 3D tekrarı.

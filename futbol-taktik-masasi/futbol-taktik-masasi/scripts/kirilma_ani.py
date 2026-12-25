@@ -26,7 +26,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
 from mac_senaryo_uret import fmt_tr  # noqa: E402
-from mac_verisi_dogrula import golun_sutu, kendi_kalesine  # noqa: E402
+from mac_verisi_dogrula import golun_sutu, kendi_kalesine, mac_oku  # noqa: E402
 
 GOL_KUME_DK = 3        # aradaki fark en cok bu kadar olan art arda goller tek aday
 DEGISIKLIK_KUME_DK = 5  # oyuncu degisiklikleri icin ayni kural
@@ -526,7 +526,7 @@ def main():
     ap.add_argument("--en-cok", type=int, default=3, help="kaç aday yazılsın (varsayılan 3)")
     args = ap.parse_args()
 
-    data = json.loads(Path(args.mac_verisi).read_text(encoding="utf-8"))
+    data = mac_oku(args.mac_verisi)
     if not isinstance(data.get("events"), list) or not data["events"]:
         print("HATA: maç dosyasında 'events' yok ya da boş; kırılma anı olaylar olmadan aranmaz.")
         sys.exit(2)

@@ -40,7 +40,7 @@ Aynı golün içinde konuşarak gezmek için: `python <skill>/scripts/canli.py <
 - **Gol:** `events` içinde `type: "goal"` kaydı, dakika, golcü ve varsa asist.
 - **Golün şutu:** `shots` içinde aynı takım ve oyuncuya ait `result: "goal"` kaydı. Kaynağın olay listesi ile şut haritası dakikayı bir farklı yazabiliyor; bu yüzden bir dakikalık fark kabul edilir. Ekrana olay listesindeki dakika yazılır.
   - `pos` zorunlu; yoksa sahne kurulmaz.
-  - `goal_y` ve `goal_z` topun kaleye girdiği yer. Yoksa kale ortası kullanılır ve "kale izdüşümü" kaynaklılar listesinden çıkar.
+  - `goal_y` ve `goal_z` topun kaleye girdiği yer ([mac_verisi_semasi.md](mac_verisi_semasi.md) §3.4). Yoksa kale ortası kullanılır ve "kale izdüşümü" kaynaklılar listesinden çıkar.
   - `body_part` "Head" ise kafa vuruşu, "Left" geçiyorsa sol ayak.
   - `situation` atağın türünü belirler: `penalty`, `corner`, `free-kick`, `set-piece`, `throw-in-set-piece`.
 - **Golün pas zinciri (isteğe bağlı):** golün `sequence` alanı. Topu golcüye veren oyuncu, topun çıktığı yer ve kalecinin şut anındaki yeri buradan alınır. Yoksa bunlar temsilidir. Alanlar: [mac_verisi_semasi.md](mac_verisi_semasi.md) §3.7.

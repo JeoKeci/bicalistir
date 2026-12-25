@@ -49,6 +49,30 @@ def is_num(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool)
 
 
+def kale_noktasi(gy, gz):
+    """Bzzoiro'nun kale ağzı noktası -> (goal_y, goal_z).
+
+    Kaynak kale ağzını sahadan ayrı ölçekle verir: direkler 45,2 ve 54,8, üst direk 38. 50'nin üstü
+    şutu çekenin SOLUdur; şut noktasında (pos.y) ise 50'nin altı soldur. goal_y burada şut noktasıyla
+    aynı eksene (0 = sol taç, 100 = sağ taç, 68 m) çevrilir; goal_z üst direğin yüzdesi olur (100 = 2,44 m).
+    """
+    y = round(max(0.0, min(100.0, 50 - (gy - 50) * (7.32 / 9.6) / 0.68)), 2) if is_num(gy) else None
+    return y, round(gz / 38 * 100, 1) if is_num(gz) else None
+
+
+def mac_oku(yol):
+    """mac_verisi.json'u okur. v2.0 ve öncesinin çektiği Bzzoiro dosyalarında (version 1.0) goal_y ve goal_z
+    kaynağın ham ölçeğinde duruyordu, top kaleye ters köşeden ve alçaktan giriyordu: burada çevrilir, maçı yeniden çekmek gerekmez."""
+    data = json.loads(Path(yol).read_text(encoding="utf-8"))
+    kaynak = data.get("source") if isinstance(data, dict) else None
+    if isinstance(kaynak, dict) and str(data.get("version")) == "1.0" and "bzzoiro" in f"{kaynak.get('provider')} {kaynak.get('url')}".lower():
+        for s in data["shots"] if isinstance(data.get("shots"), list) else []:
+            if isinstance(s, dict):
+                s["goal_y"], s["goal_z"] = kale_noktasi(s.get("goal_y"), s.get("goal_z"))
+        data["version"] = "1.1"
+    return data
+
+
 def kendi_kalesine(ev):
     """Gol olayi kendi kalesine mi? BSD "owngoal" gelir; elle doldurulan dosyada "kendi kalesine" de olur."""
     d = re.sub(r"[^a-z]", "", str(ev.get("detail") or "").lower())
@@ -519,8 +543,7 @@ def main():
     if not path.is_file():
         sys.exit(f"HATA: dosya bulunamadi: {path}")
 
-    with open(path, "r", encoding="utf-8") as f:
-        data = json.load(f)
+    data = mac_oku(path)
 
     dirty = False
     if args.doldur:

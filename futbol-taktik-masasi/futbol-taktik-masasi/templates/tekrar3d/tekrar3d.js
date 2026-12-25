@@ -35,7 +35,7 @@ try {
 
   // Kaynaklı şut: konum ve kale izdüşümü (gol her zaman +x kalesine)
   const SUT = { x: U2X(VERI.sut.u), z: V2Z(VERI.sut.v) };
-  const HEDEF = { x: 52.5, z: V2Z(VERI.hedef.goal_y), y: 0.11 + (VERI.hedef.goal_z / 100) * 2.44 };
+  const HEDEF = { x: 52.5, z: Math.min(Math.max(V2Z(VERI.hedef.goal_y), -3.5), 3.5), y: Math.min(Math.max((VERI.hedef.goal_z / 100) * 2.44, 0.11), 2.3) };
   const KAFA = !!VERI.kafa;
 
   // ---------- Renderer, sahne, kamera ----------

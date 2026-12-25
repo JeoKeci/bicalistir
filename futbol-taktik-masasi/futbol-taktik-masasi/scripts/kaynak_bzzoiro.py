@@ -457,8 +457,7 @@ def extract_shots(stats_raw, flip_x=True, adlar=None):
         xg = s.get("xg")
         xgot = s.get("xgot")
         gm = s.get("gm") if isinstance(s.get("gm"), dict) else {}
-        gy = s.get("gy", gm.get("y"))
-        gz = s.get("gz", gm.get("z"))
+        gy, gz = mv_val.kale_noktasi(s.get("gy", gm.get("y")), s.get("gz", gm.get("z")))
         pname = adlar.get(str(s.get("player_id"))) or s.get("pl") or person(s,"player") or "Oyuncu"
         shots_out.append({
             "minute": s.get("min", s.get("minute")),
@@ -466,8 +465,8 @@ def extract_shots(stats_raw, flip_x=True, adlar=None):
             "team": side,
             "player": pname,
             "pos": pos,
-            "goal_y": gy if mv_val.is_num(gy) else None,
-            "goal_z": gz if mv_val.is_num(gz) else None,
+            "goal_y": gy,
+            "goal_z": gz,
             "xg": round(float(xg), 2) if mv_val.is_num(xg) else None,
             "xgot": round(float(xgot), 2) if mv_val.is_num(xgot) else None,
             "result": map_shot_result(s.get("type") or s.get("shot_type") or s.get("tl")),
@@ -851,7 +850,7 @@ def convert_bzzoiro_to_mac_verisi(bundle):
         })
 
     data = {
-        "version": "1.0",
+        "version": "1.1",                                                       # 1.1: goal_y ve goal_z şut noktasıyla aynı eksende (mv_val.kale_noktasi)
         "_avg_pos_kaynak": avg_source,
         "match": {
             "id": match_id,
