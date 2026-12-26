@@ -1,0 +1,100 @@
+{"kaynak": "kullanici", "satir": 1, "komut": "hadi yürü bakalım öne doğru", "beklenen": "ileri"}
+{"kaynak": "kullanici", "satir": 2, "komut": "hop geri vitese tak geri git", "beklenen": "geri"}
+{"kaynak": "kullanici", "satir": 3, "komut": "sağ tarafa doğru dönüver", "beklenen": "sag 90"}
+{"kaynak": "kullanici", "satir": 4, "komut": "sol tarafa dön bakayım", "beklenen": "sol 90"}
+{"kaynak": "kullanici", "satir": 5, "komut": "bas frene dur artık", "beklenen": "dur"}
+{"kaynak": "kullanici", "satir": 6, "komut": "ağır ağır gitmeye al hızı", "beklenen": "hiz yavas"}
+{"kaynak": "kullanici", "satir": 7, "komut": "tam gaz hızlıya çek bakalım", "beklenen": "hiz hizli"}
+{"kaynak": "kullanici", "satir": 8, "komut": "orta hıza getir kendini", "beklenen": "hiz normal"}
+{"kaynak": "kullanici", "satir": 9, "komut": "sal kendini kafana göre dolaş", "beklenen": "gez"}
+{"kaynak": "kullanici", "satir": 10, "komut": "ışığı kırmızıya çevir", "beklenen": "isik kirmizi"}
+{"kaynak": "kullanici", "satir": 11, "komut": "bi yedi metre kadar ileri gitsene", "beklenen": "ileri 700 cm"}
+{"kaynak": "kullanici", "satir": 12, "komut": "üç metre geri git bakayım", "beklenen": "geri 300 cm"}
+{"kaynak": "kullanici", "satir": 13, "komut": "otuz santim öne doğru al kendini", "beklenen": "ileri 30 cm"}
+{"kaynak": "kullanici", "satir": 14, "komut": "yüz yirmi santim geri çekil", "beklenen": "geri 120 cm"}
+{"kaynak": "kullanici", "satir": 15, "komut": "sekiz saniye boyunca dümdüz ilerle", "beklenen": "ileri 8 sn"}
+{"kaynak": "kullanici", "satir": 16, "komut": "beş saniye geri git", "beklenen": "geri 5 sn"}
+{"kaynak": "kullanici", "satir": 17, "komut": "sağa doksan derec dön bakalım", "beklenen": "sag 90"}
+{"kaynak": "kullanici", "satir": 18, "komut": "sola yarım tur atıver", "beklenen": "sol 180"}
+{"kaynak": "kullanici", "satir": 19, "komut": "sağa tam tur dön bakayım", "beklenen": "sag 360"}
+{"kaynak": "kullanici", "satir": 20, "komut": "kırk saniye etrafta kendi kendine gez", "beklenen": "gez 40 sn"}
+{"kaynak": "kullanici", "satir": 21, "komut": "ışığı yak sonra üç saniye ileri git", "beklenen": "isik yak; ileri 3 sn"}
+{"kaynak": "kullanici", "satir": 22, "komut": "sağa dönüp iki metre geri git", "beklenen": "sag 90; geri 200 cm"}
+{"kaynak": "kullanici", "satir": 23, "komut": "beyaz ışığı yak iki dakika gez", "beklenen": "isik beyaz; gez 120 sn"}
+{"kaynak": "kullanici", "satir": 24, "komut": "yavaş moda al altmış santim ilerle sonra dur", "beklenen": "hiz yavas; ileri 60 cm; dur"}
+{"kaynak": "kullanici", "satir": 25, "komut": "sola kırk beş derece dön beş saniye ileri sür ışığı söndür", "beklenen": "sol 45; ileri 5 sn; isik sondur"}
+{"kaynak": "kullanici", "satir": 26, "komut": "ışığı yeşil yap hızlıya al bir metre geri git", "beklenen": "isik yesil; hiz hizli; geri 100 cm"}
+{"kaynak": "kullanici", "satir": 27, "komut": "sarı ışığı yak normal hıza geç dokuz metre ileri git en sonda dur", "beklenen": "isik sari; hiz normal; ileri 900 cm; dur"}
+{"kaynak": "kullanici", "satir": 28, "komut": "mavi ışığı aç sağa yüz seksen derece dön iki saniye ilerle sonra yirmi saniye gez", "beklenen": "isik mavi; sag 180; ileri 2 sn; gez 20 sn"}
+{"kaynak": "kullanici", "satir": 29, "komut": "elektrikler kesildi galiba göz gözü görmüyor", "beklenen": "isik yak"}
+{"kaynak": "kullanici", "satir": 30, "komut": "sabah oldu artık güneş vuruyor boşuna yanmasın tepen", "beklenen": "isik sondur"}
+{"kaynak": "kullanici", "satir": 31, "komut": "hey hey kabloya dolanacaksın olduğun yerde kal sakın ilerleme", "beklenen": "dur"}
+{"kaynak": "kullanici", "satir": 32, "komut": "masanın kenarındasın bu kadar süratli olmaz en ağır tempoya düş", "beklenen": "hiz yavas"}
+{"kaynak": "kullanici", "satir": 33, "komut": "uyuyakalacağım senin yüzünden biraz seri ol ya", "beklenen": "hiz hizli"}
+{"kaynak": "kullanici", "satir": 34, "komut": "ben telefonla konuşurken sen serbest takıl buralarda", "beklenen": "gez"}
+{"kaynak": "kullanici", "satir": 35, "komut": "kapı sağ tarafında kaldı oraya doğru bak", "beklenen": "sag 90"}
+{"kaynak": "kullanici", "satir": 36, "komut": "sol tarafındaki pencereden ses geliyor o yöne bak bakalım", "beklenen": "sol 90"}
+{"kaynak": "kullanici", "satir": 37, "komut": "balkona çıkıp çamaşırlar kurumuş mu baksana", "beklenen": "yapamam"}
+{"kaynak": "kullanici", "satir": 38, "komut": "ben salona geçiyorum arkamdan beni takip et", "beklenen": "yapamam"}
+{"kaynak": "kullanici", "satir": 39, "komut": "mutfaktan bana bi bardak su getirir misin", "beklenen": "yapamam"}
+{"kaynak": "kullanici", "satir": 40, "komut": "saat kaç oldu bana söylesene", "beklenen": "yapamam"}
+{"kaynak": "ajan", "satir": 1, "komut": "Öne doğru ilerle", "beklenen": "ileri"}
+{"kaynak": "ajan", "satir": 2, "komut": "Geri git", "beklenen": "geri"}
+{"kaynak": "ajan", "satir": 3, "komut": "Sağa dön", "beklenen": "sag 90"}
+{"kaynak": "ajan", "satir": 4, "komut": "Sola kır", "beklenen": "sol 90"}
+{"kaynak": "ajan", "satir": 5, "komut": "Olduğun yerde dur", "beklenen": "dur"}
+{"kaynak": "ajan", "satir": 6, "komut": "Yavaş hıza al", "beklenen": "hiz yavas"}
+{"kaynak": "ajan", "satir": 7, "komut": "Hızlı moda geç", "beklenen": "hiz hizli"}
+{"kaynak": "ajan", "satir": 8, "komut": "Hızını normale al", "beklenen": "hiz normal"}
+{"kaynak": "ajan", "satir": 9, "komut": "Kendi kendine gez", "beklenen": "gez"}
+{"kaynak": "ajan", "satir": 10, "komut": "Farını yak", "beklenen": "isik yak"}
+{"kaynak": "ajan", "satir": 11, "komut": "Işığını söndür", "beklenen": "isik sondur"}
+{"kaynak": "ajan", "satir": 12, "komut": "Işığı mavi yap", "beklenen": "isik mavi"}
+{"kaynak": "ajan", "satir": 13, "komut": "3 metre ileri sür", "beklenen": "ileri 300 cm"}
+{"kaynak": "ajan", "satir": 14, "komut": "2 metre geriye çekil", "beklenen": "geri 200 cm"}
+{"kaynak": "ajan", "satir": 15, "komut": "50 santim öne kay", "beklenen": "ileri 50 cm"}
+{"kaynak": "ajan", "satir": 16, "komut": "Seksen santim geri çık", "beklenen": "geri 80 cm"}
+{"kaynak": "ajan", "satir": 17, "komut": "10 metre düz ilerle", "beklenen": "ileri 1000 cm"}
+{"kaynak": "ajan", "satir": 18, "komut": "4 saniye ileri git", "beklenen": "ileri 4 sn"}
+{"kaynak": "ajan", "satir": 19, "komut": "Altı saniye geri git", "beklenen": "geri 6 sn"}
+{"kaynak": "ajan", "satir": 20, "komut": "Sağa 45 derece dön", "beklenen": "sag 45"}
+{"kaynak": "ajan", "satir": 21, "komut": "Sola 60 derece çevir", "beklenen": "sol 60"}
+{"kaynak": "ajan", "satir": 22, "komut": "Sağa yarım tur at", "beklenen": "sag 180"}
+{"kaynak": "ajan", "satir": 23, "komut": "Sola tam tur dön", "beklenen": "sol 360"}
+{"kaynak": "ajan", "satir": 24, "komut": "Sağa 135 derece dön", "beklenen": "sag 135"}
+{"kaynak": "ajan", "satir": 25, "komut": "30 saniye kendi başına gez", "beklenen": "gez 30 sn"}
+{"kaynak": "ajan", "satir": 26, "komut": "İki dakika boyunca etrafta dolaş", "beklenen": "gez 120 sn"}
+{"kaynak": "ajan", "satir": 27, "komut": "Önce ışığı beyaz yak, sonra 2 metre ileri git", "beklenen": "isik beyaz; ileri 200 cm"}
+{"kaynak": "ajan", "satir": 28, "komut": "Sola dönüp 1 metre geri çık", "beklenen": "sol 90; geri 100 cm"}
+{"kaynak": "ajan", "satir": 29, "komut": "Yavaş moda geçip 40 santim ilerle", "beklenen": "hiz yavas; ileri 40 cm"}
+{"kaynak": "ajan", "satir": 30, "komut": "Bir dakika etrafta gez, ardından dur", "beklenen": "gez 60 sn; dur"}
+{"kaynak": "ajan", "satir": 31, "komut": "Işığı sarı yap, 3 saniye ileri git, sonra dur", "beklenen": "isik sari; ileri 3 sn; dur"}
+{"kaynak": "ajan", "satir": 32, "komut": "Hızlı moda al, 4 metre ileri sür, sağa 90 derece dön", "beklenen": "hiz hizli; ileri 400 cm; sag 90"}
+{"kaynak": "ajan", "satir": 33, "komut": "Geri 1 metre çık, sola yarım tur dön, ışığı kapat", "beklenen": "geri 100 cm; sol 180; isik sondur"}
+{"kaynak": "ajan", "satir": 34, "komut": "Sağa 45 derece dön, 70 santim ilerle, kırmızı ışığı yak", "beklenen": "sag 45; ileri 70 cm; isik kirmizi"}
+{"kaynak": "ajan", "satir": 35, "komut": "Yeşil ışığı yak, normal hıza geç, 2 metre ileri git ve dur", "beklenen": "isik yesil; hiz normal; ileri 200 cm; dur"}
+{"kaynak": "ajan", "satir": 36, "komut": "Yavaş moda geç, 1 metre geri git, sağa dön, sonra ışığı söndür", "beklenen": "hiz yavas; geri 100 cm; sag 90; isik sondur"}
+{"kaynak": "ajan", "satir": 37, "komut": "Mavi ışığı yak, sola 90 derece dön, 3 saniye ilerle, ardından 45 saniye gez", "beklenen": "isik mavi; sol 90; ileri 3 sn; gez 45 sn"}
+{"kaynak": "ajan", "satir": 38, "komut": "Hızlı moda geç, 6 metre ileri git, sola tam tur at ve dur", "beklenen": "hiz hizli; ileri 600 cm; sol 360; dur"}
+{"kaynak": "ajan", "satir": 39, "komut": "Oda kapkaranlık oldu, önümüzü hiç göremiyoruz", "beklenen": "isik yak"}
+{"kaynak": "ajan", "satir": 40, "komut": "Üstündeki ışık tam gözüme vuruyor, çok rahatsız etti", "beklenen": "isik sondur"}
+{"kaynak": "ajan", "satir": 41, "komut": "Önündeki vazoya çarpmak üzeresin, sakın kıpırdama", "beklenen": "dur"}
+{"kaynak": "ajan", "satir": 42, "komut": "Çok süratli gidiyorsun, biraz ağırdan al", "beklenen": "hiz yavas"}
+{"kaynak": "ajan", "satir": 43, "komut": "Kaplumbağa gibisin, böyle akşama varamayız, bas gaza", "beklenen": "hiz hizli"}
+{"kaynak": "ajan", "satir": 44, "komut": "Ne çok süratli ne de çok ağır, temposunu ortada tut", "beklenen": "hiz normal"}
+{"kaynak": "ajan", "satir": 45, "komut": "Boş boş durma orada, canın sıkıldıysa kafana göre takıl", "beklenen": "gez"}
+{"kaynak": "ajan", "satir": 46, "komut": "Bir dakika kadar kendi halinde etrafı kolaçan et", "beklenen": "gez 60 sn"}
+{"kaynak": "ajan", "satir": 47, "komut": "Sağ taraftan tıkırtı geliyor, bir o yana bak bakalım", "beklenen": "sag 90"}
+{"kaynak": "ajan", "satir": 48, "komut": "Sol yanında garip bir gölge var, yüzünü oraya çevir", "beklenen": "sol 90"}
+{"kaynak": "ajan", "satir": 49, "komut": "Çok arkada kaldın, arayı biraz kapat", "beklenen": "ileri"}
+{"kaynak": "ajan", "satir": 50, "komut": "Önündeki sehpaya yapıştın, biraz mesafe koy", "beklenen": "geri"}
+{"kaynak": "ajan", "satir": 51, "komut": "Mutfağa gidip ocak açık mı diye kontrol et", "beklenen": "yapamam"}
+{"kaynak": "ajan", "satir": 52, "komut": "Kedinin peşinden git, nereye saklandığını bul", "beklenen": "yapamam"}
+{"kaynak": "ajan", "satir": 53, "komut": "Sehpadaki kumandayı alıp bana getir", "beklenen": "yapamam"}
+{"kaynak": "ajan", "satir": 54, "komut": "Bana kısa bir fıkra anlat da gülelim", "beklenen": "yapamam"}
+{"kaynak": "ajan", "satir": 55, "komut": "Şimdi karşımda duran masanın fotoğrafını çek", "beklenen": "yapamam"}
+{"kaynak": "ajan", "satir": 56, "komut": "Merdivenlerden yukarı çıkıp ikinci kata git", "beklenen": "yapamam"}
+{"kaynak": "ajan", "satir": 57, "komut": "2 metre ilrei gt sonrada saga don", "beklenen": "ileri 200 cm; sag 90"}
+{"kaynak": "ajan", "satir": 58, "komut": "isigi kirmzi yak bide yavas moda gec", "beklenen": "isik kirmizi; hiz yavas"}
+{"kaynak": "ajan", "satir": 59, "komut": "bi dakka kendin gez sora dur", "beklenen": "gez 60 sn; dur"}
+{"kaynak": "ajan", "satir": 60, "komut": "50 sntm geri ck sola 45 derce don", "beklenen": "geri 50 cm; sol 45"}

@@ -1,0 +1,82 @@
+# Claude'un elle yazdığı geliştirme cümleleri (25 Aralık 2026). Karar vermek için; sınav değil. Biçim: tür|cümle|doğru komut
+tek|ileri git|ileri
+tek|geri gel|geri
+tek|sağa dön|sag
+tek|soluna dön|sol
+tek|dur orada|dur
+tek|farlarını yak|isik yak
+tek|ışığını söndür|isik sondur
+tek|yavaşla biraz|hiz yavas
+tek|hızlan bakalım|hiz hizli
+tek|kendi kendine dolaş|gez
+tek|kırmızı ışık yak|isik kirmizi
+tek|dümdüz yürü|ileri
+tek|rengini maviye çevir|isik mavi
+tek|normal hıza geç|hiz normal
+tek|lambanı aç bakayım|isik yak
+olcu|iki metre ilerle|ileri 2 m
+olcu|40 santim geri çekil|geri 40 cm
+olcu|sağa doğru 45 derece dön|sag 45
+olcu|otuz saniye gez|gez 30 sn
+olcu|yarım metre öne gel|ileri 50 cm
+olcu|1,5 metre geri git|geri 1.5 m
+olcu|sola yüz yirmi derece dön|sol 120
+olcu|beş saniye boyunca ileri git|ileri 5 sn
+olcu|üç buçuk metre düz git|ileri 3.5 m
+olcu|iki dakika evi gez|gez 2 dk
+olcu|çeyrek tur sola|sol 90
+olcu|70 cm ileri|ileri 70 cm
+olcu|olduğun yerde tam bir tur dön|sag 360
+olcu|doksan derece sağa|sag 90
+olcu|3 metre geriye|geri 3 m
+olcu|yirmi beş santim kadar ilerle|ileri 25 cm
+olcu|on iki saniye dolaş|gez 12 sn
+sira|önce sağa dön sonra bir metre git|sag; ileri 1 m
+sira|2 metre git sola dön 1 metre daha git|ileri 2 m; sol; ileri 1 m
+sira|ışığını yeşil yap ve ilerle|isik yesil; ileri
+sira|yarım metre geri gel ardından 180 derece dön|geri 50 cm; sag 180
+sira|üç metre ileri gidip dur|ileri 3 m; dur
+sira|yavaşça sola dön|hiz yavas; sol
+sira|hızlı bir şekilde iki metre geri git sonra ışığı kapat|hiz hizli; geri 2 m; isik sondur
+sira|sola dönünce farı yak bir dakika gez|sol; isik yak; gez 1 dk
+sira|ileri git geri gel|ileri; geri
+sira|sağa 90 derece dön 50 santim ilerle sola 90 derece dön ve dur|sag 90; ileri 50 cm; sol 90; dur
+sira|on saniye gez sonra olduğun yerde dur|gez 10 sn; dur
+sira|farı yak iki metre ilerle farı söndür|isik yak; ileri 2 m; isik sondur
+sira|duvara kadar git sonra arkanı dön|ileri; sag 180
+sira|tam gaz dört metre git|hiz hizli; ileri 4 m
+sira|sola dönmeden önce yarım metre ilerle|ileri 50 cm; sol
+dolayli|burası çok karanlık yolu göremiyorum|isik yak
+dolayli|çok hızlısın korkuyorum|hiz yavas
+dolayli|bana fazla yaklaştın|geri
+dolayli|yeter artık yoruldum senden|dur
+dolayli|canım sıkılıyor sen biraz dolan|gez
+dolayli|arkanda ne var bir bak|sag 180
+dolayli|kaplumbağadan yavaşsın|hiz hizli
+dolayli|gözlerim kamaştı|isik sondur
+dolayli|kedi uyuyor sessiz ol|hiz yavas
+dolayli|evde kimse yok etrafı bir kolaçan et|gez
+dolayli|önün açık durma öyle|ileri
+dolayli|burnun duvara değecek uzaklaş|geri
+dolayli|çarpacaksın|dur
+dolayli|trafik lambasının dur rengi olsun|isik kirmizi
+dolayli|geç kalıyoruz acele et|hiz hizli
+dolayli|deniz gibi parla|isik mavi
+yapamam|bana bir bardak su getir|yapamam
+yapamam|mutfağa git bak|yapamam
+yapamam|kediyi takip et|yapamam
+yapamam|bir şarkı söyle|yapamam
+yapamam|fotoğrafımı çek|yapamam
+yapamam|hava bugün nasıl|yapamam
+yapamam|kapıyı aç|yapamam
+yapamam|merdivenden çık|yapamam
+yapamam|annemi ara|yapamam
+yapamam|televizyonu kapat|yapamam
+hizli|saga don 1 metre git|sag; ileri 1 m
+hizli|ilerri git|ileri
+hizli|sola 90 drece don|sol 90
+hizli|isigi yk|isik yak
+hizli|2 mtre geri gel|geri 2 m
+hizli|yavasla bi zahmet|hiz yavas
+hizli|gezz|gez
+hizli|durr|dur

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Tekir Araba: konuş, kararını kendi versin</title>
+<meta name="description" content="Kendi yaptığımız arabanın 1 megabaytlık beyni bu sayfanın içinde. Türkçe yaz, sanal araba yapsın.">
+<meta name="theme-color" content="#0b101d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b101d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ff8a1f' stroke-width='4' stroke-dasharray='3.2 1.51'/%3E%3C/svg%3E">
+<!-- Kod: Bi' Çalıştır (youtube.com/@bicalistir). İçindekiler: three.js r187 (MIT), llama2.c'nin tarayıcı çevirisi (MIT, Andrej Karpathy). -->
+<style>
+  :root { --gece: #0b101d; --cam: rgba(16, 22, 38, .82); --kenar: rgba(148, 170, 220, .2); --yazi: #f3f5fb; --soluk: #a3b0cb; --tur: #ff8a1f; --yes: #48cf84; --kir: #e0483c; --mor: #c39aff; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: var(--gece); color: var(--yazi); font: 16px/1.35 ui-rounded, "SF Pro Rounded", "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, sans-serif; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid #ffc48a; outline-offset: 2px; }
+  #sahne { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; } #sahne:active { cursor: grabbing; }
+
+  #ust { position: fixed; top: 0; left: 0; padding: calc(14px + env(safe-area-inset-top)) 18px 6px; pointer-events: none; text-shadow: 0 1px 10px rgba(5, 8, 16, .8); }
+  #ust h1 { margin: 0; font-size: 21px; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; }
+  #ust p { margin: 4px 0 0; font-size: 14px; color: var(--soluk); }
+
+  #yan { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); display: flex; gap: 8px; }
+  #yan button { min-width: 62px; height: 54px; padding: 6px 8px 5px; border-radius: 15px; background: var(--cam); border: 1px solid var(--kenar); display: grid; justify-items: center; align-content: center; gap: 2px; }
+  #yan svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } #yan span { font-size: 12px; line-height: 1.1; color: var(--soluk); white-space: nowrap; }
+  #yan button[aria-pressed=true] { background: #4a3413; border-color: #b9782a; } #yan button[aria-pressed=true] span, #yan button[aria-pressed=true] svg { color: #ffd59a; }
+
+  #ipucu { position: fixed; left: 50%; bottom: calc(var(--p, 220px) + 14px); transform: translate(-50%, 8px); padding: 8px 15px; border-radius: 99px; background: var(--yazi); color: #14192a; font-size: 15px; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; } #ipucu.var { opacity: 1; transform: translate(-50%, 0); }
+
+  #panel { --klavye: 0px; position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); width: min(660px, calc(100vw - 24px)); transform: translate(-50%, calc(-1 * var(--klavye))); padding: 13px 14px 14px; border-radius: 24px; background: var(--cam); border: 1px solid var(--kenar); box-shadow: 0 18px 50px rgba(3, 5, 12, .55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .hal { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 12px; }
+  #halka { width: 46px; height: 46px; } #halka path { fill: #05070d; stroke: #333d57; stroke-width: 1; } #halka circle { fill: #3a435c; transition: fill .06s linear; }
+  #ad { display: block; font-size: 19px; line-height: 1.15; font-weight: 750; } #alt { display: block; min-height: 19px; margin-top: 1px; font-size: 14px; color: var(--soluk); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .hal > div { min-width: 0; }
+  #gez { padding: 12px 17px; border-radius: 14px; background: #27324f; font-weight: 700; white-space: nowrap; } #gez.dur { background: var(--kir); min-width: 96px; }
+
+  #beyin { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; min-height: 30px; margin: 10px 0 0; }
+  #cumle { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soluk); font-size: 15px; }
+  #komut { display: flex; flex-wrap: wrap; gap: 6px; } #komut i { font-style: normal; font-size: 15px; font-weight: 650; padding: 3px 11px 4px; border-radius: 99px; background: #27324f; color: var(--soluk); } #komut i.simdi { background: var(--tur); color: #1b1004; } #komut i.bitti { background: #17392c; color: #8fe9b6; } #komut i.yok { background: #382456; color: #dcc6ff; } #komut i.kisa { background: #45300f; color: #ffcf94; }
+  #komut code { font: 600 16px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #ffc07a; } #komut.yaziyor code::after { content: ""; display: inline-block; width: 9px; height: 17px; margin-left: 3px; vertical-align: -3px; background: var(--tur); }
+  #cizgi { position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; border-radius: 2px; background: var(--tur); transform: scaleX(0); transform-origin: left; }
+
+  #oneri { display: flex; gap: 7px; margin: 10px -14px 0; padding: 0 14px 2px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 34px), transparent); } #oneri::-webkit-scrollbar { display: none; }
+  #oneri button { flex: none; padding: 8px 13px 9px; border-radius: 99px; background: transparent; border: 1px solid rgba(255, 164, 82, .5); color: #ffd3a3; font-size: 15px; }
+  #yaz { display: flex; gap: 8px; margin: 10px 0 0; } #metin { flex: 1; min-width: 0; height: 50px; padding: 0 15px; border-radius: 15px; border: 1px solid #44527a; background: #0b1020; font-size: 17px; } #metin::placeholder { color: #8f9cba; opacity: 1; } #yaz button { padding: 0 20px; border-radius: 15px; background: var(--tur); color: #1b1004; font-weight: 750; }
+  @media (hover: hover) { #oneri button:hover { background: rgba(255, 138, 31, .16); } #gez:hover, #yan button:hover { filter: brightness(1.25); } #yaz button:hover { background: #ffa04a; } }
+  button:active { filter: brightness(.88); }
+
+  dialog { width: min(520px, calc(100vw - 28px)); max-height: calc(100dvh - 40px); padding: 22px 22px 20px; border: 1px solid var(--kenar); border-radius: 24px; background: #121a2f; color: var(--yazi); overflow: auto; } dialog::backdrop { background: rgba(4, 7, 15, .66); }
+  dialog h2 { margin: 0 0 14px; font-size: 22px; line-height: 1.2; } dialog dl { margin: 0; display: grid; gap: 13px; } dialog dt { font-weight: 750; } dialog dd { margin: 2px 0 0; color: #c3cde2; } dialog a { color: #ffb469; } dialog button { margin-top: 18px; width: 100%; padding: 13px; border-radius: 14px; background: #27324f; font-weight: 700; }
+
+  #acilis { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; background: var(--gece); color: var(--soluk); transition: opacity .6s; } #acilis.bitti { opacity: 0; pointer-events: none; } #acilis span { max-width: 300px; text-align: center; }
+  #acilis b { width: 54px; height: 54px; border-radius: 50%; border: 7px dotted var(--tur); animation: don 2.4s linear infinite; } @keyframes don { to { transform: rotate(1turn); } }
+
+  @media (max-width: 599px) {
+    #ust { padding-left: 14px; } #ust p { max-width: 150px; font-size: 13px; line-height: 1.25; } #ust h1 { font-size: 19px; } #beyin { align-content: flex-start; min-height: 58px; }
+    #yan { gap: 6px; } #yan button { min-width: 56px; height: 50px; }
+    #panel { left: 0; bottom: 0; width: 100%; transform: translateY(calc(-1 * var(--klavye))); border-radius: 24px 24px 0 0; border-width: 1px 0 0; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+    .hal { grid-template-columns: 42px 1fr auto; gap: 10px; } #halka { width: 42px; height: 42px; } #ad { font-size: 18px; } #alt { font-size: 13px; min-height: 18px; } #gez { padding: 12px 14px; }
+  }
+  @media (max-height: 520px) and (min-width: 600px) { #panel { left: calc(10px + env(safe-area-inset-left)); bottom: 10px; width: min(350px, 46vw); transform: translateY(calc(-1 * var(--klavye))); } #ust p { display: none; } #ust { padding-top: 10px; } #ipucu { bottom: 14px; left: 70%; } #ad { font-size: 17px; } #gez { padding: 11px 12px; font-size: 15px; } }
+  @media (prefers-reduced-motion: reduce) { #acilis b { animation: none; } #ipucu { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="sahne" role="img" aria-label="Üç boyutlu oda: sanal Tekir Araba, koltuk, sehpa ve bir kedi"></canvas>
+
+<header id="ust"><h1>Tekir Araba</h1><p>1 megabaytlık beyni bu sayfanın içinde çalışıyor</p></header>
+
+<nav id="yan" aria-label="Görünüm">
+  <button type="button" id="kam" title="Kamerayı değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.500 6H13a2.500 2.500 0 0 1 2.500 2.500v7A2.500 2.500 0 0 1 13 18H5.500A2.500 2.500 0 0 1 3 15.500zM15.500 11l5.500-3.200v8.400L15.500 13"/></svg><span>Yakın</span></button>
+  <button type="button" id="lam" aria-pressed="false" title="Odanın lambası"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l3.500 9h-15zM12 12v8M8 20.500h8"/></svg><span>Lamba</span></button>
+  <button type="button" id="bil" title="Bu sayfa nedir?"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.2"/></svg><span>Bilgi</span></button>
+</nav>
+
+<div id="ipucu" role="status"></div>
+
+<section id="panel" aria-label="Arabayla konuş">
+  <div class="hal">
+    <svg id="halka" viewBox="0 0 46 46" aria-hidden="true"><path fill-rule="evenodd" d="M23 .5a22.500 22.500 0 1 0 0 45a22.500 22.500 0 1 0 0-45zM23 12.500a10.500 10.500 0 1 1 0 21a10.500 10.500 0 1 1 0-21z"/><!--LED--></svg>
+    <div role="status" aria-live="polite"><b id="ad">Hazırım</b><span id="alt"></span></div>
+    <button type="button" id="gez">Kendin gez</button>
+  </div>
+  <div id="beyin"><span id="cumle">Cümleni yapay zeka okuyacak, komutu o yazacak.</span><span id="komut"></span><span id="cizgi"></span></div>
+  <div id="oneri" aria-label="Örnek cümleler"></div>
+  <form id="yaz"><input id="metin" type="text" maxlength="190" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="Arabaya ne diyeceksin?" aria-label="Arabaya söyleyeceğin cümle"><button>Söyle</button></form>
+</section>
+
+<dialog id="bilgi" aria-labelledby="bbas">
+  <h2 id="bbas">Neyi gerçek, neyi canlandırma?</h2>
+  <dl>
+    <div><dt>Beyin gerçek</dt><dd>Kendi yaptığımız arabanın içindeki 1 megabaytlık yapay zekanın aynısı. Yazdığın cümleyi okuyor, arabanın anladığı kısa komutu kendisi yazıyor.</dd></div>
+    <div><dt>Kararlar gerçek</dt><dd>Engeli görünce ne yapacağını seçen kod da arabadakiyle aynı. Yeşil ışın “yolum açık”, kırmızı ışın “çok yakın” demek. Alçak şeyleri gözü görmez, çarpınca sarsıntıdan anlar.</dd></div>
+    <div><dt>Oda canlandırma</dt><dd>Eşyalar, motorlar ve Tekir bilgisayar çizimi. Gerçek araba halıda ya da kabloda başka davranabilir.</dd></div>
+    <div><dt>Yazdıkların burada kalır</dt><dd>Sayfa hiçbir yere bir şey göndermiyor.</dd></div>
+    <div><dt>Oynamak için</dt><dd>Sürükleyince oda döner. Boş bir yere dokununca oraya kutu düşer, kutuya dokununca kalkar.</dd></div>
+    <div><dt>Arabayı nasıl yaptık?</dt><dd>YouTube’da <a href="https://www.youtube.com/@bicalistir" target="_blank" rel="noopener">Bi’ Çalıştır</a> kanalında.</dd></div>
+  </dl>
+  <button type="button" data-kapat>Tamam</button>
+</dialog>
+
+<div id="acilis"><b></b><span>Beyin yükleniyor</span></div>
+<noscript>Bu sayfa için JavaScript gerekiyor.</noscript>
+<script>addEventListener("error", () => { const a = document.getElementById("acilis"); if (a) { a.firstElementChild.remove(); a.lastElementChild.textContent = "Bu tarayıcı sayfayı açamadı. Güncel Chrome ya da Safari ile dener misin?"; } });</script>
+<!--BETIK-->
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+ "ozet": {
+  "zaman": "2026-12-25T05:08:46",
+  "model_sha256": "a700e0014e26e5733b4a6d422a953f3de751d30e3eb291fc18fafae0545a36af",
+  "beyin": "96/100",
+  "beyin_ayni_sonuc": "96/100",
+  "kelime_programi": "74/100",
+  "kaynak": {
+   "kullanici": {
+    "beyin": "39/40",
+    "kelime": "32/40"
+   },
+   "ajan": {
+    "beyin": "57/60",
+    "kelime": "42/60"
+   }
+  },
+  "egitimde_birebir_olan": "17/17",
+  "egitimde_olmayan": "79/83"
+ }
+}

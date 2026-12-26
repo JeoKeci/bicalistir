@@ -1,0 +1,7 @@
+# Video 13, Adım 1 (16 Aralık 2026). "modeller" Video 7'deki yerinde kalır, modeller yeniden yazılmaz.
+# Uygulama 0xA00000'a taşındı (4 MB); Video 7'nin programları için eski bölüm tablosu yeniden yazılmalı.
+# Ad,      Tür,  Alt tür,   Başlangıç, Boyut
+nvs,       data, nvs,       0x9000,    0x6000,
+phy_init,  data, phy,       0xf000,    0x1000,
+modeller,  data, undefined, 0x200000,  0x800000,
+factory,   app,  factory,   0xA00000,  0x400000,

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Tekir Araba</title>
+<style>
+  :root { --zemin: #0d1017; --kart: #171c26; --cizgi: #2a3140; --yazi: #f2f4f8; --soluk: #93a0b5; --tur: #ff8a1f; --yes: #35b56a; --kir: #ff5a4d; --mav: #7fb2ff; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--zemin); color: var(--yazi); font: 16px/1.35 system-ui, "Segoe UI", Roboto, sans-serif; -webkit-user-select: none; user-select: none; }
+  main { max-width: 460px; margin: 0 auto; padding: 10px 14px 28px; display: grid; gap: 12px; }
+  header { display: flex; align-items: center; gap: 10px; }
+  h1 { font-size: 19px; margin: 0; font-weight: 700; flex: 1; }
+  .nokta { width: 11px; height: 11px; border-radius: 50%; background: var(--kir); }
+  .nokta.var { background: var(--yes); }
+  #pil { color: var(--soluk); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .sahne { position: relative; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 18px; }
+  .sahne svg { display: block; width: 100%; height: auto; }
+  .sahne canvas { display: none; width: 100%; aspect-ratio: 1 / .94; } .sahne.harita canvas { display: block; } .sahne.harita svg { display: none; }
+  .kucuk { padding: 7px 14px; font-size: 14px; border-radius: 99px; }
+  .olcu { position: absolute; top: 12px; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .olcu small { display: block; font-size: 12px; font-weight: 500; color: var(--soluk); }
+  .olcu.yakin { color: var(--kir); }
+  .alt { position: absolute; bottom: 10px; left: 14px; right: 14px; display: flex; justify-content: space-between; font-size: 13px; color: var(--soluk); font-variant-numeric: tabular-nums; }
+  .alt b { color: var(--yazi); font-weight: 600; }
+  #hal { border-left: 5px solid var(--cizgi); padding: 4px 0 4px 12px; min-height: 52px; }
+  #hal b { display: block; font-size: 21px; }
+  #hal span { color: var(--soluk); font-size: 14px; }
+  #hal.gider { border-color: var(--yes); } #hal.uyari { border-color: var(--kir); }
+  form { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; min-width: 0; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; color: var(--yazi); font: inherit; padding: 13px 12px; -webkit-user-select: text; user-select: text; }
+  button { border: 0; border-radius: 12px; background: #232a38; color: var(--yazi); font: inherit; font-weight: 600; padding: 13px 14px; touch-action: manipulation; }
+  button:active, button.basili { background: var(--tur); color: #14100a; }
+  .ana { background: var(--tur); color: #14100a; }
+  #dur { background: #8f2f28; font-size: 19px; }
+  .beyin { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 11px 14px; display: none; } .beyin.var { display: block; }
+  .beyin .soz { font-size: 18px; font-weight: 600; } .beyin .soz::before { content: "“"; } .beyin .soz::after { content: "”"; }
+  .beyin .ms { float: right; color: var(--soluk); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .dusunuyor .soz { opacity: .6; } @keyframes n { 50% { opacity: .25; } } .dusunuyor .ms { animation: n .7s infinite; }
+  .cipler { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; }
+  .cip { padding: 5px 11px; border-radius: 99px; border: 1px solid var(--cizgi); color: var(--soluk); font-size: 14px; }
+  .cip.simdi { background: var(--tur); border-color: var(--tur); color: #14100a; font-weight: 700; } .cip.bitti { color: var(--yes); border-color: var(--yes); }
+  .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .uc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .hizlar button.sec { outline: 2px solid var(--tur); outline-offset: -2px; }
+  .yonler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .yonler button { height: 62px; font-size: 25px; touch-action: none; }
+  details { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 10px 14px; } summary { font-weight: 600; cursor: pointer; }
+  #olaylar { margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--soluk); max-height: 190px; overflow: auto; } #olaylar li { padding: 3px 0; border-bottom: 1px solid var(--cizgi); }
+  .ayar { display: grid; grid-template-columns: 1fr 92px; gap: 6px 10px; align-items: center; font-size: 14px; margin-top: 10px; } .ayar input { width: 100%; background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 8px; color: var(--yazi); font: inherit; padding: 7px; }
+  a { color: var(--mav); } h2 { font-size: 14px; color: var(--soluk); font-weight: 600; margin: 8px 0 -4px; }
+</style>
+</head>
+<body>
+<main>
+  <header><span class="nokta" id="bag"></span><h1>Tekir Araba</h1><span id="pil"></span><button class="kucuk" id="gor">harita</button></header>
+
+  <div class="sahne" id="sahne">
+    <canvas id="hrt"></canvas>
+    <svg viewBox="0 0 400 300" aria-hidden="true">
+      <defs><radialGradient id="g" cx="50%" cy="78%" r="80%"><stop offset="0" stop-color="#1d2535"/><stop offset="1" stop-color="#121722"/></radialGradient></defs>
+      <rect width="400" height="300" rx="17" fill="url(#g)"/>
+      <g fill="none" stroke="#2a3346"><circle cx="200" cy="205" r="60"/><circle cx="200" cy="205" r="115"/><circle cx="200" cy="205" r="170"/></g>
+      <g id="pusula"><path d="M200 26 l7 14 h-14 z" fill="#7fb2ff"/><circle cx="200" cy="205" r="170" fill="none" stroke="#7fb2ff" stroke-width="1.5" stroke-dasharray="2 27.7" opacity=".7"/></g>
+      <path id="kSol"/><path id="kSag"/>
+      <g id="govde">
+        <rect x="160" y="196" width="13" height="36" rx="5" fill="#0b0d12" stroke="#59657c"/><rect x="227" y="196" width="13" height="36" rx="5" fill="#0b0d12" stroke="#59657c"/>
+        <rect x="173" y="168" width="54" height="84" rx="8" fill="#c23a2e"/><rect x="180" y="184" width="40" height="52" rx="5" fill="#8c2419"/>
+        <circle id="halka" cx="200" cy="176" r="9" fill="none" stroke="#e8c79a" stroke-width="5"/>
+        <text x="200" y="217" text-anchor="middle" font-size="20" font-weight="700" fill="#ffd9a8">T</text>
+      </g>
+      <rect id="aSol" x="171" y="158" width="26" height="7" rx="3"/><rect id="aSag" x="203" y="158" width="26" height="7" rx="3"/><rect id="aArka" x="185" y="255" width="30" height="7" rx="3"/>
+      <path id="oSol" d="M150 214 v-22 m-6 8 l6 -8 l6 8" stroke-width="4" fill="none"/><path id="oSag" d="M250 214 v-22 m-6 8 l6 -8 l6 8" stroke-width="4" fill="none"/>
+    </svg>
+    <div class="olcu" id="mSol" style="left:14px"></div><div class="olcu" id="mSag" style="right:14px;text-align:right"></div>
+    <div class="alt"><span>yön <b id="aci">—</b></span><span>yol <b id="yol">—</b></span><span>akım <b id="akim">—</b></span><span>çarpma <b id="carpma">0</b></span></div>
+  </div>
+
+  <div id="hal"><b id="halAd">bağlanıyor</b><span id="halAlt"></span></div>
+
+  <form id="yaz"><input type="text" id="metin" autocomplete="off" autocapitalize="off" enterkeyhint="send" maxlength="190" placeholder="Arabaya ne diyeceksin?"><button class="ana">Söyle</button></form>
+  <div class="beyin" id="beyin"><span class="ms" id="bms"></span><div class="soz" id="bsoz"></div></div>
+  <div class="cipler" id="cipler"></div>
+
+  <div class="iki"><button class="ana" id="gez">Kendin gez</button><button id="dur">DUR</button></div>
+  <div class="uc hizlar" id="hizlar"><button data-h="yavas">yavaş</button><button data-h="normal" class="sec">normal</button><button data-h="hizli">hızlı</button></div>
+
+  <h2>Tuşla sür (basılı tut)</h2>
+  <div class="yonler">
+    <button data-y="1,-1">⟲</button><button data-y="1,1" data-i="1">▲</button><button data-y="-1,1">⟳</button>
+    <span></span><button data-y="-1,-1">▼</button><span></span>
+  </div>
+
+  <h2>Dene</h2>
+  <div class="uc" id="dene">
+    <button data-p="ileri 50 cm">50 cm ileri</button><button data-p="geri 30 cm">30 cm geri</button><button data-p="ileri 200 cm">2 m ileri</button>
+    <button data-p="sol 90">sola 90°</button><button data-p="sag 90">sağa 90°</button><button data-p="sol 360">tam tur</button>
+  </div>
+
+  <details open><summary>Olanlar</summary><ul id="olaylar"></ul></details>
+  <details id="ayarlar"><summary>Ayarlar ve kayıt</summary>
+    <p style="font-size:14px;color:var(--soluk);margin:8px 0 0"><a href="/kayit.csv">sürüş kaydı</a> · <a href="/olay.csv">olaylar</a> · <a href="#" id="sifirla">yönü sıfırla</a> (araba dururken)</p>
+    <div class="ayar" id="ayarlist"></div>
+  </details>
+</main>
+<script>
+  const $ = i => document.getElementById(i), get = (y) => fetch(y, {cache: 'no-store'});
+  let bno = -1, yapamam = 0, hataAn = 0, hataMetin = '';
+  function olmadi(n) { hataAn = Date.now(); hataMetin = n; }
+  let hiz = 'normal', son = 0, yolda = false, kopuk = 0, D = null;
+  const HIZ = {yavas: 45, normal: 58, hizli: 80};
+
+  /* ---- görünüş */
+  function koni(id, x, mm, var_, esik) {
+    const e = $(id), uzak = mm >= 9999, b = Math.min(150, Math.max(8, (uzak ? 1500 : mm) / 10)), a = 12.5 * Math.PI / 180, r = b * 1.0;
+    if (!var_ || mm < 0) { e.setAttribute('d', ''); return; }
+    const x1 = x - Math.sin(a) * r, x2 = x + Math.sin(a) * r, y = 164 - Math.cos(a) * r;
+    e.setAttribute('d', `M${x} 164 L${x1} ${y} A${r} ${r} 0 0 1 ${x2} ${y} Z`);
+    const c = uzak ? '#4b5870' : mm < esik ? '#ff5a4d' : '#35b56a';
+    e.setAttribute('fill', c); e.setAttribute('fill-opacity', uzak ? .16 : .38); e.setAttribute('stroke', c); e.setAttribute('stroke-opacity', uzak ? .3 : .9);
+  }
+  function olcu(id, ad, mm, var_, esik) {
+    const e = $(id); e.innerHTML = '<small>' + ad + '</small>' + (!var_ ? 'yok' : mm < 0 ? 'sustu' : mm >= 9999 ? 'boş' : Math.round(mm / 10) + ' cm'); e.classList.toggle('yakin', var_ && mm >= 0 && mm < esik);
+  }
+  function an(id, var_, b) { const e = $(id); e.style.display = var_ ? '' : 'none'; e.setAttribute('fill', b ? '#ff5a4d' : '#59657c'); }
+  function ok(id, g, fren) { const e = $(id); e.setAttribute('stroke', fren ? '#ff5a4d' : '#ff8a1f'); e.setAttribute('opacity', fren ? .9 : Math.min(1, Math.abs(g) / 60)); const x = id === 'oSol' ? 150 : 250; e.setAttribute('transform', g < 0 ? `rotate(180 ${x} 203)` : ''); }
+  const TR = {ileri: 'ileri', geri: 'geri', sag: 'sağa', sol: 'sola', hiz: 'hız', yavas: 'yavaş', hizli: 'hızlı', isik: 'ışık', yak: 'yak', sondur: 'söndür', kirmizi: 'kırmızı', yesil: 'yeşil', sari: 'sarı', gez: 'gez', sn: 'sn', cm: 'cm'};
+  function guzel(s) { const k = s.trim().split(/\s+/); const t = k.map(w => TR[w] || w).join(' '); return /^(sag|sol) \d/.test(s.trim()) ? t + '°' : t; }
+
+  /* ---- harita: arabanın kendi hesabı (yol hızdan, yön açı sensöründen). Turuncu: geçtiği yol, mavi: gözlerin gördükleri, kırmızı: çarptığı yer.
+     Çizim, işe başladığı noktadan ve baktığı yönden kurulur: u ileri, v sol (cm). */
+  const H = {yol: [], engel: new Map(), carpi: [], b: null, boy: 0, x0: 0, y0: 0, a0: 0, u: 0, v: 0, a: 0, gu: 0, gv: 0, ga: 0, k: 0, mu: 0, mv: 0, mod: 0, fren: 0, donuyor: false};
+  const uv = (x, y) => { const r = H.a0 * Math.PI / 180, c = Math.cos(r), n = Math.sin(r), p = x - H.x0, q = y - H.y0; return [p * c + q * n, q * c - p * n]; };
+  const buyut = (u, v, p) => { const b = H.b; b[0] = Math.min(b[0], u - p); b[1] = Math.max(b[1], u + p); b[2] = Math.min(b[2], v - p); b[3] = Math.max(b[3], v + p); };
+  function haritaAl(d) {
+    if (d.x === undefined) return;
+    const basla = d.mod === 2 && H.mod !== 2 && /gez|ileri|geri|sag|sol/.test(d.prog);
+    if (!H.b || basla) { Object.assign(H, {yol: [[0, 0]], engel: new Map(), carpi: [], b: [-60, 60, -60, 60], boy: 0, x0: d.x, y0: d.y, a0: d.aci, gu: 0, gv: 0, ga: 0, k: 0}); if (basla && /gez/.test(d.prog)) gorunum(true); }
+    H.mod = d.mod; H.fren = d.m[2]; [H.u, H.v] = uv(d.x, d.y); H.a = d.aci - H.a0; buyut(H.u, H.v, 20);
+    const s = H.yol[H.yol.length - 1], m = Math.hypot(H.u - s[0], H.v - s[1]); if (m >= 2) { H.yol.push([H.u, H.v]); H.boy += m; if (H.yol.length > 5000) H.yol.splice(0, 1000); }
+    if (d.mod) for (const [mm, yan] of [[d.sol, 4.5], [d.sag, -4.5]]) if (mm > 0 && mm < 900) {
+      const r = H.a * Math.PI / 180, c = Math.cos(r), n = Math.sin(r), o = 8 + mm / 10, U = Math.round((H.u + o * c - yan * n) / 6) * 6, V = Math.round((H.v + o * n + yan * c) / 6) * 6, q = U + ',' + V, e = H.engel.get(q);
+      if (e) e[2] = Math.min(4, e[2] + 1); else if (H.engel.size < 4000) { H.engel.set(q, [U, V, 1]); buyut(U, V, 6); }
+    }
+  }
+  function haritaCarpi() { const r = H.a * Math.PI / 180; H.carpi.push([H.u + 9 * Math.cos(r), H.v + 9 * Math.sin(r)]); }
+  function haritaCiz() {
+    H.donuyor = $('sahne').classList.contains('harita') && !document.hidden; if (!H.donuyor) return; requestAnimationFrame(haritaCiz);
+    const c = $('hrt'), g = c.getContext('2d'), p = devicePixelRatio || 1, W = c.clientWidth, Y = c.clientHeight; if (!H.b || !W) return;
+    if (c.width !== Math.round(W * p) || c.height !== Math.round(Y * p)) { c.width = Math.round(W * p); c.height = Math.round(Y * p); }
+    const b = H.b, k1 = Math.min((W - 30) / (b[3] - b[2]), (Y - 100) / (b[1] - b[0]), 2.2), mu1 = (b[0] + b[1]) / 2, mv1 = (b[2] + b[3]) / 2, y = H.k ? .08 : 1;
+    H.k += (k1 - H.k) * y; H.mu += (mu1 - H.mu) * y; H.mv += (mv1 - H.mv) * y; H.gu += (H.u - H.gu) * .15; H.gv += (H.v - H.gv) * .15; H.ga += (H.a - H.ga) * .15;
+    const k = H.k, X = v => W / 2 - (v - H.mv) * k, Z = u => Y / 2 + 8 - (u - H.mu) * k; g.setTransform(p, 0, 0, p, 0, 0); g.clearRect(0, 0, W, Y); g.lineCap = g.lineJoin = 'round';
+    g.lineWidth = 1; for (let i = Math.ceil((H.mv - W / 2 / k) / 50); i * 50 < H.mv + W / 2 / k; i++) { g.strokeStyle = i % 2 ? '#1c2330' : '#273145'; g.beginPath(); g.moveTo(X(i * 50), 0); g.lineTo(X(i * 50), Y); g.stroke(); }
+    for (let i = Math.ceil((H.mu - Y / 2 / k) / 50) - 1; i * 50 < H.mu + Y / 2 / k + 20; i++) { g.strokeStyle = i % 2 ? '#1c2330' : '#273145'; g.beginPath(); g.moveTo(0, Z(i * 50)); g.lineTo(W, Z(i * 50)); g.stroke(); }
+    const q = Math.max(3, 6 * k); g.fillStyle = '#7fb2ff'; for (const [u, v, n] of H.engel.values()) { g.globalAlpha = .2 + n * .18; g.fillRect(X(v) - q / 2, Z(u) - q / 2, q, q); } g.globalAlpha = 1;
+    const ciz1 = (l, r, w) => { if (l.length < 1) return; g.strokeStyle = r; g.lineWidth = w; g.beginPath(); l.forEach(([u, v], i) => i ? g.lineTo(X(v), Z(u)) : g.moveTo(X(v), Z(u))); g.lineTo(X(H.gv), Z(H.gu)); g.stroke(); };
+    ciz1(H.yol, 'rgba(255,138,31,.5)', 3); if (H.yol.length > 1) ciz1(H.yol.slice(-40, -1), '#ff8a1f', 4);
+    g.fillStyle = '#0d1017'; g.strokeStyle = '#f2f4f8'; g.lineWidth = 2; g.beginPath(); g.arc(X(0), Z(0), 5, 0, 7); g.fill(); g.stroke();
+    g.strokeStyle = '#ff5a4d'; g.lineWidth = 3; for (const [u, v] of H.carpi) { const a = X(v), e = Z(u); g.beginPath(); g.moveTo(a - 5, e - 5); g.lineTo(a + 5, e + 5); g.moveTo(a + 5, e - 5); g.lineTo(a - 5, e + 5); g.stroke(); }
+    const t = Math.max(1, 1.35 * k); g.save(); g.translate(X(H.gv), Z(H.gu)); g.rotate(-H.ga * Math.PI / 180); g.shadowColor = H.fren ? '#ff5a4d' : H.mod ? '#35b56a' : 'transparent'; g.shadowBlur = 14; g.fillStyle = '#c23a2e'; g.beginPath(); g.roundRect(-7.5 * t, -10 * t, 15 * t, 18 * t, 4 * t); g.fill();
+    g.shadowBlur = 0; g.fillStyle = H.fren ? '#ff5a4d' : H.mod ? '#35b56a' : '#e8c79a'; g.beginPath(); g.arc(0, -8 * t, 3 * t, 0, 7); g.fill(); g.restore();
+    g.fillStyle = g.strokeStyle = '#93a0b5'; g.lineWidth = 2; g.beginPath(); g.moveTo(14, Y - 46); g.lineTo(14, Y - 41); g.lineTo(14 + 100 * k, Y - 41); g.lineTo(14 + 100 * k, Y - 46); g.stroke(); g.font = '600 12px system-ui, sans-serif'; g.fillText('1 m', 18, Y - 47);
+  }
+  function gorunum(h) { $('sahne').classList.toggle('harita', h); $('gor').textContent = h ? 'gözler' : 'harita'; if (h && !H.donuyor) haritaCiz(); }
+  $('gor').onclick = () => gorunum(!$('sahne').classList.contains('harita'));
+
+  function ciz(d) {
+    D = d; haritaAl(d);
+    koni('kSol', 184, d.sol, d.var.sol, d.esik); koni('kSag', 216, d.sag, d.var.sag, d.esik);
+    olcu('mSol', 'sol göz', d.sol, d.var.sol, d.esik); olcu('mSag', 'sağ göz', d.sag, d.var.sag, d.esik);
+    an('aSol', d.var.an, d.an[0]); an('aSag', d.var.an, d.an[1]); an('aArka', d.var.an, d.an[2]);
+    ok('oSol', d.m[0], d.m[2]); ok('oSag', d.m[1], d.m[2]);
+    $('pusula').setAttribute('transform', `rotate(${d.aci} 200 205)`);
+    $('halka').setAttribute('stroke', d.m[2] ? '#ff5a4d' : d.mod ? '#35b56a' : '#e8c79a');
+    $('aci').textContent = d.var.aci ? Math.round(((-d.aci % 360) + 360) % 360) + '°' : d.var.acikart ? 'sabit dur' : 'yok';
+    $('yol').textContent = ((d.var.yol ? d.yol : H.boy) / 100).toFixed(1).replace('.', ',') + ' m'; $('akim').textContent = d.var.akim ? Math.round(d.akim) + ' mA' : 'yok'; $('carpma').textContent = d.carpma;
+    $('pil').textContent = d.pil >= 3 ? 'pil ' + d.pil.toFixed(1).replace('.', ',') + ' V' : 'AA kapalı';
+    hiz = ['yavas', 'normal', 'hizli'][d.hiz] || hiz; for (const q of $('hizlar').children) q.classList.toggle('sec', q.dataset.h === hiz);
+    const h = $('hal'); h.className = d.mod ? 'gider' : d.neden ? 'uyari' : '';
+    $('halAd').textContent = d.devrik ? 'devrildim' : d.mod ? d.durum : d.neden ? 'durdum' : 'hazır';
+    $('halAlt').textContent = d.mod && d.kalan >= 0 ? `${Math.round(d.kalan)} sn kaldı · ${d.engel} engelden döndüm` : d.mod ? '' : d.neden;
+    const s = d.prog ? d.prog.split(';') : []; $('cipler').innerHTML = s.map((x, i) => `<span class="cip ${d.mod === 2 && i === d.adim ? 'simdi' : i < d.adim || !d.mod ? 'bitti' : ''}">${guzel(x)}</span>`).join('');
+    for (const [no, kod, m0] of d.olay) { if (no <= son || kod === 7 || kod === 1) continue; if (son && (kod === 5 || kod === 6)) haritaCarpi(); const m = kod === 2 ? guzel(m0) : m0, li = document.createElement('li'); li.textContent = new Date().toLocaleTimeString('tr-TR') + '  ' + m; $('olaylar').prepend(li); while ($('olaylar').children.length > 40) $('olaylar').lastChild.remove(); }
+    son = d.son;
+    const b = d.beyin; if (b && (b.no || b.dusunuyor)) { const e = $('beyin'); e.classList.add('var'); e.classList.toggle('dusunuyor', !!b.dusunuyor); $('bsoz').textContent = b.cumle; $('bms').textContent = b.dusunuyor ? 'düşünüyor' : b.ms + ' ms';
+      if (bno < 0) bno = b.no; if (!b.dusunuyor && b.no !== bno) { bno = b.no; yapamam = hataAn = 0; if (b.komut === 'yapamam') { yapamam = Date.now(); } else if (b.neden) { olmadi(b.neden); } } }
+    if (Date.now() - yapamam < 4000) { $('hal').className = 'uyari'; $('halAd').textContent = 'bunu yapamam'; $('halAlt').textContent = ''; }
+    else if (Date.now() - hataAn < 4000 && !d.mod) { $('hal').className = 'uyari'; $('halAd').textContent = 'olmadı'; $('halAlt').textContent = hataMetin; }
+  }
+
+  /* ---- bağlantı: 200 ms'de bir; sayfa kapanır ya da telefon ağdan çıkarsa araba 1,5 sn'de durur */
+  async function sor() {
+    if (yolda || document.hidden) return; yolda = true;
+    try { const r = await get('/d?n=1&o=' + son); ciz(await r.json()); kopuk = 0; $('bag').classList.add('var'); }
+    catch { if (++kopuk > 3) { $('bag').classList.remove('var'); $('halAd').textContent = 'bağlantı yok'; $('halAlt').textContent = 'TekirAraba ağında mısın?'; } }
+    yolda = false;
+  }
+  get('/saat?ms=' + Date.now()).catch(() => {}); setInterval(sor, 200); sor();
+
+  /* ---- komutlar */
+  async function komut(p) {
+    try { const j = await (await get('/k?p=' + encodeURIComponent(p))).json(); if (!j.oldu) olmadi(j.neden); } catch { }
+  }
+  $('yaz').addEventListener('submit', e => { e.preventDefault(); const v = $('metin').value.trim(); if (v) { get('/s?m=' + encodeURIComponent(v)).then(r => r.json()).then(j => { if (!j.oldu) olmadi(j.neden); }).catch(() => {}); $('metin').value = ''; } $('metin').blur(); });
+  $('gez').onclick = () => komut('gez'); $('dur').onclick = () => get('/dur').catch(() => {});
+  $('hizlar').onclick = e => { const b = e.target.closest('button'); if (b) komut('hiz ' + b.dataset.h); };   /* hızı araba tutar: giderken de değişir */
+  $('dene').onclick = e => { const b = e.target.closest('button'); if (b) komut(b.dataset.p); };
+  $('sifirla').onclick = e => { e.preventDefault(); get('/sifirla').catch(() => {}); };
+
+  /* ---- tuşla sürüş */
+  let basili = null, z = null, mY = false;
+  function sur() { if (!basili || mY) return; const [s, g] = basili.dataset.y.split(',').map(Number), v = HIZ[hiz] * (s === g ? 1 : .9); mY = true; get(`/m?s=${Math.round(s === g ? s * v : -s * v)}&g=${Math.round(s === g ? g * v : -g * v)}`).catch(() => {}).finally(() => { mY = false; }); }
+  function birak() { if (!basili) return; basili.classList.remove('basili'); basili = null; clearInterval(z); get('/m?s=0&g=0').catch(() => {}); }
+  document.querySelectorAll('.yonler button').forEach(b => {
+    b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); basili = b; b.classList.add('basili'); sur(); z = setInterval(sur, 150); });
+    for (const o of ['pointerup', 'pointercancel']) b.addEventListener(o, birak); b.addEventListener('contextmenu', e => e.preventDefault());
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) birak(); else if ($('sahne').classList.contains('harita') && !H.donuyor) haritaCiz(); });
+
+  /* ---- ayarlar */
+  const AD = {hiz_yavas: 'yavaş hız %', hiz_normal: 'normal hız %', hiz_hizli: 'hızlı hız %', don_hiz: 'dönüş gücü %', don_yavas: 'dönüş sonu gücü %', kp: 'yön düzeltme', ki: 'yön düzeltme (birikim)', esik_taban: 'fren mesafesi tabanı mm', esik_hiz: 'fren mesafesi, hız başına mm', ongoru_aci: 'dönüşte kayma payı sn', ongoru_yol: 'gidişte kayma payı sn', cm_sn: 'sayaçsız hız cm/sn', derece_sn: 'sensörsüz dönüş °/sn', sikisma_ma: 'sıkışma akımı mA (0 kapalı)', aci_carpan: 'açı düzeltme çarpanı', kenar_cm: 'teker kenarı cm', teker_var: 'teker sayacı takılı (0/1)', anahtar_var: 'çarpma anahtarı takılı (0/1)', carpma_g: 'çarpma sayılan sarsıntı g (0 kapalı)'};
+  $('ayarlar').addEventListener('toggle', async () => {
+    if (!$('ayarlar').open) return; const j = await (await get('/ayar')).json(); $('ayarlist').innerHTML = '';
+    for (const [ad, [v]] of Object.entries(j)) { const l = document.createElement('label'); l.textContent = AD[ad] || ad; const i = document.createElement('input'); i.type = 'number'; i.step = 'any'; i.value = +v;
+      i.onchange = async () => { const r = await (await get(`/ayar?ad=${ad}&d=${i.value}`)).json(); i.style.borderColor = r.oldu ? 'var(--yes)' : 'var(--kir)'; }; $('ayarlist').append(l, i); }
+  });
+</script>
+</body>
+</html>

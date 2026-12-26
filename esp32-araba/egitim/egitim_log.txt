@@ -1,0 +1,13 @@
+parametre 260,032 | örnek 1,174,148 | {'dakika': 28.0, 'adim': 0, 'cikti': 'ciktilar/v2', 'veri': 'veri', 'yigin': 1024, 'lr': 0.002, 'dropout': 0.03, 'giris_agirlik': 0.05, 'deger_sn': 240.0, 'tohum': 2025, 'uzun': True}
+hız 95 ms/adım -> 16484 adım, yaklaşık 26 dk
+adım   2733 |   240 sn | kayıp 0.8620 | kalıp  86.0% | elle 77/81 | tek 15/15 olcu 17/17 sira 13/15 dolayli 14/16 yapamam 10/10 hizli 8/8
+adım   5378 |   480 sn | kayıp 0.3076 | kalıp  97.6% | elle 79/81 | tek 15/15 olcu 17/17 sira 15/15 dolayli 14/16 yapamam 10/10 hizli 8/8
+adım   8041 |   720 sn | kayıp 0.2830 | kalıp  97.2% | elle 78/81 | tek 15/15 olcu 17/17 sira 15/15 dolayli 13/16 yapamam 10/10 hizli 8/8
+adım  10711 |   960 sn | kayıp 0.2696 | kalıp  98.4% | elle 78/81 | tek 15/15 olcu 17/17 sira 15/15 dolayli 13/16 yapamam 10/10 hizli 8/8
+adım  13386 |  1200 sn | kayıp 0.2617 | kalıp  98.8% | elle 78/81 | tek 15/15 olcu 17/17 sira 15/15 dolayli 13/16 yapamam 10/10 hizli 8/8
+adım  15992 |  1440 sn | kayıp 0.2575 | kalıp  98.9% | elle 79/81 | tek 15/15 olcu 17/17 sira 15/15 dolayli 14/16 yapamam 10/10 hizli 8/8
+adım  16484 |  1490 sn | kayıp 0.2567 | kalıp  98.9% | elle 78/81 | tek 15/15 olcu 17/17 sira 15/15 dolayli 13/16 yapamam 10/10 hizli 8/8
+   [dolayli] yeter artik yoruldum senden -> hiz yavas   (doğrusu dur)
+   [dolayli] kaplumbagadan yavassin -> hiz yavas   (doğrusu hiz hizli)
+   [dolayli] trafik lambasinin dur rengi olsun -> isik sondur   (doğrusu isik kirmizi)
+bitti: 1495 sn, model.bin 1,046,300 bayt

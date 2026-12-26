@@ -1,0 +1,19 @@
+LIBRARY mantik
+EXPORTS
+  kalip_coz
+  kalip_yaz
+  kalip_hata
+  hareket_varsayilan
+  hareket_kur
+  hareket_baslat
+  hareket_dur
+  hareket_elle
+  hareket_adim
+  hareket_suruyor
+  hareket_olay_al
+  hareket_on_mm
+  hareket_esik
+  hareket_boyut
+  hareket_ozet
+  kalip_onek
+  cumle_sade
